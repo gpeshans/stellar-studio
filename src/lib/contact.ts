@@ -18,9 +18,13 @@ export const CONTACT = {
   /** The studio's pin on Google Maps. */
   geo: { latitude: 42.0037492, longitude: 21.3948013 },
   mapsUrl: "https://maps.google.com/?cid=11500397634677258090",
+  /**
+   * Profiles linked in the footer. `owner` says whose profile it is, the
+   * studio's or Brankica's own, so structured data puts it on the right one.
+   */
   social: [
-    { name: "Instagram", url: "https://www.instagram.com/stellar.architecture/" },
-    { name: "LinkedIn", url: "https://www.linkedin.com/in/brankicaad/" },
+    { name: "Instagram", url: "https://www.instagram.com/stellar.architecture/", owner: "studio" },
+    { name: "LinkedIn", url: "https://www.linkedin.com/in/brankicaad/", owner: "founder" },
   ],
 } as const;
 

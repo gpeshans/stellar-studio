@@ -29,9 +29,9 @@ export default function ServiceRow({ id, service, index, cta }: ServiceRowProps)
           {padIndex(index)}
         </span>
         <div>
-          <h3 className="font-display text-[clamp(20px,2.5vw,28px)] font-bold tracking-tight">
+          <h2 className="font-display text-[clamp(20px,2.5vw,28px)] font-bold tracking-tight">
             {service.title}
-          </h3>
+          </h2>
           <p className="font-body text-[13px] tracking-[0.04em] text-gray-3 mt-2">
             {service.tagline}
           </p>
@@ -59,9 +59,9 @@ export default function ServiceRow({ id, service, index, cta }: ServiceRowProps)
             <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-px bg-gray-5 border border-gray-5">
               {service.options.map((option) => (
                 <div key={option.title} className="bg-white p-5">
-                  <h4 className="font-display text-[15px] font-semibold tracking-tight mb-1.5">
+                  <h3 className="font-display text-[15px] font-semibold tracking-tight mb-1.5">
                     {option.title}
-                  </h4>
+                  </h3>
                   <p className="font-body text-sm font-light leading-[1.65] text-gray-2">
                     {option.desc}
                   </p>

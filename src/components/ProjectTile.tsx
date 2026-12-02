@@ -27,9 +27,9 @@ export default function ProjectTile({ project }: { project: Project }) {
           {tt(project.type)}
           {project.year && ` · ${project.year}`}
         </p>
-        <h3 className="font-display text-lg font-semibold tracking-tight underline-offset-4 decoration-1 group-hover:underline">
+        <h2 className="font-display text-lg font-semibold tracking-tight underline-offset-4 decoration-1 group-hover:underline">
           {tp(`${project.slug}.title`)}
-        </h3>
+        </h2>
         {location && (
           <p className="font-body text-sm font-light text-gray-2 mt-1">{location}</p>
         )}

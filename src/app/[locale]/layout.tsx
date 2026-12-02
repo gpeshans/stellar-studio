@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { notFound } from "next/navigation";
 import { Cormorant_Garamond, Manrope, Inter } from "next/font/google";
-import { NextIntlClientProvider } from "next-intl";
+import { hasLocale, NextIntlClientProvider } from "next-intl";
 import {
   getMessages,
   getTranslations,
@@ -11,7 +12,13 @@ import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SkipLink from "@/components/SkipLink";
 import ScrollIndicator from "@/components/ScrollIndicator";
-import { organizationJsonLd, SITE_URL } from "@/lib/metadata";
+import JsonLd from "@/components/JsonLd";
+import {
+  openGraphDefaults,
+  siteJsonLd,
+  SITE_NAME,
+  SITE_URL,
+} from "@/lib/metadata";
 import "../globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -47,24 +54,15 @@ export async function generateMetadata({
   const { locale } = await params;
   const t = await getTranslations({ locale, namespace: "metadata" });
 
-  const localeMap: Record<string, string> = {
-    en: "en_US",
-    mk: "mk_MK",
-  };
-
+  // Each page adds its own canonical and language links (pageAlternates).
   return {
     metadataBase: new URL(SITE_URL),
     title: {
       default: t("defaultTitle"),
-      template: `%s | Stellar Architecture Studio`,
+      template: `%s | ${SITE_NAME}`,
     },
     description: t("description"),
-    openGraph: {
-      type: "website",
-      locale: localeMap[locale] || "en_US",
-      siteName: "Stellar Architecture Studio",
-      images: [{ url: "/og-default.jpg", width: 1200, height: 630 }],
-    },
+    openGraph: openGraphDefaults(locale),
     twitter: {
       card: "summary_large_image",
     },
@@ -75,12 +73,6 @@ export async function generateMetadata({
     icons: {
       icon: "/icon",
       apple: "/apple-icon",
-    },
-    alternates: {
-      languages: {
-        en: "/en",
-        mk: "/mk",
-      },
     },
   };
 }
@@ -93,6 +85,9 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
+  // Anything else in the first segment, such as /favicon.ico, is a 404
+  // rather than the Macedonian home page.
+  if (!hasLocale(routing.locales, locale)) notFound();
   setRequestLocale(locale);
 
   const messages = await getMessages();
@@ -104,6 +99,8 @@ export default async function LocaleLayout({
       data-scroll-behavior="smooth"
     >
       <body className="min-h-screen bg-white text-black font-body">
+        {/* The site overview for LLMs and agents (llmstxt.org). React moves it into <head>. */}
+        <link rel="describedby" href="/llms.txt" />
         <NextIntlClientProvider messages={messages}>
           <SkipLink />
           <Header />
@@ -111,12 +108,7 @@ export default async function LocaleLayout({
           <Footer />
         </NextIntlClientProvider>
         <ScrollIndicator />
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(organizationJsonLd(locale)),
-          }}
-        />
+        <JsonLd data={await siteJsonLd(locale)} />
       </body>
     </html>
   );

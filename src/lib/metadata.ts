@@ -1,9 +1,76 @@
+import type { Metadata } from "next";
+import { getTranslations } from "next-intl/server";
+import { routing } from "@/i18n/routing";
 import type { Project } from "./types";
 import { CONTACT } from "./contact";
+import { FOUNDER_PHOTO, SERVICES, STATS, serviceAnchor } from "./data";
 
 /** The site's public address, for canonical URLs, the sitemap and structured data. */
 export const SITE_URL = "https://stellararchitecture.com";
-const SITE_NAME = "Stellar Architecture Studio";
+export const SITE_NAME = "Stellar Architecture Studio";
+
+/** The link-preview image for pages without their own; `npm run images` builds it. */
+const SHARE_IMAGE = { url: "/og-default.jpg", width: 1200, height: 630 };
+
+const OG_LOCALES: Record<string, string> = { en: "en_US", mk: "mk_MK" };
+
+// Ids that join the structured data on every page into one studio.
+const STUDIO_ID = `${SITE_URL}/#studio`;
+const FOUNDER_ID = `${SITE_URL}/#founder`;
+
+type OpenGraph = NonNullable<Metadata["openGraph"]>;
+
+/** A page's address in a language. The home page's path is "". */
+export function pageUrl(locale: string, path: string) {
+  return `${SITE_URL}/${locale}${path}`;
+}
+
+/** The page's markdown version, for LLMs and agents, e.g. /en/studio.md. */
+export function markdownUrl(locale: string, path: string) {
+  return `${pageUrl(locale, path)}.md`;
+}
+
+/**
+ * A page's canonical address, the same page in each language, and its
+ * markdown version. x-default is the Macedonian page, which the bare domain
+ * opens.
+ */
+export function pageAlternates(locale: string, path: string): Metadata["alternates"] {
+  const languages: Record<string, string> = {};
+  for (const language of routing.locales) languages[language] = pageUrl(language, path);
+  languages["x-default"] = pageUrl(routing.defaultLocale, path);
+
+  return {
+    canonical: pageUrl(locale, path),
+    languages,
+    types: { "text/markdown": markdownUrl(locale, path) },
+  };
+}
+
+/** Open Graph fields every page shares. */
+export function openGraphDefaults(locale: string): OpenGraph {
+  return {
+    type: "website",
+    siteName: SITE_NAME,
+    locale: OG_LOCALES[locale] ?? OG_LOCALES.en,
+    alternateLocale: routing.locales
+      .filter((language) => language !== locale)
+      .map((language) => OG_LOCALES[language]),
+    images: [SHARE_IMAGE],
+  };
+}
+
+/**
+ * A page's Open Graph. Next.js replaces the layout's openGraph with a page's
+ * instead of merging the two, so each page starts from the shared fields.
+ */
+export function pageOpenGraph(
+  locale: string,
+  path: string,
+  page: { title: string; description: string; images?: { url: string }[] }
+): OpenGraph {
+  return { ...openGraphDefaults(locale), url: pageUrl(locale, path), ...page };
+}
 
 const POSTAL_ADDRESS = {
   "@type": "PostalAddress",
@@ -13,48 +80,82 @@ const POSTAL_ADDRESS = {
   addressCountry: CONTACT.address.country,
 };
 
-export function organizationJsonLd(locale?: string) {
-  const url = locale ? `${SITE_URL}/${locale}` : SITE_URL;
+/**
+ * Structured data for every page: the studio, Brankica and the website as
+ * one linked graph, in the page's language. Keep it to what the site shows;
+ * search engines ignore claims the page doesn't make.
+ */
+export async function siteJsonLd(locale: string) {
+  const t = await getTranslations({ locale });
+  const profiles = (owner: "studio" | "founder") =>
+    CONTACT.social.filter((profile) => profile.owner === owner).map((profile) => profile.url);
+
   return {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: SITE_NAME,
-    url,
-    logo: `${SITE_URL}/og-default.jpg`,
-    description:
-      "Architecture and interior design studio based in Skopje, Macedonia.",
-    address: POSTAL_ADDRESS,
-    contactPoint: {
-      "@type": "ContactPoint",
-      email: CONTACT.email,
-      telephone: CONTACT.phoneE164,
-      contactType: "customer service",
-    },
-    sameAs: CONTACT.social.map((s) => s.url),
+    "@graph": [
+      {
+        "@type": "ProfessionalService",
+        "@id": STUDIO_ID,
+        name: SITE_NAME,
+        // The studio's name on Google Maps.
+        alternateName: "Stellar.Architecture",
+        description: t("llms.summary"),
+        url: pageUrl(locale, ""),
+        logo: { "@type": "ImageObject", url: `${SITE_URL}/apple-icon`, width: 180, height: 180 },
+        image: `${SITE_URL}${SHARE_IMAGE.url}`,
+        foundingDate: STATS.find((stat) => stat.key === "established")?.value,
+        founder: { "@id": FOUNDER_ID },
+        email: CONTACT.email,
+        telephone: CONTACT.phoneE164,
+        address: POSTAL_ADDRESS,
+        geo: { "@type": "GeoCoordinates", ...CONTACT.geo },
+        hasMap: CONTACT.mapsUrl,
+        openingHours: CONTACT.openingHours,
+        knowsLanguage: routing.locales,
+        sameAs: profiles("studio"),
+        contactPoint: {
+          "@type": "ContactPoint",
+          email: CONTACT.email,
+          telephone: CONTACT.phoneE164,
+          contactType: "customer service",
+          availableLanguage: routing.locales,
+        },
+        hasOfferCatalog: {
+          "@type": "OfferCatalog",
+          name: t("nav.services"),
+          itemListElement: SERVICES.map((key) => ({
+            "@type": "Offer",
+            itemOffered: {
+              "@type": "Service",
+              name: t(`data.services.${key}.title`),
+              description: t(`data.services.${key}.summary`),
+              url: `${pageUrl(locale, "/services")}#${serviceAnchor(key)}`,
+            },
+          })),
+        },
+      },
+      {
+        "@type": "Person",
+        "@id": FOUNDER_ID,
+        name: t("studio.founder.name"),
+        jobTitle: t("studio.founder.role"),
+        image: `${SITE_URL}${FOUNDER_PHOTO}`,
+        worksFor: { "@id": STUDIO_ID },
+        sameAs: profiles("founder"),
+      },
+      {
+        "@type": "WebSite",
+        "@id": `${SITE_URL}/#website`,
+        url: SITE_URL,
+        name: SITE_NAME,
+        inLanguage: routing.locales,
+        publisher: { "@id": STUDIO_ID },
+      },
+    ],
   };
 }
 
-export function localBusinessJsonLd() {
-  return {
-    "@context": "https://schema.org",
-    "@type": "LocalBusiness",
-    "@id": `${SITE_URL}/#business`,
-    name: SITE_NAME,
-    image: `${SITE_URL}/og-default.jpg`,
-    url: SITE_URL,
-    telephone: CONTACT.phoneE164,
-    email: CONTACT.email,
-    address: POSTAL_ADDRESS,
-    geo: {
-      "@type": "GeoCoordinates",
-      ...CONTACT.geo,
-    },
-    hasMap: CONTACT.mapsUrl,
-    openingHours: CONTACT.openingHours,
-    priceRange: "$$$$",
-  };
-}
-
+/** Breadcrumbs for a page; names come translated from the page. */
 export function breadcrumbJsonLd(
   locale: string,
   items: { name: string; url: string }[]
@@ -66,7 +167,7 @@ export function breadcrumbJsonLd(
       "@type": "ListItem",
       position: i + 1,
       name: item.name,
-      item: `${SITE_URL}/${locale}${item.url}`,
+      item: pageUrl(locale, item.url === "/" ? "" : item.url),
     })),
   };
 }
@@ -83,11 +184,9 @@ export function projectJsonLd(
     name: text.title,
     description: text.description,
     image: project.images.map((image) => `${SITE_URL}${image.src}`),
-    url: `${SITE_URL}/${locale}/projects/${project.slug}`,
-    creator: {
-      "@type": "Organization",
-      name: SITE_NAME,
-    },
+    url: pageUrl(locale, `/projects/${project.slug}`),
+    inLanguage: locale,
+    creator: { "@type": "ProfessionalService", "@id": STUDIO_ID, name: SITE_NAME },
     ...(text.location && {
       locationCreated: { "@type": "Place", name: text.location },
     }),

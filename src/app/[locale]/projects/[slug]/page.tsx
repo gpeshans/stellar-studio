@@ -3,10 +3,17 @@ import { notFound } from "next/navigation";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import { routing } from "@/i18n/routing";
 import { PROJECTS, getProject, nextProject } from "@/lib/data";
-import { breadcrumbJsonLd, projectJsonLd } from "@/lib/metadata";
+import {
+  breadcrumbJsonLd,
+  pageAlternates,
+  pageOpenGraph,
+  projectJsonLd,
+  SITE_NAME,
+} from "@/lib/metadata";
 import ProjectView from "@/components/ProjectView";
 import ProjectInfo from "@/components/ProjectInfo";
 import NextProjectCTA from "@/components/NextProjectCTA";
+import JsonLd from "@/components/JsonLd";
 
 interface PageProps {
   params: Promise<{ locale: string; slug: string }>;
@@ -31,12 +38,13 @@ export async function generateMetadata({
   return {
     title,
     description,
-    openGraph: {
-      title: `${title} | Stellar Architecture Studio`,
+    alternates: pageAlternates(locale, `/projects/${slug}`),
+    openGraph: pageOpenGraph(locale, `/projects/${slug}`, {
+      title: `${title} | ${SITE_NAME}`,
       description,
       // The plain cover: link previews crop it, which would cut the watermark.
       images: [{ url: project.cover.plain }],
-    },
+    }),
   };
 }
 
@@ -49,6 +57,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
 
   const t = await getTranslations("data.projects");
   const tt = await getTranslations("projectTypes");
+  const tn = await getTranslations("nav");
   const title = t(`${slug}.title`);
 
   return (
@@ -58,30 +67,20 @@ export default async function ProjectDetailPage({ params }: PageProps) {
       </ProjectView>
       <NextProjectCTA project={nextProject(slug)} />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            projectJsonLd(project, locale, {
-              title,
-              description: t(`${slug}.description`),
-              type: tt(project.type),
-              location: t.has(`${slug}.location`) ? t(`${slug}.location`) : undefined,
-            })
-          ),
-        }}
+      <JsonLd
+        data={projectJsonLd(project, locale, {
+          title,
+          description: t(`${slug}.description`),
+          type: tt(project.type),
+          location: t.has(`${slug}.location`) ? t(`${slug}.location`) : undefined,
+        })}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbJsonLd(locale, [
-              { name: "Home", url: "/" },
-              { name: "Projects", url: "/projects" },
-              { name: title, url: `/projects/${slug}` },
-            ])
-          ),
-        }}
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: tn("home"), url: "/" },
+          { name: tn("projects"), url: "/projects" },
+          { name: title, url: `/projects/${slug}` },
+        ])}
       />
     </div>
   );

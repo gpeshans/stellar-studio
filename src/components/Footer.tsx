@@ -86,7 +86,7 @@ export default function Footer() {
 
       <div className="flex justify-between pt-5 border-t border-gray-5 flex-wrap gap-2">
         <p className="font-body text-xs font-light text-gray-3">
-          {tf("copyright")}
+          {tf("copyright", { year: String(new Date().getFullYear()) })}
         </p>
         <p className="font-body text-xs font-light text-gray-3">
           {tf("legal")}

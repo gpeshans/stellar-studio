@@ -1,5 +1,5 @@
-import { setRequestLocale } from "next-intl/server";
-import { getTranslations } from "next-intl/server";
+import type { Metadata } from "next";
+import { getTranslations, setRequestLocale } from "next-intl/server";
 import Hero from "@/components/Hero";
 import HomeIntro from "@/components/HomeIntro";
 import StatsBar from "@/components/StatsBar";
@@ -9,6 +9,24 @@ import HomeServices from "@/components/HomeServices";
 import ContactCTA from "@/components/ContactCTA";
 import Button from "@/components/Button";
 import { FEATURED_PROJECTS } from "@/lib/data";
+import { pageAlternates, pageOpenGraph } from "@/lib/metadata";
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string }>;
+}): Promise<Metadata> {
+  const { locale } = await params;
+  const t = await getTranslations({ locale, namespace: "metadata" });
+
+  return {
+    alternates: pageAlternates(locale, ""),
+    openGraph: pageOpenGraph(locale, "", {
+      title: t("defaultTitle"),
+      description: t("description"),
+    }),
+  };
+}
 
 export default async function HomePage({
   params,

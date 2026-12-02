@@ -4,7 +4,13 @@ import SectionTitle from "@/components/SectionTitle";
 import QuoteCalculator from "@/components/QuoteCalculator";
 import EnquiryForm from "@/components/EnquiryForm";
 import StudioDetails from "@/components/StudioDetails";
-import { breadcrumbJsonLd, localBusinessJsonLd } from "@/lib/metadata";
+import JsonLd from "@/components/JsonLd";
+import {
+  breadcrumbJsonLd,
+  pageAlternates,
+  pageOpenGraph,
+  SITE_NAME,
+} from "@/lib/metadata";
 
 const SECTIONS = ["quote", "enquiry", "studio"] as const;
 
@@ -19,10 +25,11 @@ export async function generateMetadata({
   return {
     title: t("contactTitle"),
     description: t("contactDesc"),
-    openGraph: {
-      title: `${t("contactTitle")} | Stellar Architecture Studio`,
+    alternates: pageAlternates(locale, "/contact"),
+    openGraph: pageOpenGraph(locale, "/contact", {
+      title: `${t("contactTitle")} | ${SITE_NAME}`,
       description: t("contactDesc"),
-    },
+    }),
   };
 }
 
@@ -35,10 +42,11 @@ export default async function ContactPage({
   setRequestLocale(locale);
 
   const t = await getTranslations("contact");
+  const tn = await getTranslations("nav");
 
   return (
     <div className="pt-16">
-      <SectionTitle label={t("label")} title={t("title")} sub={t("intro")} />
+      <SectionTitle as="h1" label={t("label")} title={t("title")} sub={t("intro")} />
 
       <nav
         aria-label={t("jump.label")}
@@ -60,22 +68,11 @@ export default async function ContactPage({
       <EnquiryForm />
       <StudioDetails />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(localBusinessJsonLd()),
-        }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbJsonLd(locale, [
-              { name: "Home", url: "/" },
-              { name: t("label"), url: "/contact" },
-            ])
-          ),
-        }}
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: tn("home"), url: "/" },
+          { name: tn("contact"), url: "/contact" },
+        ])}
       />
     </div>
   );

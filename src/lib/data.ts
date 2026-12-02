@@ -90,6 +90,9 @@ export const SERVICE_IMAGES: Record<ProjectCategory, ProjectImage> = {
   interiors: projectImage("mds-apartment", "1mds.jpg"),
 };
 
+/** Brankica's portrait on the Studio page. */
+export const FOUNDER_PHOTO = "/images/studio/brankica.jpg";
+
 // The figures on the Studio and home pages. Labels live in messages/*.json
 // under stats.<key>.
 export const STATS = [

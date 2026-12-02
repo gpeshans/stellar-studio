@@ -7,7 +7,7 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "images": "node scripts/build-images.mjs",
+    "images": "node scripts/build-images.mjs && node scripts/build-share-image.mjs",
     "lint": "eslint .",
     "lint:fix": "eslint . --fix"
   },

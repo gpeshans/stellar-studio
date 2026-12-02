@@ -1,16 +1,17 @@
 import type { MetadataRoute } from "next";
 import { PROJECTS } from "@/lib/data";
 import { routing } from "@/i18n/routing";
-import { SITE_URL } from "@/lib/metadata";
+import { pageUrl } from "@/lib/metadata";
 
+// No lastModified: the build time would mark every page as changed on every
+// deploy, and search engines learn to ignore dates that are always new.
 export default function sitemap(): MetadataRoute.Sitemap {
-  const baseUrl = SITE_URL;
-
   function alternates(path: string) {
     const languages: Record<string, string> = {};
     for (const locale of routing.locales) {
-      languages[locale] = `${baseUrl}/${locale}${path}`;
+      languages[locale] = pageUrl(locale, path);
     }
+    languages["x-default"] = pageUrl(routing.defaultLocale, path);
     return { languages };
   }
 
@@ -27,8 +28,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   for (const locale of routing.locales) {
     for (const page of staticPaths) {
       entries.push({
-        url: `${baseUrl}/${locale}${page.path}`,
-        lastModified: new Date(),
+        url: pageUrl(locale, page.path),
         changeFrequency: page.changeFrequency,
         priority: page.priority,
         alternates: alternates(page.path),
@@ -36,12 +36,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
 
     for (const project of PROJECTS) {
+      const path = `/projects/${project.slug}`;
       entries.push({
-        url: `${baseUrl}/${locale}/projects/${project.slug}`,
-        lastModified: new Date(),
+        url: pageUrl(locale, path),
         changeFrequency: "monthly",
         priority: 0.8,
-        alternates: alternates(`/projects/${project.slug}`),
+        alternates: alternates(path),
       });
     }
   }

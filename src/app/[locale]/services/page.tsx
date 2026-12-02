@@ -4,7 +4,13 @@ import { SERVICES, serviceAnchor, type ServiceKey } from "@/lib/data";
 import SectionTitle from "@/components/SectionTitle";
 import ServiceRow from "@/components/ServiceRow";
 import ContactCTA from "@/components/ContactCTA";
-import { breadcrumbJsonLd } from "@/lib/metadata";
+import JsonLd from "@/components/JsonLd";
+import {
+  breadcrumbJsonLd,
+  pageAlternates,
+  pageOpenGraph,
+  SITE_NAME,
+} from "@/lib/metadata";
 import { contactHref, isQuoteService } from "@/lib/enquiry";
 import type { Service } from "@/lib/types";
 
@@ -19,10 +25,11 @@ export async function generateMetadata({
   return {
     title: t("servicesTitle"),
     description: t("servicesDesc"),
-    openGraph: {
-      title: `${t("servicesTitle")} | Stellar Architecture Studio`,
+    alternates: pageAlternates(locale, "/services"),
+    openGraph: pageOpenGraph(locale, "/services", {
+      title: `${t("servicesTitle")} | ${SITE_NAME}`,
       description: t("servicesDesc"),
-    },
+    }),
   };
 }
 
@@ -36,6 +43,7 @@ export default async function ServicesPage({
 
   const t = await getTranslations("services");
   const ts = await getTranslations("data.services");
+  const tn = await getTranslations("nav");
 
   const service = (key: ServiceKey): Service => ({
     title: ts(`${key}.title`),
@@ -48,7 +56,7 @@ export default async function ServicesPage({
 
   return (
     <div className="pt-16">
-      <SectionTitle label={t("label")} title={t("title")} sub={t("sub")} />
+      <SectionTitle as="h1" label={t("label")} title={t("title")} sub={t("sub")} />
 
       <div className="px-[clamp(20px,5vw,72px)] pb-20">
         {SERVICES.map((key, i) => (
@@ -67,16 +75,11 @@ export default async function ServicesPage({
 
       <ContactCTA />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbJsonLd(locale, [
-              { name: "Home", url: "/" },
-              { name: t("title"), url: "/services" },
-            ])
-          ),
-        }}
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: tn("home"), url: "/" },
+          { name: tn("services"), url: "/services" },
+        ])}
       />
     </div>
   );

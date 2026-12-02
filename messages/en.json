@@ -30,7 +30,7 @@
     "address": "Bulevar Partizanski Odredi 106/1-42",
     "city": "Karposh, 1000 Skopje, Macedonia",
     "hours": "Mon–Fri, 08:00–16:00",
-    "copyright": "\u00a9 2025 Stellar Architecture Studio",
+    "copyright": "\u00a9 {year} Stellar Architecture Studio",
     "legal": "Privacy \u00b7 Terms"
   },
   "home": {
@@ -322,6 +322,22 @@
     "studioDesc": "Stellar was founded in Skopje in 2021. Meet Brankica, the architect who personally leads every project, and the collaborators we work with.",
     "contactTitle": "Contact",
     "contactDesc": "Request a quote for an architecture or interior project, or send us a message. Stellar Architecture Studio, Bulevar Partizanski Odredi 106/1-42, Karposh, Skopje."
+  },
+  "llms": {
+    "summary": "Architecture and interior design studio in Skopje, North Macedonia, founded in 2021 by architect Brankica, who leads every project herself. The studio designs houses, residential and commercial buildings and interiors, as a design project or turnkey, and offers consultations and interior glow-ups.",
+    "address": "Bulevar Partizanski Odredi 106/1-42, Karposh, 1000 Skopje, North Macedonia",
+    "area": "Based in Skopje, with projects in {countries} countries.",
+    "languages": "We work in Macedonian and English.",
+    "markdown": "Every page is in Macedonian (/mk/…, the default) and English (/en/…), and has a markdown version at the same address with .md added, e.g. /en/services.md.",
+    "facts": "Good to know",
+    "webPage": "Web page",
+    "overview": "Site overview",
+    "formOrEmail": "Use the form at {url}, or email {email}.",
+    "type": "Type",
+    "images": "Images",
+    "map": "Map",
+    "fullText": "Full text",
+    "fullTextDesc": "every English page in one file"
   },
   "data": {
     "projects": {

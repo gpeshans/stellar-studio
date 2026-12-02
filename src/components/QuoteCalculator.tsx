@@ -30,7 +30,7 @@ export default function QuoteCalculator() {
 
   return (
     <section id="quote" className="scroll-mt-20 px-[var(--pad)] pb-24">
-      <SectionLabel>{t("label")}</SectionLabel>
+      <SectionLabel as="h2">{t("label")}</SectionLabel>
       <div role="tablist" aria-label={t("label")} className="flex gap-10 border-b border-gray-5">
         {QUOTE_SERVICES.map((service) => {
           const selected = service === active;

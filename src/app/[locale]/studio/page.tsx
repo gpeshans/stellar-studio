@@ -4,7 +4,13 @@ import SectionTitle from "@/components/SectionTitle";
 import FounderNote from "@/components/FounderNote";
 import StatsBar from "@/components/StatsBar";
 import CollaboratorGrid from "@/components/CollaboratorGrid";
-import { breadcrumbJsonLd } from "@/lib/metadata";
+import JsonLd from "@/components/JsonLd";
+import {
+  breadcrumbJsonLd,
+  pageAlternates,
+  pageOpenGraph,
+  SITE_NAME,
+} from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -17,10 +23,11 @@ export async function generateMetadata({
   return {
     title: t("studioTitle"),
     description: t("studioDesc"),
-    openGraph: {
-      title: `${t("studioTitle")} | Stellar Architecture Studio`,
+    alternates: pageAlternates(locale, "/studio"),
+    openGraph: pageOpenGraph(locale, "/studio", {
+      title: `${t("studioTitle")} | ${SITE_NAME}`,
       description: t("studioDesc"),
-    },
+    }),
   };
 }
 
@@ -33,10 +40,11 @@ export default async function StudioPage({
   setRequestLocale(locale);
 
   const t = await getTranslations("studio");
+  const tn = await getTranslations("nav");
 
   return (
     <div className="pt-16">
-      <SectionTitle label={t("label")} title={t("title")} />
+      <SectionTitle as="h1" label={t("label")} title={t("title")} />
 
       <FounderNote />
 
@@ -66,16 +74,11 @@ export default async function StudioPage({
       />
       <CollaboratorGrid />
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbJsonLd(locale, [
-              { name: "Home", url: "/" },
-              { name: t("title"), url: "/studio" },
-            ])
-          ),
-        }}
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: tn("home"), url: "/" },
+          { name: tn("studio"), url: "/studio" },
+        ])}
       />
     </div>
   );

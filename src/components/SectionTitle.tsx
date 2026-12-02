@@ -5,6 +5,8 @@ interface SectionTitleProps {
   title: string;
   sub?: string;
   align?: "left" | "center";
+  /** h1 when this is the page's own title, as on Studio, Services, Projects and Contact. */
+  as?: "h1" | "h2";
 }
 
 export default function SectionTitle({
@@ -12,6 +14,7 @@ export default function SectionTitle({
   title,
   sub,
   align = "left",
+  as: Heading = "h2",
 }: SectionTitleProps) {
   return (
     <div
@@ -19,9 +22,9 @@ export default function SectionTitle({
       style={{ textAlign: align }}
     >
       <SectionLabel>{label}</SectionLabel>
-      <h2 className="font-display text-[clamp(28px,4.2vw,56px)] font-bold leading-[1.1] tracking-tight">
+      <Heading className="font-display text-[clamp(28px,4.2vw,56px)] font-bold leading-[1.1] tracking-tight">
         {title}
-      </h2>
+      </Heading>
       {sub && (
         <p
           className="font-body text-base font-light text-gray-2 mt-4 max-w-[520px]"

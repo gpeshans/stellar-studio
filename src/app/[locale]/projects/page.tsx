@@ -3,7 +3,13 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import SectionTitle from "@/components/SectionTitle";
 import ProjectBrowser, { ProjectList } from "@/components/ProjectBrowser";
-import { breadcrumbJsonLd } from "@/lib/metadata";
+import JsonLd from "@/components/JsonLd";
+import {
+  breadcrumbJsonLd,
+  pageAlternates,
+  pageOpenGraph,
+  SITE_NAME,
+} from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -16,10 +22,11 @@ export async function generateMetadata({
   return {
     title: t("projectsTitle"),
     description: t("projectsDesc"),
-    openGraph: {
-      title: `${t("projectsTitle")} | Stellar Architecture Studio`,
+    alternates: pageAlternates(locale, "/projects"),
+    openGraph: pageOpenGraph(locale, "/projects", {
+      title: `${t("projectsTitle")} | ${SITE_NAME}`,
       description: t("projectsDesc"),
-    },
+    }),
   };
 }
 
@@ -32,24 +39,20 @@ export default async function ProjectsPage({
   setRequestLocale(locale);
 
   const t = await getTranslations("projects");
+  const tn = await getTranslations("nav");
 
   return (
     <div className="pt-16">
-      <SectionTitle label={t("label")} title={t("title")} sub={t("sub")} />
+      <SectionTitle as="h1" label={t("label")} title={t("title")} sub={t("sub")} />
       {/* The filter reads the address, which the static page can't know. */}
       <Suspense fallback={<ProjectList category={null} />}>
         <ProjectBrowser />
       </Suspense>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(
-            breadcrumbJsonLd(locale, [
-              { name: "Home", url: "/" },
-              { name: t("title"), url: "/projects" },
-            ])
-          ),
-        }}
+      <JsonLd
+        data={breadcrumbJsonLd(locale, [
+          { name: tn("home"), url: "/" },
+          { name: tn("projects"), url: "/projects" },
+        ])}
       />
     </div>
   );
