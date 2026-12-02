@@ -70,10 +70,8 @@ export async function generateMetadata({
       index: true,
       follow: true,
     },
-    icons: {
-      icon: "/icon",
-      apple: "/apple-icon",
-    },
+    // Icons come from the files in src/app: favicon.ico, icon.tsx and
+    // apple-icon.tsx. Next.js adds their <link> tags itself.
   };
 }
 

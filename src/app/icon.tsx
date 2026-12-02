@@ -5,6 +5,8 @@ import { join } from "path";
 export const size = { width: 32, height: 32 };
 export const contentType = "image/png";
 
+// favicon.ico is drawn the same way by scripts/build-favicon.mjs;
+// run it again after changing this.
 export default async function Icon() {
   const font = readFileSync(
     join(process.cwd(), "public/fonts/CormorantGaramond-Medium.ttf")
