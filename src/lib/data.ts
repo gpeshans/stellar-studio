@@ -79,6 +79,25 @@ export const SERVICES = [
 ] as const;
 export type ServiceKey = (typeof SERVICES)[number];
 
+/**
+ * Architecture and Interiors each have their own page, /services/<service>.
+ * Their steps and questions in order; copy lives in messages/*.json under
+ * servicePages.<service>, keyed by name.
+ */
+export const SERVICE_PAGES: Record<
+  ProjectCategory,
+  { steps: readonly string[]; faq: readonly string[] }
+> = {
+  architecture: {
+    steps: ["quote", "concept", "documentation", "studies", "permit", "interiors"],
+    faq: ["duration", "start", "coordination", "outsideSkopje", "interiors", "quote"],
+  },
+  interiors: {
+    steps: ["quote", "visit", "concept", "design", "turnkey"],
+    faq: ["difference", "underConstruction", "commercial", "duration", "refresh", "quote"],
+  },
+};
+
 /** A service's anchor on the Services page, e.g. "day-with-architect". */
 export function serviceAnchor(key: ServiceKey) {
   return key.replace(/[A-Z]/g, (letter) => `-${letter.toLowerCase()}`);

@@ -10,9 +10,14 @@ interface ServiceRowProps {
   index: number;
   /** Link to the Contact page with this service picked. */
   cta: { label: string; href: ComponentProps<typeof Link>["href"] };
+  /** Link to the service's own page, for the services that have one. */
+  more?: { label: string; href: ComponentProps<typeof Link>["href"] };
 }
 
-export default function ServiceRow({ id, service, index, cta }: ServiceRowProps) {
+const LINK =
+  "group/link inline-flex items-center gap-2.5 border-b border-black pb-1 font-body text-xs font-medium tracking-[0.1em] uppercase text-black";
+
+export default function ServiceRow({ id, service, index, cta, more }: ServiceRowProps) {
   // The anchor sits on a wrapper that doesn't move. The row fades up from 24px
   // lower, so the browser would scroll to where the row is mid-animation, and
   // the row would end up partly under the header.
@@ -69,18 +74,19 @@ export default function ServiceRow({ id, service, index, cta }: ServiceRowProps)
               ))}
             </div>
           )}
-          <Link
-            href={cta.href}
-            className="group/cta mt-7 inline-flex items-center gap-2.5 border-b border-black pb-1 font-body text-xs font-medium tracking-[0.1em] uppercase text-black"
-          >
-            {cta.label}
-            <span
-              aria-hidden="true"
-              className="transition-transform duration-300 group-hover/cta:translate-x-1"
-            >
-              →
-            </span>
-          </Link>
+          <div className="mt-7 flex flex-wrap gap-x-8 gap-y-4">
+            {[more, cta].filter((link) => link !== undefined).map((link) => (
+              <Link key={link.label} href={link.href} className={LINK}>
+                {link.label}
+                <span
+                  aria-hidden="true"
+                  className="transition-transform duration-300 group-hover/link:translate-x-1"
+                >
+                  →
+                </span>
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </div>

@@ -44,6 +44,7 @@ export default async function ServicesPage({
   const t = await getTranslations("services");
   const ts = await getTranslations("data.services");
   const tn = await getTranslations("nav");
+  const th = await getTranslations("home");
 
   const service = (key: ServiceKey): Service => ({
     title: ts(`${key}.title`),
@@ -69,6 +70,11 @@ export default async function ServicesPage({
               label: t(isQuoteService(key) ? "requestQuote" : "sendEnquiry"),
               href: contactHref(key),
             }}
+            more={
+              isQuoteService(key)
+                ? { label: th("serviceLink"), href: `/services/${key}` }
+                : undefined
+            }
           />
         ))}
       </div>

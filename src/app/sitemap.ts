@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { PROJECTS } from "@/lib/data";
+import { QUOTE_SERVICES } from "@/lib/enquiry";
 import { routing } from "@/i18n/routing";
 import { pageUrl, SITE_URL } from "@/lib/metadata";
 
@@ -20,6 +21,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "/projects", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/studio", priority: 0.7, changeFrequency: "monthly" as const },
     { path: "/services", priority: 0.7, changeFrequency: "monthly" as const },
+    ...QUOTE_SERVICES.map((service) => ({
+      path: `/services/${service}`,
+      priority: 0.8,
+      changeFrequency: "monthly" as const,
+    })),
     { path: "/contact", priority: 0.6, changeFrequency: "yearly" as const },
   ];
 

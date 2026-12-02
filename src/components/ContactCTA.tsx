@@ -1,8 +1,12 @@
 import { useTranslations } from "next-intl";
+import { contactHref, type QuoteService } from "@/lib/enquiry";
 import Button from "./Button";
 
-/** The black band that closes the home and Services pages. */
-export default function ContactCTA() {
+/**
+ * The black band that closes the home and Services pages. On a service's own
+ * page, `service` makes the quote button open that service's form.
+ */
+export default function ContactCTA({ service }: { service?: QuoteService }) {
   const t = useTranslations("services");
 
   return (
@@ -14,7 +18,10 @@ export default function ContactCTA() {
         {t("ctaSub")}
       </p>
       <div className="flex flex-wrap justify-center gap-3">
-        <Button href={{ pathname: "/contact", hash: "quote" }} variant="inverted">
+        <Button
+          href={service ? contactHref(service) : { pathname: "/contact", hash: "quote" }}
+          variant="inverted"
+        >
           {t("requestQuote")}
         </Button>
         <Button href={{ pathname: "/contact", hash: "enquiry" }} variant="ghost">

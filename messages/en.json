@@ -338,6 +338,123 @@
     "fullText": "Full text",
     "fullTextDesc": "every English page in one file"
   },
+  "servicePages": {
+    "included": "What's included",
+    "process": "How it works",
+    "faq": "Frequently asked questions",
+    "architecture": {
+      "metaTitle": "House design and building permits",
+      "metaDescription": "House and building design from the first sketch to the building permit, with the engineers, studies and municipality coordinated for you.",
+      "title": "House and building design, through to the building permit",
+      "projects": "Our architecture projects",
+      "steps": {
+        "quote": {
+          "title": "First conversation and quote",
+          "desc": "Tell us where the plot is, how big the building should be and when you'd like to start, through the quote form or by phone. We prepare every quote personally and reply within 72 hours."
+        },
+        "concept": {
+          "title": "Concept",
+          "desc": "We study the plot and its urban plan and develop the concept with you: the layout, volumes, light and materials, until it is exactly what you want."
+        },
+        "documentation": {
+          "title": "Project documentation",
+          "desc": "With our engineers we prepare the complete documentation for the building: architecture, structure and installations."
+        },
+        "studies": {
+          "title": "Studies and reports",
+          "desc": "We arrange the studies and reports the permit requires, so nothing holds up the application."
+        },
+        "permit": {
+          "title": "Building permit",
+          "desc": "We handle the communication with the municipality and institutions through to the building permit, and keep you updated at every step."
+        },
+        "interiors": {
+          "title": "Interiors, if you like",
+          "desc": "We can also design the interior, so the building and its rooms are planned together from the start."
+        }
+      },
+      "faq": {
+        "duration": {
+          "q": "How long does it take to get a building permit?",
+          "a": "It depends on the size of the building, the plot and the municipality. With your quote we give you a timeline for each phase, and we keep you updated as we go."
+        },
+        "start": {
+          "q": "What do I need to get started?",
+          "a": "The location of the plot and a rough idea of what you'd like to build. If you have the excerpt from the urban plan, send it along. If you're still looking for a plot, tell us that too."
+        },
+        "coordination": {
+          "q": "Do you coordinate the engineers and the municipality?",
+          "a": "Yes. You have one point of contact, Brankica, and we coordinate the engineers, the studies and the communication with the municipality and institutions, so you can follow the progress without managing it."
+        },
+        "outsideSkopje": {
+          "q": "Do you work outside Skopje?",
+          "a": "Yes. Our projects include houses in Berovo and Suvi Laki and a petrol station in Tetovo, and we have worked on projects in {countries} countries."
+        },
+        "interiors": {
+          "q": "Can you design the interior as well?",
+          "a": "Yes. Interior design can be part of the project from the start, so the layout, light and furniture are planned together."
+        },
+        "quote": {
+          "q": "How do I get a quote?",
+          "a": "Fill in the short architecture form on the contact page: what you're planning, where, how big and when you'd like to start. We prepare every quote personally and reply within 72 hours."
+        }
+      }
+    },
+    "interiors": {
+      "metaTitle": "Interior design and turnkey fit-out",
+      "metaDescription": "Interior design for homes, shops, offices and hospitality spaces: a complete design project, or a turnkey space with contractors and installation coordinated.",
+      "title": "Interior design, as a design project or turnkey",
+      "projects": "Our interior projects",
+      "steps": {
+        "quote": {
+          "title": "First conversation and quote",
+          "desc": "Tell us about the space, its size and stage, and when you'd like to move in or open. We prepare every quote personally and reply within 72 hours."
+        },
+        "visit": {
+          "title": "Getting to know the space",
+          "desc": "We look at the space with you and talk through how it will be used: who lives or works there, what needs a place, and what you love."
+        },
+        "concept": {
+          "title": "Layout and concept",
+          "desc": "We plan the layout, light, materials and furniture around how you'll use the space, and agree the concept with you before the details."
+        },
+        "design": {
+          "title": "Design project",
+          "desc": "Complete drawings, specifications and visualizations, ready for the works."
+        },
+        "turnkey": {
+          "title": "Turnkey, if you choose it",
+          "desc": "We also run the realization: contractors, suppliers, orders and installation, through to the finished space."
+        }
+      },
+      "faq": {
+        "difference": {
+          "q": "What's the difference between a design project and turnkey?",
+          "a": "With a design project you get complete drawings, specifications and visualizations, and organize the works yourself. With turnkey we also run the realization, with the contractors, suppliers, orders and installation, through to the finished space."
+        },
+        "underConstruction": {
+          "q": "Can we start while the apartment is still being built?",
+          "a": "Yes, and it's often the best moment: walls, installations and lighting can still be planned around how you'll live."
+        },
+        "commercial": {
+          "q": "Do you design shops, offices and hospitality spaces?",
+          "a": "Yes. Alongside homes we design shops, offices and hospitality spaces, such as the Brash Fashion boutique in Shtip."
+        },
+        "duration": {
+          "q": "How long does an interior project take?",
+          "a": "It depends on the size of the space and on whether you choose a design project or turnkey. With your quote we give you a timeline for each phase."
+        },
+        "refresh": {
+          "q": "My home only needs a refresh. Can you help?",
+          "a": "Yes. Our interior glow-up brings a space to life with colour, light, textiles and art, without a renovation. You'll find it on the Services page."
+        },
+        "quote": {
+          "q": "How do I get a quote?",
+          "a": "Fill in the short interiors form on the contact page: the type of space, where, how big, what stage it's at and when you'd like to move in or open. We reply within 72 hours."
+        }
+      }
+    }
+  },
   "data": {
     "projects": {
       "gia-house": {

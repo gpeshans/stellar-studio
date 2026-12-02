@@ -50,6 +50,7 @@ export default function HomeServices() {
               {ts(`${key}.summary`)}
             </p>
             <div className="mt-9 flex flex-wrap gap-x-8 gap-y-4">
+              <ArrowLink href={`/services/${key}`}>{t("serviceLink")}</ArrowLink>
               <ArrowLink href={{ pathname: "/projects", query: { category: key } }}>
                 {t("viewProjects")}
               </ArrowLink>

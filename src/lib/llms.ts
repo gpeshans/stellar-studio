@@ -6,12 +6,19 @@ import {
   FEATURED_PROJECTS,
   PROJECT_CATEGORIES,
   PROJECTS,
+  SERVICE_PAGES,
   SERVICES,
   STATS,
   getProject,
   type ServiceKey,
 } from "./data";
-import { ENQUIRY_TOPICS, QUOTE_SERVICES, contactHref, isQuoteService } from "./enquiry";
+import {
+  ENQUIRY_TOPICS,
+  QUOTE_SERVICES,
+  contactHref,
+  isQuoteService,
+  type QuoteService,
+} from "./enquiry";
 import { QUOTE_FORMS, type QuoteField } from "./quote";
 import { SITE_NAME, SITE_URL, markdownUrl, pageUrl } from "./metadata";
 import type { Project } from "./types";
@@ -32,6 +39,7 @@ const LANGUAGE_NAMES: Record<string, string> = { en: "English", mk: "Макед�
 export const PAGE_PATHS = [
   "",
   "/services",
+  ...QUOTE_SERVICES.map((service) => `/services/${service}`),
   "/studio",
   "/projects",
   ...PROJECTS.map((project) => `/projects/${project.slug}`),
@@ -108,6 +116,11 @@ function projectLine(t: Translator, locale: string, project: Project) {
   return `${link(t(`${key}.title`), url)}: ${facts.join(" · ")}`;
 }
 
+/** Where a service is described: its own page, or the Services page. */
+function servicePath(key: ServiceKey) {
+  return isQuoteService(key) ? `/services/${key}` : "/services";
+}
+
 /** The Contact page link that opens a service's form, as the site's buttons do. */
 function contactUrl(locale: string, service: ServiceKey) {
   const { pathname, query, hash } = contactHref(service);
@@ -142,7 +155,7 @@ async function homePage(locale: string) {
   const t = await translator(locale);
   const services = SERVICES.map(
     (key) =>
-      `${link(t(`data.services.${key}.title`), markdownUrl(locale, "/services"))}: ` +
+      `${link(t(`data.services.${key}.title`), markdownUrl(locale, servicePath(key)))}: ` +
       t(`data.services.${key}.summary`)
   );
 
@@ -179,6 +192,7 @@ async function servicesPage(locale: string) {
       t(`${s}.desc`),
       points.length > 0 && list(points),
       options.length > 0 && list(options.map(({ title, desc }) => `**${title}**: ${desc}`)),
+      isQuoteService(key) && link(t("home.serviceLink"), markdownUrl(locale, servicePath(key))),
       link(t(cta), contactUrl(locale, key))
     );
   };
@@ -189,6 +203,43 @@ async function servicesPage(locale: string) {
     t("services.sub"),
     ...SERVICES.map(service),
     contactCta(t, locale)
+  );
+}
+
+/** Architecture or Interiors on its own page: included, process, FAQ, projects. */
+async function servicePage(locale: string, service: QuoteService) {
+  const t = await translator(locale);
+  const s = `data.services.${service}`;
+  const page = `servicePages.${service}`;
+  const { steps, faq } = SERVICE_PAGES[service];
+  const points: string[] = t.has(`${s}.points`) ? t.raw(`${s}.points`) : [];
+  const options: { title: string; desc: string }[] = t.has(`${s}.options`)
+    ? t.raw(`${s}.options`)
+    : [];
+  const projects = PROJECTS.filter((project) => project.category === service);
+
+  return blocks(
+    header(t, locale, `/services/${service}`, pageTitle(t(`${page}.metaTitle`))),
+    `> ${t(`${page}.title`)}`,
+    t(`${s}.audience`),
+    t(`${s}.desc`),
+    `## ${t("servicePages.included")}`,
+    points.length > 0 && list(points),
+    options.length > 0 && list(options.map(({ title, desc }) => `**${title}**: ${desc}`)),
+    `## ${t("servicePages.process")}`,
+    steps
+      .map((step, i) => `${i + 1}. **${t(`${page}.steps.${step}.title`)}**: ${t(`${page}.steps.${step}.desc`)}`)
+      .join("\n"),
+    `## ${t("servicePages.faq")}`,
+    ...faq.map((question) =>
+      blocks(
+        `### ${t(`${page}.faq.${question}.q`)}`,
+        t(`${page}.faq.${question}.a`, { countries: stat("countries") })
+      )
+    ),
+    `## ${t(`${page}.projects`)}`,
+    list(projects.map((project) => projectLine(t, locale, project))),
+    link(t("services.requestQuote"), contactUrl(locale, service))
   );
 }
 
@@ -324,6 +375,8 @@ async function pageBody(locale: string, path: string) {
     case "/contact":
       return contactPage(locale);
   }
+  const service = path.match(/^\/services\/([^/]+)$/)?.[1];
+  if (service) return isQuoteService(service) ? servicePage(locale, service) : null;
   const slug = path.match(/^\/projects\/([^/]+)$/)?.[1];
   return slug ? projectPage(locale, slug) : null;
 }
@@ -343,6 +396,8 @@ export async function llmsTxt() {
   const pages = [
     ["", "nav.home", "home.hero.sub"],
     ["/services", "nav.services", "metadata.servicesDesc"],
+    ["/services/architecture", "data.services.architecture.title", "servicePages.architecture.metaDescription"],
+    ["/services/interiors", "data.services.interiors.title", "servicePages.interiors.metaDescription"],
     ["/studio", "nav.studio", "metadata.studioDesc"],
     ["/projects", "nav.projects", "metadata.projectsDesc"],
     ["/contact", "nav.contact", "metadata.contactDesc"],

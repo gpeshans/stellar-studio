@@ -4,6 +4,7 @@ import { routing } from "@/i18n/routing";
 import type { Project } from "./types";
 import { CONTACT } from "./contact";
 import { FOUNDER_PHOTO, SERVICES, STATS, serviceAnchor } from "./data";
+import { isQuoteService } from "./enquiry";
 
 /** The site's public address, for canonical URLs, the sitemap and structured data. */
 export const SITE_URL = "https://stellararchitecture.com";
@@ -130,7 +131,10 @@ export async function siteJsonLd(locale: string) {
               "@type": "Service",
               name: t(`data.services.${key}.title`),
               description: t(`data.services.${key}.summary`),
-              url: `${pageUrl(locale, "/services")}#${serviceAnchor(key)}`,
+              // Architecture and Interiors have their own pages; the rest are on Services.
+              url: isQuoteService(key)
+                ? pageUrl(locale, `/services/${key}`)
+                : `${pageUrl(locale, "/services")}#${serviceAnchor(key)}`,
             },
           })),
         },
