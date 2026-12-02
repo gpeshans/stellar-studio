@@ -1,6 +1,7 @@
 import { useLocale, useTranslations } from "next-intl";
 import SectionLabel from "./SectionLabel";
 import { CONTACT, mapEmbedUrl } from "@/lib/contact";
+import { SITE_NAME } from "@/lib/metadata";
 
 const LABEL =
   "font-body text-[10px] font-medium tracking-[0.15em] uppercase text-gray-3 mb-2.5";
@@ -28,7 +29,7 @@ export default function StudioDetails() {
           <div>
             <p className={LABEL}>{t("address")}</p>
             <address className={`${LINE} not-italic`}>
-              Stellar Architecture Studio
+              {SITE_NAME}
               <br />
               {tf("address")}
               <br />

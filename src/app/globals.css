@@ -6,7 +6,8 @@
   --color-dark: #111111;
   --color-gray-1: #333333;
   --color-gray-2: #666666;
-  --color-gray-3: #999999;
+  /* The lightest grey that keeps small text readable on white (4.5:1). */
+  --color-gray-3: #767676;
   --color-gray-4: #cccccc;
   --color-gray-5: #e5e5e5;
 

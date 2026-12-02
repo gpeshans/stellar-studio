@@ -26,11 +26,11 @@
     "pages": "Pages",
     "social": "Social",
     "contact": "Contact",
-    "tagline": "Architecture studio based in Skopje, Macedonia. Designing spaces that inspire.",
+    "tagline": "Architecture studio based in Skopje, North Macedonia. Designing spaces that inspire.",
     "address": "Bulevar Partizanski Odredi 106/1-42",
-    "city": "Karposh, 1000 Skopje, Macedonia",
+    "city": "Karposh, 1000 Skopje, North Macedonia",
     "hours": "Mon–Fri, 08:00–16:00",
-    "copyright": "\u00a9 {year} Stellar Architecture Studio",
+    "copyright": "\u00a9 {year} Stellar Architecture",
     "legal": "Privacy \u00b7 Terms"
   },
   "home": {
@@ -311,17 +311,16 @@
     "collaborators": "Collaborators"
   },
   "metadata": {
-    "defaultTitle": "Stellar Architecture Studio \u2014 Skopje, Macedonia",
-    "titleTemplate": "{title} | Stellar Architecture Studio",
-    "description": "Architecture and interior design studio based in Skopje, Macedonia. Residential, commercial, and cultural projects designed with meticulous attention to context, materiality, and light.",
-    "projectsTitle": "Projects",
-    "projectsDesc": "Architecture and interior projects by Stellar Architecture Studio in Skopje: houses, apartments, children's rooms and commercial spaces in North Macedonia.",
-    "servicesTitle": "Services",
-    "servicesDesc": "Architecture for houses, residential and commercial buildings, interiors from design to turnkey, focused consultations and interior glow-ups. Every project is led personally by Brankica, founder of Stellar.",
-    "studioTitle": "Studio",
+    "homeTitle": "Architect & interior designer in Skopje",
+    "description": "Architecture studio in Skopje, North Macedonia: houses and buildings to the building permit, and interiors from design to turnkey, led by architect Brankica.",
+    "projectsTitle": "Projects: houses and interiors",
+    "projectsDesc": "Architecture and interior projects by Stellar Architecture from Skopje: houses, apartments, children's rooms and commercial spaces in North Macedonia.",
+    "servicesTitle": "House and interior design services",
+    "servicesDesc": "House, residential and commercial building design to the building permit, interior design from drawings to turnkey, and consultations with an architect.",
+    "studioTitle": "About the studio and architect Brankica",
     "studioDesc": "Stellar was founded in Skopje in 2021. Meet Brankica, the architect who personally leads every project, and the collaborators we work with.",
-    "contactTitle": "Contact",
-    "contactDesc": "Request a quote for an architecture or interior project, or send us a message. Stellar Architecture Studio, Bulevar Partizanski Odredi 106/1-42, Karposh, Skopje."
+    "contactTitle": "Request a quote or contact us",
+    "contactDesc": "Request a quote for a house or interior project and get a reply within 72 hours. Stellar Architecture, Bulevar Partizanski Odredi 106/1-42, Karposh, Skopje."
   },
   "llms": {
     "summary": "Architecture and interior design studio in Skopje, North Macedonia, founded in 2021 by architect Brankica, who leads every project herself. The studio designs houses, residential and commercial buildings and interiors, as a design project or turnkey, and offers consultations and interior glow-ups.",
@@ -343,54 +342,76 @@
     "projects": {
       "gia-house": {
         "title": "GIA House",
+        "metaTitle": "GIA House: modern house in Berovo",
+        "metaDescription": "A modern family house in Berovo, North Macedonia (2020, 500 m²), designed around natural light and open spaces, with a seamless link to the garden.",
         "description": "A modern residential house in Berovo, North Macedonia, designed with a focus on natural light and open spaces. The building features a clean, minimalist aesthetic with large windows and a seamless integration of indoor and outdoor living.",
         "location": "Berovo, North Macedonia",
         "client": "Private"
       },
       "brash-fashion": {
         "title": "Brash Fashion",
+        "metaTitle": "Brash Fashion: boutique interior, Shtip",
+        "metaDescription": "A fashion boutique in Shtip (2022, 100 m²) with central display islands, perimeter shelving, soft lighting and warm wood for a calm, gallery-like feel.",
         "description": "A contemporary fashion boutique designed around clarity, symmetry, and refined minimalism. The space features a clean grid layout with central display islands and perimeter shelving, creating intuitive circulation and strong visual balance. Neutral tones, soft integrated lighting, and natural wood accents highlight the merchandise while maintaining a calm, gallery-like atmosphere. The result is a modern retail environment that enhances product visibility and elevates the shopping experience.",
         "location": "Shtip, North Macedonia",
         "client": "Brash Fashion"
       },
       "alb-petrol": {
         "title": "ALB Petrol",
+        "metaTitle": "ALB Petrol: petrol station in Tetovo",
+        "metaDescription": "A petrol station facade in Tetovo (2022) with clean geometry, a bold cantilevered canopy and integrated LED lighting for strong visibility by day and night.",
         "description": "Modern petrol station facade defined by clean geometry, a bold cantilevered canopy, and integrated LED lighting for strong day-night visibility. A restrained palette and transparent storefront create a clear, durable, and recognizable architectural identity.",
         "location": "Tetovo, North Macedonia",
         "client": "ALB Petrol"
       },
       "sv-weekend-house": {
         "title": "SV Weekend House",
+        "metaTitle": "SV Weekend House in Suvi Laki",
+        "metaDescription": "A weekend house in Suvi Laki (2021, 100 m²) with large windows framing the views, a spacious deck reaching into the landscape and a warm, minimalist interior.",
         "description": "A weekend house located in the serene countryside of Suvi Laki, North Macedonia. The design emphasizes a strong connection to nature, with large windows framing picturesque views and a spacious deck that extends into the landscape. The interior features a warm, minimalist aesthetic with natural materials and an open floor plan that encourages relaxation and socializing.",
         "location": "Suvi Laki, North Macedonia",
         "client": "Private"
       },
       "gp-apartment": {
         "title": "GP Apartment",
+        "metaTitle": "GP Apartment: apartment interior design",
+        "metaDescription": "A finished apartment in navy velvet, warm oak and matte black: a slatted black screen, an oak-clad kitchen island and herringbone oak headboards.",
         "description": "A finished apartment, photographed after completion. Navy velvet and warm oak stand out against matte black: a slatted black screen frames the living room, the kitchen pairs black cabinets with an oak-clad island, and full-height white wardrobes disappear into the walls. The bedrooms continue with herringbone oak headboards and a walk-in wardrobe behind curtains."
       },
       "spk-apartment": {
         "title": "SPK Apartment",
+        "metaTitle": "SPK Apartment: family apartment interior",
+        "metaDescription": "A calm family apartment in white, oak and sage: a TV hidden in an oak wall, a sage-green kitchen, a house-shaped bed niche and terrazzo bathrooms.",
         "description": "A calm family apartment in white, oak and soft sage. In the living room a sliding panel hides the TV in an oak wall, and white shelving runs up to the ceiling. The kitchen continues in sage green around a round oak table. In the children's room the bed sits in a house-shaped niche next to a built-in desk, and the bathrooms are finished in terrazzo with black-framed glass."
       },
       "mds-apartment": {
         "title": "MDS Apartment",
+        "metaTitle": "MDS Apartment: modern apartment interior",
+        "metaDescription": "A warm, modern apartment on herringbone oak: a teal sofa, walnut from the kitchen to the entrance bench, and a bedroom with full-height wardrobes.",
         "description": "A warm, modern apartment on a herringbone oak floor. A teal sofa and round nesting tables set the tone in the living room, and the dining corner gathers around a round table under a black pendant. Walnut links the lit drinks cabinet, the kitchen and the entrance bench, while the bedroom pairs an upholstered grey headboard with full-height wardrobes and a small desk."
       },
       "ae-kids-room": {
         "title": "AE Kids' Room",
+        "metaTitle": "AE Kids' Room: children's room design",
+        "metaDescription": "A children's room in white, light oak and mustard: a built-in bed cabin, storage steps, wardrobes with round yellow handles and a desk under the window.",
         "description": "A children's room in white, light oak and mustard yellow. The bed sits in a built-in cabin with a scalloped, upholstered headboard and soft lighting, reached by steps that double as storage. Wardrobes with round yellow handles line the wall, and the desk under the window has its own yellow bookshelf."
       },
       "dkk-apartment": {
         "title": "DKK Apartment",
+        "metaTitle": "DKK Apartment: bright apartment interior",
+        "metaDescription": "A bright apartment in grey, white and light oak: open oak shelving, a floating TV unit, a dusty-pink children's bed unit and a full-height mirror in the hall.",
         "description": "A bright apartment in soft grey, white and light oak. The living room opens onto the dining table, with open oak shelving and a floating TV cabinet keeping the walls light. In the children's room the bed, storage steps and wardrobe form a single dusty-pink unit, and the entrance hall pairs a full-height mirror with a bench and built-in wardrobes."
       },
       "js-kids-room": {
         "title": "JS Kids' Room",
+        "metaTitle": "JS Kids' Room: room for two children",
+        "metaDescription": "A shared room for two children: a built-in bunk bed with storage steps, a mountain mural, a house-shaped play kitchen and a desk by the window.",
         "description": "A shared room for two children. A built-in bunk bed with storage steps and mint drawers keeps the floor free for play, while a mountain mural with forest animals and a house-shaped play kitchen set the mood. A desk by the window and full-height wardrobes complete the room, and the cut-away drawing shows how it all fits together."
       },
       "kei-apartment": {
         "title": "KEI Apartment",
+        "metaTitle": "KEI Apartment: bedroom interior design",
+        "metaDescription": "A calm bedroom in white, oak and grey: wardrobes around an oak-lined bed niche with built-in reading lights, and a dressing table with an arched mirror.",
         "description": "A calm bedroom in white, oak and soft grey. Wardrobes wrap around the bed, which sits in an oak-lined niche with built-in reading lights, so storage never crowds the room. A slim white dressing table with an arched mirror stands by the window, and a walk-in wardrobe keeps everything else out of sight."
       }
     },

@@ -33,8 +33,12 @@ export async function generateMetadata({
   if (!project) return {};
 
   const t = await getTranslations({ locale, namespace: "data.projects" });
-  const title = t(`${slug}.title`);
-  const description = t(`${slug}.description`);
+  // Search results show a short title and description saying what and where;
+  // a new project without them falls back to its name and full text.
+  const text = (key: string, fallback: string) =>
+    t.has(`${slug}.${key}`) ? t(`${slug}.${key}`) : t(`${slug}.${fallback}`);
+  const title = text("metaTitle", "title");
+  const description = text("metaDescription", "description");
   return {
     title,
     description,

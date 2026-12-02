@@ -92,21 +92,28 @@ export default function Hero() {
               {location && ` · ${location}`}
             </span>
           </Link>
-          <div className="mt-4 flex gap-2 lg:justify-end" role="tablist" aria-label={tc("heroSlides")}>
+          {/* Each bar sits in a button at least 24px square, big enough to tap.
+              The margins keep the bars exactly where the 3px bars were. */}
+          <div className="mt-1.5 -mb-2.5 flex lg:justify-end" role="tablist" aria-label={tc("heroSlides")}>
             {HERO_PROJECTS.map((h, i) => (
               <button
                 key={h.slug}
                 onClick={() => setIdx(i)}
-                className="h-[3px] border-none cursor-pointer rounded-sm transition-all duration-500"
-                style={{
-                  width: i === idx ? 28 : 8,
-                  background: i === idx ? "white" : "rgba(255,255,255,0.3)",
-                  transitionTimingFunction: "var(--ease-smooth)",
-                }}
+                className="flex h-6 min-w-6 items-center justify-center bg-transparent border-none cursor-pointer"
                 role="tab"
                 aria-selected={i === idx}
                 aria-label={tc("slide", { num: i + 1, title: tp(`${h.slug}.title`) })}
-              />
+              >
+                <span
+                  aria-hidden="true"
+                  className="block h-[3px] rounded-sm transition-all duration-500"
+                  style={{
+                    width: i === idx ? 28 : 8,
+                    background: i === idx ? "white" : "rgba(255,255,255,0.3)",
+                    transitionTimingFunction: "var(--ease-smooth)",
+                  }}
+                />
+              </button>
             ))}
           </div>
         </div>

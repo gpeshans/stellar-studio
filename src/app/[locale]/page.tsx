@@ -9,7 +9,7 @@ import HomeServices from "@/components/HomeServices";
 import ContactCTA from "@/components/ContactCTA";
 import Button from "@/components/Button";
 import { FEATURED_PROJECTS } from "@/lib/data";
-import { pageAlternates, pageOpenGraph } from "@/lib/metadata";
+import { pageAlternates, pageOpenGraph, SITE_NAME } from "@/lib/metadata";
 
 export async function generateMetadata({
   params,
@@ -22,7 +22,7 @@ export async function generateMetadata({
   return {
     alternates: pageAlternates(locale, ""),
     openGraph: pageOpenGraph(locale, "", {
-      title: t("defaultTitle"),
+      title: `${t("homeTitle")} | ${SITE_NAME}`,
       description: t("description"),
     }),
   };

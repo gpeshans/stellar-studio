@@ -58,7 +58,7 @@ export async function generateMetadata({
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: t("defaultTitle"),
+      default: `${t("homeTitle")} | ${SITE_NAME}`,
       template: `%s | ${SITE_NAME}`,
     },
     description: t("description"),

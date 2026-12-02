@@ -1,7 +1,7 @@
 import type { MetadataRoute } from "next";
 import { PROJECTS } from "@/lib/data";
 import { routing } from "@/i18n/routing";
-import { pageUrl } from "@/lib/metadata";
+import { pageUrl, SITE_URL } from "@/lib/metadata";
 
 // No lastModified: the build time would mark every page as changed on every
 // deploy, and search engines learn to ignore dates that are always new.
@@ -42,6 +42,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
         changeFrequency: "monthly",
         priority: 0.8,
         alternates: alternates(path),
+        // So Google Images can find every photo of the project.
+        images: project.images.map((image) => `${SITE_URL}${image.src}`),
       });
     }
   }

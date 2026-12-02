@@ -7,7 +7,8 @@ import { FOUNDER_PHOTO, SERVICES, STATS, serviceAnchor } from "./data";
 
 /** The site's public address, for canonical URLs, the sitemap and structured data. */
 export const SITE_URL = "https://stellararchitecture.com";
-export const SITE_NAME = "Stellar Architecture Studio";
+/** The studio's name everywhere: titles, structured data, llms.txt, the footer. */
+export const SITE_NAME = "Stellar Architecture";
 
 /** The link-preview image for pages without their own; `npm run images` builds it. */
 const SHARE_IMAGE = { url: "/og-default.jpg", width: 1200, height: 630 };
@@ -97,8 +98,8 @@ export async function siteJsonLd(locale: string) {
         "@type": "ProfessionalService",
         "@id": STUDIO_ID,
         name: SITE_NAME,
-        // The studio's name on Google Maps.
-        alternateName: "Stellar.Architecture",
+        // Earlier names: the site's until December 2026, and Google Maps'.
+        alternateName: ["Stellar Architecture Studio", "Stellar.Architecture"],
         description: t("llms.summary"),
         url: pageUrl(locale, ""),
         logo: { "@type": "ImageObject", url: `${SITE_URL}/apple-icon`, width: 180, height: 180 },

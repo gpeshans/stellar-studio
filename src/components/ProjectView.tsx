@@ -63,7 +63,9 @@ function Shot({ image, title, number, count, sizes, onOpen }: ShotProps) {
         src={image.src}
         alt={t("imageAlt", { title, number })}
         fill
-        preload={number === 1}
+        // The first image is the page's largest; fetch it straight away.
+        loading={number === 1 ? "eager" : undefined}
+        fetchPriority={number === 1 ? "high" : undefined}
         className="object-cover"
         sizes={sizes}
       />

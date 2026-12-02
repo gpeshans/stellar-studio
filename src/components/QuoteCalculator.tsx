@@ -48,7 +48,7 @@ export default function QuoteCalculator() {
               className={`-mb-px border-b-2 pb-4 font-display text-[clamp(24px,3vw,40px)] font-bold tracking-tight transition-colors duration-300 ${
                 selected
                   ? "border-black text-black"
-                  : "border-transparent text-gray-4 hover:text-gray-2"
+                  : "border-transparent text-gray-3 hover:text-gray-2"
               }`}
             >
               {t(`tabs.${service}`)}
