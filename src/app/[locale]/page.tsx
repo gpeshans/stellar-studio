@@ -20,6 +20,7 @@ export async function generateMetadata({
   const t = await getTranslations({ locale, namespace: "metadata" });
 
   return {
+    title: { absolute: `${t("homeTitle")} | ${SITE_NAME}` },
     alternates: pageAlternates(locale, ""),
     openGraph: pageOpenGraph(locale, "", {
       title: `${t("homeTitle")} | ${SITE_NAME}`,

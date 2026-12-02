@@ -1,6 +1,8 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
+// Its title is the layout's default title. That shows only here: every page
+// sets its own, the home page included.
 export default function NotFound() {
   const t = useTranslations("notFound");
 

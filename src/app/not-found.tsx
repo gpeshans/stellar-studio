@@ -1,4 +1,10 @@
+import type { Metadata } from "next";
 import Link from "next/link";
+import { NOT_FOUND_TITLE } from "@/lib/metadata";
+
+export const metadata: Metadata = {
+  title: NOT_FOUND_TITLE,
+};
 
 export default function RootNotFound() {
   return (

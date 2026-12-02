@@ -14,6 +14,7 @@ import SkipLink from "@/components/SkipLink";
 import ScrollIndicator from "@/components/ScrollIndicator";
 import JsonLd from "@/components/JsonLd";
 import {
+  NOT_FOUND_TITLE,
   openGraphDefaults,
   siteJsonLd,
   SITE_NAME,
@@ -52,13 +53,21 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>;
 }): Promise<Metadata> {
   const { locale } = await params;
+  // Not a language: the layout shows the English root 404 page, but the
+  // metadata still comes from here, so give it that page's title.
+  if (!hasLocale(routing.locales, locale)) return { title: NOT_FOUND_TITLE };
   const t = await getTranslations({ locale, namespace: "metadata" });
+  const tnf = await getTranslations({ locale, namespace: "notFound" });
 
   // Each page adds its own canonical and language links (pageAlternates).
   return {
     metadataBase: new URL(SITE_URL),
     title: {
-      default: `${t("homeTitle")} | ${SITE_NAME}`,
+      // Every page sets its own title, the home page included, so the
+      // default only shows on the 404 page. (The 404 page can't set its own:
+      // it gets no locale, and next-intl would read the headers instead,
+      // which breaks static rendering.)
+      default: `${tnf("title")} | ${SITE_NAME}`,
       template: `%s | ${SITE_NAME}`,
     },
     description: t("description"),

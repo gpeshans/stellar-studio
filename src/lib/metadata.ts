@@ -11,6 +11,9 @@ export const SITE_URL = "https://stellararchitecture.com";
 /** The studio's name everywhere: titles, structured data, llms.txt, the footer. */
 export const SITE_NAME = "Stellar Architecture";
 
+/** The title of the English root 404 page, for addresses outside /en and /mk. */
+export const NOT_FOUND_TITLE = `Page not found | ${SITE_NAME}`;
+
 /** The link-preview image for pages without their own; `npm run images` builds it. */
 const SHARE_IMAGE = { url: "/og-default.jpg", width: 1200, height: 630 };
 
