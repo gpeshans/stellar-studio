@@ -18,10 +18,15 @@ const ICONS: Record<string, string> = {
     "M4.5 7.3a1.8 1.8 0 1 0 3.6 0a1.8 1.8 0 1 0-3.6 0ZM4.7 10H7.9V18.8H4.7ZM9.9 10H13.1V11.4C13.6 10.6 14.7 9.8 16.3 9.8C19.1 9.8 19.4 11.6 19.4 14V18.8H16.2V14.6C16.2 13.6 16.1 12.6 14.9 12.6C13.6 12.6 13.1 13.4 13.1 14.6V18.8H9.9Z",
 };
 
-/** The studio's profiles in CONTACT.social, as icons. Black, cobalt on hover. */
-export default function SocialLinks({ className = "" }: { className?: string }) {
+/**
+ * The studio's profiles in CONTACT.social, as icons. Black, cobalt on hover.
+ * `small` is the size in the home page's footer, over the photo.
+ */
+export default function SocialLinks({ className = "", small = false }: { className?: string; small?: boolean }) {
+  const box = small ? "size-5" : "size-6 md:size-[22px]";
+  const icon = small ? "size-[15px]" : "size-[19px] md:size-[18px]";
   return (
-    <ul className={`flex items-center gap-4 md:gap-3.5 ${className}`}>
+    <ul className={`flex items-center ${small ? "gap-2.5" : "gap-4 md:gap-3.5"} ${className}`}>
       {CONTACT.social.map(({ name, url }) => (
         <li key={name}>
           <a
@@ -30,14 +35,14 @@ export default function SocialLinks({ className = "" }: { className?: string }) 
             rel="noopener noreferrer"
             aria-label={name}
             title={name}
-            className="flex size-6 items-center justify-center transition-colors hover:text-cobalt md:size-[22px]"
+            className={`flex ${box} items-center justify-center transition-colors hover:text-cobalt`}
           >
             <svg
               viewBox="0 0 24 24"
               aria-hidden="true"
               focusable="false"
               fillRule="evenodd"
-              className="size-[19px] fill-current md:size-[18px]"
+              className={`${icon} fill-current`}
             >
               <path d={ICONS[name]} />
             </svg>

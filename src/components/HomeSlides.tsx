@@ -4,8 +4,11 @@ import { useEffect, useState, useSyncExternalStore } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { CONTACT } from "@/lib/contact";
 import { HOME_SLIDES } from "@/lib/data";
+import LanguageSwitcher from "./LanguageSwitcher";
 import Logo from "./Logo";
+import SocialLinks from "./SocialLinks";
 
 const INTERVAL = 5000;
 const MENU = [
@@ -33,7 +36,7 @@ export default function HomeSlides() {
   const th = useTranslations("home");
   const tn = useTranslations("nav");
   const tc = useTranslations("common");
-  const tp = useTranslations("data.projects");
+  const tf = useTranslations("footer");
 
   const reducedMotion = useSyncExternalStore(
     subscribe,
@@ -55,15 +58,14 @@ export default function HomeSlides() {
     return () => clearInterval(timer);
   }, [playing]);
 
-  const slide = HOME_SLIDES[index];
-  const corner = "absolute bottom-[calc(var(--spacing-hpad)*0.9)] z-10 text-small leading-[1.3] transition-colors hover:text-cobalt";
+  const link = "transition-colors hover:text-cobalt";
 
   return (
     <section aria-label={tc("heroSlides")} className="relative h-svh min-h-[480px] overflow-hidden">
       <h1 className="sr-only">{th("hero.title")}</h1>
 
-      {/* Framed within the page margins on wide screens, edge to edge on phones. */}
-      <div className="absolute inset-0 bg-[#e9e7e3] md:inset-x-[calc(var(--spacing-side)-16px)]">
+      {/* The photo fills the screen, edge to edge. */}
+      <div className="absolute inset-0 bg-[#e9e7e3]">
         {HOME_SLIDES.map(
           (s, i) =>
             i <= furthest + 1 && (
@@ -102,12 +104,35 @@ export default function HomeSlides() {
         </ul>
       </nav>
 
-      <Link href={`/projects/${slide.slug}`} className={`${corner} left-side`}>
-        {tp(`${slide.slug}.title`)}
-      </Link>
-      <button type="button" onClick={() => setChoice(playing ? "pause" : "play")} className={`${corner} right-side`}>
+      {/* The slideshow's pause, for keyboard and screen reader users: hidden
+          until it's reached with Tab. Reduced motion starts it paused. */}
+      <button
+        type="button"
+        onClick={() => setChoice(playing ? "pause" : "play")}
+        className="sr-only z-20 bg-paper px-3 py-1.5 text-small focus:not-sr-only focus:absolute focus:top-[30%] focus:right-side"
+      >
         {playing ? th("pause") : th("play")}
       </button>
+
+      {/* The home page's footer, over the photo, so the page needs no
+          scrolling. It spans the photo's full width: from 1024px three columns
+          on two rows (email and phone; the city and icons; the © line and the
+          language), below that email and icons, phone and language, then the
+          © line. */}
+      <footer className="absolute inset-x-hpad bottom-[calc(var(--spacing-hpad)*0.9)] z-10 grid grid-cols-[1fr_auto] items-center gap-x-4 gap-y-1 text-[12px] leading-[1.5] [grid-template-areas:'email_icons'_'phone_lang'_'copy_copy'] md:text-[13px] lg:grid-cols-[1fr_auto_1fr] lg:[grid-template-areas:'email_city_copy'_'phone_icons_lang']">
+        <a href={`mailto:${CONTACT.email}`} className={`justify-self-start [grid-area:email] ${link}`}>
+          {CONTACT.email}
+        </a>
+        <a href={`tel:${CONTACT.phoneE164}`} className={`justify-self-start [grid-area:phone] ${link}`}>
+          {CONTACT.phone}
+        </a>
+        <p className="hidden justify-self-center text-center [grid-area:city] lg:block">{tf("location")}</p>
+        <SocialLinks small className="justify-self-end [grid-area:icons] lg:justify-self-center" />
+        <p className="mt-1 justify-self-start [grid-area:copy] lg:mt-0 lg:justify-self-end lg:text-right">
+          {tf("copyright", { year: String(new Date().getFullYear()) })}
+        </p>
+        <LanguageSwitcher align="end" className="justify-self-end text-[12px] [grid-area:lang] md:text-[13px]" />
+      </footer>
     </section>
   );
 }

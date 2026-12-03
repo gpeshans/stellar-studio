@@ -13,7 +13,14 @@ const ORDER: Locale[] = ["mk", "en"];
  * current language, opening upward to the others. Albanian is listed as
  * coming soon.
  */
-export default function LanguageSwitcher() {
+export default function LanguageSwitcher({
+  className = "text-[14px]",
+  align = "center",
+}: {
+  className?: string;
+  /** Where the list opens: centred on the button, or ending at its right edge. */
+  align?: "center" | "end";
+}) {
   const locale = useLocale() as Locale;
   const pathname = usePathname();
   const t = useTranslations("language");
@@ -38,7 +45,7 @@ export default function LanguageSwitcher() {
   }, [open]);
 
   return (
-    <div ref={box} className="relative text-[14px] leading-[1.2]">
+    <div ref={box} className={`relative leading-[1.2] ${className}`}>
       <button
         type="button"
         aria-expanded={open}
@@ -58,7 +65,9 @@ export default function LanguageSwitcher() {
       {open && (
         <ul
           id="language-list"
-          className="absolute bottom-[calc(100%+8px)] left-1/2 z-20 min-w-[118px] -translate-x-1/2 bg-paper py-1.5 text-left shadow-[0_0_0_1px_rgba(0,0,0,0.14),0_10px_24px_-12px_rgba(0,0,0,0.3)]"
+          className={`absolute bottom-[calc(100%+8px)] z-20 min-w-[118px] bg-paper py-1.5 text-left shadow-[0_0_0_1px_rgba(0,0,0,0.14),0_10px_24px_-12px_rgba(0,0,0,0.3)] ${
+            align === "end" ? "right-0" : "left-1/2 -translate-x-1/2"
+          }`}
         >
           {ORDER.map((loc) => (
             <li key={loc}>
