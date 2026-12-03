@@ -83,7 +83,8 @@
     "collaborators": {
       "title": "Me kë punojmë",
       "sub": "Inxhinierë, prodhues mobiljesh dhe studio partnere, të cilëve u besojmë në çdo fazë të projektit."
-    }
+    },
+    "learnMoreAbout": "për {service}"
   },
   "contact": {
     "title": "Le të flasim për projektin tuaj",

@@ -29,6 +29,7 @@ export default function AboutServices() {
           {main && (
             <Link href={`/services/${key}`} className={LINK}>
               {th("serviceLink")}
+              <span className="sr-only"> {ts("learnMoreAbout", { service: t(`${key}.title`) })}</span>
             </Link>
           )}
           <Link href={contactHref(key)} className={LINK}>

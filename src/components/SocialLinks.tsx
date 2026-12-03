@@ -23,10 +23,12 @@ const ICONS: Record<string, string> = {
  * `small` is the size in the home page's footer, over the photo.
  */
 export default function SocialLinks({ className = "", small = false }: { className?: string; small?: boolean }) {
-  const box = small ? "size-5" : "size-6 md:size-[22px]";
+  // Tap targets at least 24px (WCAG 2.5.8). The gap keeps the icons 15px apart
+  // and the negative margin keeps them where the 20px boxes had them.
+  const box = small ? "size-6" : "size-6 md:size-[22px]";
   const icon = small ? "size-[15px]" : "size-[19px] md:size-[18px]";
   return (
-    <ul className={`flex items-center ${small ? "gap-2.5" : "gap-4 md:gap-3.5"} ${className}`}>
+    <ul className={`flex items-center ${small ? "-mx-0.5 gap-1.5" : "gap-4 md:gap-3.5"} ${className}`}>
       {CONTACT.social.map(({ name, url }) => (
         <li key={name}>
           <a

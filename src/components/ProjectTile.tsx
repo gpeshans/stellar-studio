@@ -20,6 +20,7 @@ export default function ProjectTile({ project, eager = false }: { project: Proje
           fill
           sizes="(min-width: 768px) 27vw, 46vw"
           loading={eager ? "eager" : undefined}
+          fetchPriority={eager ? "high" : undefined}
           className="object-cover transition-opacity duration-300 group-hover:opacity-90"
           style={{ objectPosition: project.tile.position }}
         />

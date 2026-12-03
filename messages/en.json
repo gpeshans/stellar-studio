@@ -83,7 +83,8 @@
     "collaborators": {
       "title": "Who we work with",
       "sub": "Engineers, furniture makers and partner studios we trust with every phase of a project."
-    }
+    },
+    "learnMoreAbout": "about {service}"
   },
   "contact": {
     "title": "Let's talk about your project",

@@ -11,8 +11,8 @@ export default function WorkGrid({ projects, filters }: { projects: Project[]; f
   // The tiles are rendered here, on the server; the grid only picks which to show.
   const tiles = projects.map((project, i) => ({
     slug: project.slug,
-    // The first row is in view when the page opens.
-    tile: <ProjectTile project={project} eager={i < 3} />,
+    // In view when the page opens: two rows on phones, the first row on wider screens.
+    tile: <ProjectTile project={project} eager={i < 4} />,
   }));
   return <ProjectGrid tiles={tiles} filters={filters} />;
 }
