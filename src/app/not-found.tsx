@@ -6,26 +6,23 @@ export const metadata: Metadata = {
   title: NOT_FOUND_TITLE,
 };
 
+// For addresses outside /mk and /en, which get no layout, fonts or styles:
+// the localised 404 page's look, in plain inline styles.
 export default function RootNotFound() {
   return (
     <html lang="en">
-      <body>
-        <div style={{ minHeight: "70vh", display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", textAlign: "center", padding: "64px 24px" }}>
-          <p style={{ fontSize: 11, fontWeight: 500, letterSpacing: "0.18em", textTransform: "uppercase", color: "#888", marginBottom: 16 }}>
-            404
-          </p>
-          <h1 style={{ fontSize: 48, fontWeight: 700, letterSpacing: "-0.02em", marginBottom: 16 }}>
-            Page not found
-          </h1>
-          <p style={{ fontSize: 15, fontWeight: 300, color: "#666", marginBottom: 40, maxWidth: 400 }}>
+      <body style={{ margin: 0, background: "#fff", color: "#000", fontFamily: '"Helvetica Neue", Arial, sans-serif' }}>
+        <div style={{ maxWidth: 640, minHeight: "70vh", margin: "0 auto", padding: "96px 24px", lineHeight: 1.6 }}>
+          <p style={{ fontSize: 15, color: "#6b6b6b", margin: 0 }}>404</p>
+          <h1 style={{ fontSize: 36, fontWeight: 400, lineHeight: 1.15, margin: "8px 0 0" }}>Page not found</h1>
+          <p style={{ fontSize: 17, margin: "16px 0 0" }}>
             The page you are looking for does not exist or has been moved.
           </p>
-          <Link
-            href="/"
-            style={{ background: "#000", color: "#fff", padding: "15px 48px", fontSize: 12, fontWeight: 500, letterSpacing: "0.1em", textTransform: "uppercase", textDecoration: "none" }}
-          >
-            Back to home
-          </Link>
+          <p style={{ fontSize: 21, margin: "28px 0 0" }}>
+            <Link href="/" style={{ color: "#1f4fd8", textDecoration: "none" }}>
+              Back to home
+            </Link>
+          </p>
         </div>
       </body>
     </html>

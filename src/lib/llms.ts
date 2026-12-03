@@ -3,7 +3,7 @@ import { routing } from "@/i18n/routing";
 import { CONTACT } from "./contact";
 import {
   COLLABORATORS,
-  FEATURED_PROJECTS,
+  HOME_SLIDES,
   PROJECT_CATEGORIES,
   PROJECTS,
   SERVICE_PAGES,
@@ -82,15 +82,6 @@ function contactDetails(t: Translator) {
   );
 }
 
-/** The "Planning a house…?" invitation that ends the home and services pages. */
-function contactCta(t: Translator, locale: string) {
-  return blocks(
-    `## ${t("services.ctaHeading")}`,
-    t("services.ctaSub"),
-    link(t("services.requestQuote"), markdownUrl(locale, "/contact"))
-  );
-}
-
 function stats(t: Translator) {
   return list(STATS.map(({ key, value }) => `${t(`stats.${key}`)}: ${value}`));
 }
@@ -121,26 +112,27 @@ function contactUrl(locale: string, service: ServiceKey) {
 
 async function homePage(locale: string) {
   const t = await translator(locale);
-  const services = SERVICES.map(
-    (key) =>
-      `${link(t(`data.services.${key}.title`), markdownUrl(locale, servicePath(key)))}: ` +
-      t(`data.services.${key}.summary`)
+  // The home page's menu, with what each page holds.
+  const pages = [
+    ["/projects", "nav.projects", "metadata.projectsDesc"],
+    ["/studio", "nav.studio", "metadata.studioDesc"],
+    ["/contact", "nav.contact", "metadata.contactDesc"],
+  ] as const;
+  const slideshow = HOME_SLIDES.map(({ slug }) => getProject(slug)).filter(
+    (project) => project !== undefined
   );
 
   return blocks(
     header(t, locale, "", SITE_NAME),
     `> ${t("home.hero.title")}`,
     t("home.hero.sub"),
-    `## ${t("home.intro.heading")}`,
-    t("home.intro.paragraph"),
-    stats(t),
-    `## ${t("home.featuredProjects")}`,
-    t("home.featuredProjectsSub"),
-    list(FEATURED_PROJECTS.map((project) => projectLine(t, locale, project))),
-    link(t("common.allProjects"), markdownUrl(locale, "/projects")),
-    `## ${t("home.services")}`,
-    list(services),
-    contactCta(t, locale)
+    list(
+      pages.map(
+        ([path, name, description]) => `${link(t(name), markdownUrl(locale, path))}: ${t(description)}`
+      )
+    ),
+    `## ${t("nav.projects")}`,
+    list(slideshow.map((project) => projectLine(t, locale, project)))
   );
 }
 
@@ -271,10 +263,10 @@ async function contactPage(locale: string) {
     header(t, locale, "/contact", pageTitle(t("metadata.contactTitle"))),
     `> ${t("contact.title")}`,
     t("contact.intro"),
-    `${t("contact.quote.note")} ` +
+    `${t("contact.form.note")} ` +
       t("llms.formOrEmail", { url: pageUrl(locale, "/contact"), email: CONTACT.email }),
     list([
-      `**${t("contact.quote.architecture.steps.planning")}**: ${services.join("; ")}`,
+      `**${t("contact.form.planning")}**: ${services.join("; ")}`,
       [t("contact.form.name"), t("contact.form.email"), t("contact.form.phoneOptional")].join(", "),
       t("contact.form.messageOptional"),
     ]),
@@ -345,8 +337,7 @@ export async function llmsTxt() {
     list(services),
     `### ${t("llms.facts")}`,
     list([
-      t("contact.quote.note"),
-      t("contact.enquiry.intro"),
+      t("contact.form.note"),
       t("llms.languages"),
       t("llms.area", { countries: stat("countries") }),
     ]),

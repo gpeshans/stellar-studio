@@ -1,17 +1,9 @@
 {
   "common": {
-    "brand": "stellar",
-    "brandSub": "Architecture",
-    "viewProject": "View Project",
-    "allProjects": "All Projects",
-    "theStudio": "The Studio",
-    "getInTouch": "Get in Touch",
     "sendMessage": "Send message",
     "sending": "Sending...",
-    "backToHome": "Back to Home",
     "skipToMain": "Skip to main content",
-    "heroSlides": "Hero slides",
-    "slide": "Slide {num}: {title}"
+    "heroSlides": "Hero slides"
   },
   "nav": {
     "home": "Home",
@@ -19,8 +11,7 @@
     "studio": "Studio",
     "services": "Services",
     "contact": "Contact",
-    "menu": "Menu",
-    "close": "Close"
+    "menu": "Menu"
   },
   "menu": {
     "work": "work",
@@ -33,49 +24,29 @@
   },
   "footer": {
     "pages": "Pages",
-    "social": "Social",
     "contact": "Contact",
-    "tagline": "Architecture studio based in Skopje, North Macedonia. Designing spaces that inspire.",
     "address": "Bulevar Partizanski Odredi 106/1-42",
     "city": "Karposh, 1000 Skopje, North Macedonia",
-    "hours": "Mon–Fri, 08:00–16:00",
+    "hours": "Mon\u2013Fri, 08:00\u201316:00",
     "getInTouch": "Get in touch",
     "location": "Skopje, North Macedonia",
     "workTogether": "Let's work together",
-    "copyright": "\u00a9 {year} Stellar Architecture. All rights reserved.",
-    "legal": "Privacy \u00b7 Terms"
+    "copyright": "\u00a9 {year} Stellar Architecture. All rights reserved."
   },
   "home": {
     "pause": "pause",
     "play": "play",
     "hero": {
       "title": "Architecture and interiors, designed around the way you live.",
-      "sub": "Houses, apartments and commercial spaces, led personally by Brankica from the first sketch to the last detail.",
-      "scroll": "Scroll down"
+      "sub": "Houses, apartments and commercial spaces, led personally by Brankica from the first sketch to the last detail."
     },
-    "intro": {
-      "label": "The studio",
-      "heading": "Architecture should serve the people who inhabit it",
-      "paragraph": "Stellar was founded in Skopje in 2021 by architect Brankica. She leads every project herself, from the first conversation to the last detail on site, with a trusted team of engineers, makers and partner studios for each phase.",
-      "link": "Meet the studio"
-    },
-    "selectedWork": "Selected Work",
-    "featuredProjects": "Featured Projects",
-    "featuredProjectsSub": "A selection of our architecture and interior work.",
-    "expertise": "Expertise",
-    "services": "Services",
-    "viewProjects": "View projects",
-    "moreServices": "More ways we can help",
     "serviceLink": "Learn more"
   },
   "projects": {
-    "label": "Portfolio",
     "title": "Projects",
-    "sub": "A selection of the houses, apartments and commercial spaces we have designed.",
-    "filterLabel": "Filter projects"
+    "sub": "A selection of the houses, apartments and commercial spaces we have designed."
   },
   "project": {
-    "allProjects": "\u2190 All Projects",
     "nextProject": "Next Project",
     "location": "Location",
     "year": "Year",
@@ -88,17 +59,11 @@
     "openImage": "Open image {number} of {count} full screen"
   },
   "services": {
-    "label": "Expertise",
-    "title": "Architecture and interiors, with a clearly led process",
-    "sub": "We design houses, residential and commercial buildings, and interiors. Every project is led personally by Brankica, architect and founder of Stellar, with a trusted team of engineers and specialists for each phase.",
-    "ctaHeading": "Planning a house, a building or an interior?",
-    "ctaSub": "Tell us where it is, how big it is, what stage it's at and when you'd like to start \u2014 we'll tell you how we can help.",
     "requestQuote": "Request a quote",
     "sendEnquiry": "Send an enquiry"
   },
   "studio": {
     "whatWeDo": "what we do",
-    "label": "About",
     "title": "The Studio",
     "founder": {
       "role": "Architect & founder",
@@ -111,184 +76,27 @@
     "paragraph1": "Stellar was founded with a simple conviction: every project, regardless of scale, deserves the same depth of thought and care. From private residences to public institutions, we approach each commission as an opportunity to create spaces that elevate everyday life.",
     "paragraph2": "Our studio combines rigorous technical expertise with a deep sensitivity to context, materiality, and human experience. We work collaboratively with clients, engineers, and craftspeople to realize designs that are both ambitious and enduring.",
     "collaborators": {
-      "label": "Collaborators",
       "title": "Who we work with",
       "sub": "Engineers, furniture makers and partner studios we trust with every phase of a project."
     }
   },
   "contact": {
-    "label": "Contact",
     "title": "Let's talk about your project",
     "intro": "Tell us what you're planning and we'll prepare a quote within 72 hours. For anything else, send us a few lines.",
-    "jump": {
-      "label": "On this page",
-      "quote": "Request a quote",
-      "enquiry": "Other enquiries",
-      "studio": "Contact information"
-    },
-    "quote": {
-      "label": "Request a quote",
-      "tabs": {
-        "architecture": "Architecture",
-        "interiors": "Interiors"
-      },
-      "details": "Your details",
-      "attachment": "Plan or photo (optional)",
-      "attachmentHint": "PDF or image, up to 7 MB",
-      "chooseFile": "Choose file",
-      "noFile": "No file chosen",
-      "submit": "Request a quote",
-      "note": "We prepare every quote personally and reply within 72 hours.",
-      "successTitle": "Thank you",
-      "successMessage": "We've received your request. You'll have your quote within 72 hours.",
-      "architecture": {
-        "intro": "For a family house, or a residential or commercial building, from the first sketch to the building permit.",
-        "steps": {
-          "planning": "What are you planning?",
-          "site": "Where, and how big?",
-          "stage": "Where are you now?",
-          "scope": "What should we take on?",
-          "timing": "When would you like to start?"
-        },
-        "fields": {
-          "project_type": {
-            "label": "Type of project",
-            "options": {
-              "house": "Family house",
-              "residentialBuilding": "Residential building",
-              "commercialBuilding": "Commercial building",
-              "other": "Something else"
-            }
-          },
-          "location": {
-            "label": "Location",
-            "placeholder": "City or municipality"
-          },
-          "floor_area": {
-            "label": "Planned floor area, approximately"
-          },
-          "plot_area": {
-            "label": "Plot area (optional)"
-          },
-          "stage": {
-            "label": "Current stage",
-            "options": {
-              "lookingForPlot": "Looking for a plot",
-              "havePlot": "I have a plot",
-              "plotWithPlan": "I have a plot and the urban plan excerpt"
-            }
-          },
-          "scope": {
-            "label": "Scope",
-            "hint": "Choose all that apply.",
-            "options": {
-              "permitDesign": "Design and documentation to the building permit",
-              "coordination": "Coordinating engineers and institutions",
-              "interiors": "Interior design as well"
-            }
-          },
-          "start": {
-            "label": "When would you like to start?",
-            "options": {
-              "asap": "As soon as possible",
-              "within3": "Within 3 months",
-              "in3to6": "In 3–6 months",
-              "later": "Later, or not sure yet"
-            }
-          }
-        }
-      },
-      "interiors": {
-        "intro": "For a whole home, an office, a shop or a hospitality space, as a design project or turnkey.",
-        "steps": {
-          "space": "What kind of space?",
-          "site": "Where, and how big?",
-          "stage": "What stage is it at?",
-          "engagement": "How much should we take on?",
-          "timing": "Timing and budget"
-        },
-        "fields": {
-          "space_type": {
-            "label": "Type of space",
-            "options": {
-              "apartment": "Apartment",
-              "house": "House",
-              "office": "Office",
-              "retail": "Shop or hospitality"
-            }
-          },
-          "location": {
-            "label": "Location",
-            "placeholder": "City or municipality"
-          },
-          "area": {
-            "label": "Area"
-          },
-          "stage": {
-            "label": "Current stage",
-            "options": {
-              "construction": "Still under construction",
-              "ready": "New and ready to fit out",
-              "renovation": "Renovating an existing space"
-            }
-          },
-          "engagement": {
-            "label": "Scope",
-            "options": {
-              "design": "Design project",
-              "turnkey": "Turnkey"
-            },
-            "descriptions": {
-              "design": "Complete drawings, specifications and visualizations, for when you'll organize the works yourself.",
-              "turnkey": "We also run the realization \u2014 contractors, suppliers, orders and installation \u2014 through to the finished space."
-            }
-          },
-          "timing": {
-            "label": "When would you like to move in or open?",
-            "options": {
-              "within3": "Within 3 months",
-              "in3to6": "In 3–6 months",
-              "in6to12": "In 6–12 months",
-              "unsure": "Not sure yet"
-            }
-          },
-          "budget": {
-            "label": "Approximate budget for the works and furnishing (optional)",
-            "options": {
-              "under15": "Under €15,000",
-              "from15to40": "€15,000–40,000",
-              "from40to100": "€40,000–100,000",
-              "over100": "Over €100,000",
-              "unsure": "Not sure yet"
-            }
-          }
-        }
-      }
-    },
     "form": {
       "name": "Your name",
       "email": "Email address",
-      "phone": "Phone",
       "phoneOptional": "Phone (optional)",
       "messageOptional": "How can we help? (optional)",
       "errService": "Choose what you're planning.",
       "errName": "Enter your name.",
       "errEmail": "Enter an email address we can reply to.",
       "sendAnother": "Send another request",
-      "message": "Anything else we should know?",
-      "consent": "I agree that Stellar may use these details to reply to my request.",
-      "fileTooLarge": "This file is larger than 7 MB. Please attach a smaller one, or email it to us.",
-      "errorMessage": "Your message couldn't be sent. Please try again, or email us at {email}."
-    },
-    "enquiry": {
-      "label": "Other enquiries",
-      "title": "Something else in mind?",
-      "intro": "Interested in a consultation, an interior glow-up, or something else? Send us a few lines and we'll reply within 24 hours.",
-      "topic": "Topic",
-      "other": "Something else",
-      "message": "How can we help?",
-      "successTitle": "Message sent",
-      "successMessage": "We'll reply within 24 hours."
+      "errorMessage": "Your message couldn't be sent. Please try again, or email us at {email}.",
+      "planning": "What are you planning?",
+      "note": "We prepare every quote personally and reply within 72 hours.",
+      "successTitle": "Thank you",
+      "successMessage": "We've received your request. You'll have your quote within 72 hours."
     },
     "studio": {
       "label": "Studio",
@@ -298,8 +106,7 @@
       "hours": "Working hours",
       "email": "Email",
       "phone": "Phone",
-      "follow": "Follow",
-      "mapTitle": "Map showing the Stellar Architecture studio in Skopje"
+      "follow": "Follow"
     }
   },
   "notFound": {
@@ -308,11 +115,7 @@
     "description": "The page you're looking for doesn't exist or has been moved.",
     "button": "Back to Home"
   },
-  "marquee": {
-    "text": "STELLAR \u2014 ARCHITECTURE \u2014 DESIGN \u2014 SPACE \u2014 FORM \u2014 LIGHT \u2014 "
-  },
   "categories": {
-    "all": "All",
     "architecture": "Architecture",
     "interiors": "Interiors"
   },
@@ -335,8 +138,6 @@
     "description": "Architecture studio in Skopje, North Macedonia: houses and buildings to the building permit, and interiors from design to turnkey, led by architect Brankica.",
     "projectsTitle": "Projects: houses and interiors",
     "projectsDesc": "Architecture and interior projects by Stellar Architecture from Skopje: houses, apartments, children's rooms and commercial spaces in North Macedonia.",
-    "servicesTitle": "House and interior design services",
-    "servicesDesc": "House, residential and commercial building design to the building permit, interior design from drawings to turnkey, and consultations with an architect.",
     "studioTitle": "About the studio and architect Brankica",
     "studioDesc": "Stellar was founded in Skopje in 2021. Meet Brankica, the architect who personally leads every project, and the collaborators we work with.",
     "contactTitle": "Request a quote or contact us",
@@ -347,7 +148,7 @@
     "address": "Bulevar Partizanski Odredi 106/1-42, Karposh, 1000 Skopje, North Macedonia",
     "area": "Based in Skopje, with projects in {countries} countries.",
     "languages": "We work in Macedonian and English.",
-    "markdown": "Every page is in Macedonian (/mk/…, the default) and English (/en/…), and has a markdown version at the same address with .md added, e.g. /en/services.md.",
+    "markdown": "Every page is in Macedonian (/mk/\u2026, the default) and English (/en/\u2026), and has a markdown version at the same address with .md added, e.g. /en/studio.md.",
     "facts": "Good to know",
     "webPage": "Web page",
     "overview": "Site overview",
@@ -480,7 +281,7 @@
       "gia-house": {
         "title": "GIA House",
         "metaTitle": "GIA House: modern house in Berovo",
-        "metaDescription": "A modern family house in Berovo, North Macedonia (2020, 500 m²), designed around natural light and open spaces, with a seamless link to the garden.",
+        "metaDescription": "A modern family house in Berovo, North Macedonia (2020, 500 m\u00b2), designed around natural light and open spaces, with a seamless link to the garden.",
         "description": "A modern residential house in Berovo, North Macedonia, designed with a focus on natural light and open spaces. The building features a clean, minimalist aesthetic with large windows and a seamless integration of indoor and outdoor living.",
         "location": "Berovo, North Macedonia",
         "client": "Private"
@@ -488,7 +289,7 @@
       "brash-fashion": {
         "title": "Brash Fashion",
         "metaTitle": "Brash Fashion: boutique interior, Shtip",
-        "metaDescription": "A fashion boutique in Shtip (2022, 100 m²) with central display islands, perimeter shelving, soft lighting and warm wood for a calm, gallery-like feel.",
+        "metaDescription": "A fashion boutique in Shtip (2022, 100 m\u00b2) with central display islands, perimeter shelving, soft lighting and warm wood for a calm, gallery-like feel.",
         "description": "A contemporary fashion boutique designed around clarity, symmetry, and refined minimalism. The space features a clean grid layout with central display islands and perimeter shelving, creating intuitive circulation and strong visual balance. Neutral tones, soft integrated lighting, and natural wood accents highlight the merchandise while maintaining a calm, gallery-like atmosphere. The result is a modern retail environment that enhances product visibility and elevates the shopping experience.",
         "location": "Shtip, North Macedonia",
         "client": "Brash Fashion"
@@ -504,7 +305,7 @@
       "sv-weekend-house": {
         "title": "SV Weekend House",
         "metaTitle": "SV Weekend House in Suvi Laki",
-        "metaDescription": "A weekend house in Suvi Laki (2021, 100 m²) with large windows framing the views, a spacious deck reaching into the landscape and a warm, minimalist interior.",
+        "metaDescription": "A weekend house in Suvi Laki (2021, 100 m\u00b2) with large windows framing the views, a spacious deck reaching into the landscape and a warm, minimalist interior.",
         "description": "A weekend house located in the serene countryside of Suvi Laki, North Macedonia. The design emphasizes a strong connection to nature, with large windows framing picturesque views and a spacious deck that extends into the landscape. The interior features a warm, minimalist aesthetic with natural materials and an open floor plan that encourages relaxation and socializing.",
         "location": "Suvi Laki, North Macedonia",
         "client": "Private"
@@ -586,7 +387,7 @@
       "glowUp": {
         "title": "Interior glow-up",
         "tagline": "Styling plan or turnkey",
-        "audience": "For a home that needs a refresh or one you've just moved into, a place you're preparing to sell or rent out, and shops, offices or cafés that want a fresh look.",
+        "audience": "For a home that needs a refresh or one you've just moved into, a place you're preparing to sell or rent out, and shops, offices or caf\u00e9s that want a fresh look.",
         "desc": "An expert designer's eye, without a renovation. We work with the space you already have and bring it to life with colour, light, textiles, decor and art, so it feels new again.",
         "options": [
           {

@@ -25,7 +25,6 @@ const ERROR = "mt-1.5 text-[14px] text-error";
  * that service picked (?service=). Sent to Netlify Forms as "contact".
  */
 export default function ContactForm() {
-  const t = useTranslations("contact");
   const tf = useTranslations("contact.form");
   const ts = useTranslations("data.services");
   const tc = useTranslations("common");
@@ -68,8 +67,8 @@ export default function ContactForm() {
   if (status === "sent") {
     return (
       <div role="status">
-        <p className="text-name leading-[1.3]">{t("quote.successTitle")}</p>
-        <p className="mt-2">{t("quote.successMessage")}</p>
+        <p className="text-name leading-[1.3]">{tf("successTitle")}</p>
+        <p className="mt-2">{tf("successMessage")}</p>
         <button
           type="button"
           onClick={() => {
@@ -87,7 +86,7 @@ export default function ContactForm() {
   return (
     <form name="contact" onSubmit={handleSubmit} noValidate>
       <p id="contact-service" className="mb-3.5 text-[20px] leading-[1.3]">
-        {t("quote.architecture.steps.planning")}
+        {tf("planning")}
       </p>
       <div
         role="radiogroup"
@@ -199,7 +198,7 @@ export default function ContactForm() {
           {tf("errorMessage", { email: CONTACT.email })}
         </p>
       )}
-      <p className="mt-3.5 text-[14px] text-muted">{t("quote.note")}</p>
+      <p className="mt-3.5 text-[14px] text-muted">{tf("note")}</p>
     </form>
   );
 }

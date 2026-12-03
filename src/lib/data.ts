@@ -52,14 +52,6 @@ export function getProject(slug: string) {
   return PROJECTS.find((project) => project.slug === slug);
 }
 
-function projectsBySlug(slugs: string[]) {
-  return slugs.map((slug) => {
-    const project = getProject(slug);
-    if (!project) throw new Error(`No project ${slug}`);
-    return project;
-  });
-}
-
 /**
  * The home page slideshow, in order: a photo of each project (its plain copy,
  * as the slideshow crops it) and where to centre the crop, on wide screens
@@ -73,14 +65,6 @@ export const HOME_SLIDES = [
   { slug: "brash-fashion", file: "4.jpg", position: "50% 50%", phonePosition: "45% 50%" },
   { slug: "mds-apartment", file: "1mds.jpg", position: "50% 62%", phonePosition: "45% 50%" },
 ].map((slide) => ({ ...slide, image: projectImage(slide.slug, slide.file) }));
-
-/** Projects the home page's markdown twin lists. */
-export const FEATURED_PROJECTS = projectsBySlug([
-  "gia-house",
-  "gp-apartment",
-  "sv-weekend-house",
-  "spk-apartment",
-]);
 
 /** The project after this one, wrapping around: the "Next project" link. */
 export function nextProject(slug: string) {

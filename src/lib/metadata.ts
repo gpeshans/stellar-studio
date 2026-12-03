@@ -137,7 +137,7 @@ export async function siteJsonLd(locale: string) {
               // Architecture and Interiors have their own pages; the rest are on Services.
               url: isQuoteService(key)
                 ? pageUrl(locale, `/services/${key}`)
-                : `${pageUrl(locale, "/services")}#${serviceAnchor(key)}`,
+                : `${pageUrl(locale, "/studio")}#${serviceAnchor(key)}`,
             },
           })),
         },

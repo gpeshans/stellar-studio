@@ -79,7 +79,7 @@ export default function LanguageSwitcher() {
           ))}
           <li>
             <span className="flex items-baseline gap-[0.6em] whitespace-nowrap px-3.5 py-1.5 text-muted">
-              <span lang="sq">sq</span>
+              <span lang="sq">sq</span>{" "}
               <em className="text-[0.86em] not-italic">{t("soon")}</em>
             </span>
           </li>

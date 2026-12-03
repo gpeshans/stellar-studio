@@ -2,27 +2,22 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 
 // Its title is the layout's default title. That shows only here: every page
-// sets its own, the home page included.
+// sets its own, the home page included. The header and footer frame it.
 export default function NotFound() {
   const t = useTranslations("notFound");
 
   return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6">
-      <p className="font-body text-[11px] font-medium tracking-[0.18em] uppercase text-gray-3 mb-4">
-        {t("code")}
-      </p>
-      <h1 className="font-display text-[clamp(32px,5vw,56px)] font-bold tracking-tight mb-4">
-        {t("title")}
-      </h1>
-      <p className="font-body text-[15px] font-light text-gray-2 mb-10 max-w-[400px]">
-        {t("description")}
-      </p>
-      <Link
-        href="/"
-        className="bg-black text-white px-12 py-[15px] font-body text-xs font-medium tracking-[0.1em] uppercase hover:bg-gray-1 transition-colors duration-300"
-      >
-        {t("button")}
-      </Link>
+    <div className="px-side pt-[calc(var(--spacing-hpad)*0.4)] pb-sec">
+      <div className="mx-auto min-h-[40vh] max-w-col">
+        <p className="text-small text-muted">{t("code")}</p>
+        <h1 className="mt-2 text-title leading-[1.15] text-balance">{t("title")}</h1>
+        <p className="mt-4 max-w-[60ch]">{t("description")}</p>
+        <p className="mt-7 text-lead">
+          <Link href="/" className="text-cobalt hover:underline hover:underline-offset-4">
+            {t("button")}
+          </Link>
+        </p>
+      </div>
     </div>
   );
 }

@@ -83,7 +83,7 @@ export default function HomeSlides() {
               />
             ),
         )}
-        <div aria-hidden="true" className="absolute inset-0 bg-white/50" />
+        <div aria-hidden="true" className="absolute inset-0 bg-paper/50" />
       </div>
 
       <Link href="/" aria-label="Stellar Architecture" className="absolute inset-x-side top-hpad z-10 block">
