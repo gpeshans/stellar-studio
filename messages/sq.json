@@ -101,9 +101,10 @@
       "errorMessage": "Mesazhi juaj nuk mund të dërgohej. Ju lutemi provoni përsëri ose na shkruani në {email}.",
       "planning": "Çfarë planifikoni?",
       "other": "Diçka tjetër",
-      "note": "Çdo ofertë e përgatisim personalisht dhe përgjigjemi brenda 48 orëve.",
       "successTitle": "Faleminderit",
-      "successMessage": "E morëm mesazhin tuaj dhe do t'ju përgjigjemi brenda 48 orëve."
+      "successMessage": "E morëm mesazhin tuaj dhe do t'ju përgjigjemi brenda 48 orëve.",
+      "newsletter": "Pranoj të marr herë pas here email-\u2060e për projektet e reja dhe lajmet e studios",
+      "privacy": "Të dhënat tuaja nuk i ndajmë kurrë me askënd."
     },
     "studio": {
       "title": "Të dhënat e kontaktit",
@@ -159,7 +160,8 @@
     "type": "Lloji",
     "images": "Fotografitë",
     "fullTextDesc": "të gjitha faqet në anglisht në një skedar",
-    "location": "Vendndodhja"
+    "location": "Vendndodhja",
+    "reply": "Çdo ofertë e përgatisim personalisht dhe përgjigjemi brenda 48 orëve."
   },
   "servicePages": {
     "included": "Çfarë përfshihet",

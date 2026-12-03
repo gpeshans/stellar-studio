@@ -101,9 +101,10 @@
       "errorMessage": "Your message couldn't be sent. Please try again, or email us at {email}.",
       "planning": "What are you planning?",
       "other": "Something else",
-      "note": "We prepare every quote personally and reply within 48 hours.",
       "successTitle": "Thank you",
-      "successMessage": "We've received your message and will reply within 48 hours."
+      "successMessage": "We've received your message and will reply within 48 hours.",
+      "newsletter": "I agree to receive occasional emails about new projects and studio news",
+      "privacy": "We never share your details with anyone."
     },
     "studio": {
       "title": "Contact information",
@@ -159,7 +160,8 @@
     "type": "Type",
     "images": "Images",
     "fullTextDesc": "every English page in one file",
-    "location": "Location"
+    "location": "Location",
+    "reply": "We prepare every quote personally and reply within 48 hours."
   },
   "servicePages": {
     "included": "What's included",

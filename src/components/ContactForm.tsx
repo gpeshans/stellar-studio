@@ -22,9 +22,9 @@ const ERROR = "mt-1.5 text-[14px] text-error";
 
 /**
  * The contact form, as simple as it gets: pick a service (or "Something
- * else"), leave a name and an email (phone and message optional), send. Links
- * from a service open it with that service picked (?service=). Sent to
- * Netlify Forms as "contact".
+ * else"), leave a name and an email (phone, message and the newsletter
+ * optional), send. Links from a service open it with that service picked
+ * (?service=). Sent to Netlify Forms as "contact".
  */
 export default function ContactForm() {
   const tf = useTranslations("contact.form");
@@ -70,6 +70,7 @@ export default function ContactForm() {
       email,
       phone: String(data.get("phone") ?? ""),
       message: String(data.get("message") ?? ""),
+      newsletter: data.get("newsletter") ? "yes" : "no",
       "bot-field": String(data.get("bot-field") ?? ""),
     });
     setStatus(ok ? "sent" : "error");
@@ -185,6 +186,18 @@ export default function ContactForm() {
         <textarea id="contact-message" name="message" rows={3} className={`${INPUT} min-h-[84px] resize-y`} />
       </div>
 
+      {/* Opt-in only: unticked until the visitor ticks it. A square box like
+          the service choices: black when ticked, with a white tick. */}
+      <label htmlFor="contact-newsletter" className="group mt-7 flex cursor-pointer items-start gap-3 text-[15px] leading-[1.45]">
+        <input id="contact-newsletter" name="newsletter" type="checkbox" value="yes" className="peer sr-only" />
+        <span className="mt-[3px] flex size-[18px] shrink-0 items-center justify-center border border-ink bg-paper transition-colors group-hover:border-cobalt peer-checked:bg-ink peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-cobalt">
+          <svg viewBox="0 0 12 10" aria-hidden="true" className="size-[11px] fill-none stroke-paper stroke-2">
+            <path d="M1 5.2 4.3 8.5 11 1.5" />
+          </svg>
+        </span>
+        <span>{tf("newsletter")}</span>
+      </label>
+
       {/* Netlify's honeypot: hidden from people, so anything typed here is a bot. */}
       <p className="hidden" aria-hidden="true">
         <label>
@@ -205,7 +218,7 @@ export default function ContactForm() {
           {tf("errorMessage", { email: CONTACT.email })}
         </p>
       )}
-      <p className="mt-3.5 text-[14px] text-muted">{tf("note")}</p>
+      <p className="mt-3.5 text-[14px] text-muted">{tf("privacy")}</p>
     </form>
   );
 }

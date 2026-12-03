@@ -267,8 +267,9 @@ async function contactPage(locale: string) {
       `**${t("contact.form.planning")}** ${choices.join(" · ")}`,
       [t("contact.form.name"), t("contact.form.email"), t("contact.form.phoneOptional")].join(", "),
       t("contact.form.messageOptional"),
+      `[ ] ${t("contact.form.newsletter")}`,
     ]),
-    `${t("contact.form.note")} ` +
+    `${t("contact.form.privacy")} ` +
       t("llms.formOrEmail", { url: pageUrl(locale, "/contact"), email: CONTACT.email }),
     `## ${t("contact.studio.title")}`,
     contactDetails(t)
@@ -342,7 +343,8 @@ export async function llmsTxt() {
     list(services),
     `**${t("llms.facts")}**`,
     list([
-      t("contact.form.note"),
+      t("llms.reply"),
+      t("contact.form.privacy"),
       t("llms.languages"),
       t("llms.area", { countries: stat("countries") }),
     ]),
