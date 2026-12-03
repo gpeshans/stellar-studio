@@ -1,9 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import SectionTitle from "@/components/SectionTitle";
-import QuoteCalculator from "@/components/QuoteCalculator";
-import EnquiryForm from "@/components/EnquiryForm";
-import StudioDetails from "@/components/StudioDetails";
+import ContactForm from "@/components/ContactForm";
 import JsonLd from "@/components/JsonLd";
 import {
   breadcrumbJsonLd,
@@ -11,8 +8,6 @@ import {
   pageOpenGraph,
   SITE_NAME,
 } from "@/lib/metadata";
-
-const SECTIONS = ["quote", "enquiry", "studio"] as const;
 
 export async function generateMetadata({
   params,
@@ -33,6 +28,10 @@ export async function generateMetadata({
   };
 }
 
+/**
+ * Contact: a line on what happens next and the working hours, beside the form.
+ * Email, phone and the city are in the footer right below.
+ */
 export default async function ContactPage({
   params,
 }: {
@@ -42,31 +41,22 @@ export default async function ContactPage({
   setRequestLocale(locale);
 
   const t = await getTranslations("contact");
+  const tf = await getTranslations("footer");
   const tn = await getTranslations("nav");
 
   return (
-    <div>
-      <SectionTitle as="h1" label={t("label")} title={t("title")} sub={t("intro")} />
-
-      <nav
-        aria-label={t("jump.label")}
-        className="flex flex-wrap gap-x-8 gap-y-3 px-[var(--pad)] -mt-4 pb-16"
-      >
-        {SECTIONS.map((id) => (
-          <a
-            key={id}
-            href={`#${id}`}
-            className="inline-flex items-center gap-2 font-body text-xs font-medium tracking-[0.1em] uppercase text-gray-2 hover:text-black transition-colors duration-300"
-          >
-            {t(`jump.${id}`)}
-            <span aria-hidden="true">↓</span>
-          </a>
-        ))}
-      </nav>
-
-      <QuoteCalculator />
-      <EnquiryForm />
-      <StudioDetails />
+    <div className="px-side pt-[calc(var(--spacing-hpad)*0.4)] pb-sec">
+      <div className="mx-auto grid max-w-col items-start gap-y-9 md:grid-cols-2 md:gap-x-cgap">
+        <h1 className="sr-only">{t("title")}</h1>
+        <div>
+          <p className="text-lead leading-[1.45]">{t("intro")}</p>
+          <p className="mt-7">
+            <span className="block text-small text-muted lowercase">{t("studio.hours")}</span>
+            <span className="block">{tf("hours")}</span>
+          </p>
+        </div>
+        <ContactForm />
+      </div>
 
       <JsonLd
         data={breadcrumbJsonLd(locale, [

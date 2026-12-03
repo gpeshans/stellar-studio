@@ -1,44 +1,23 @@
 import type { ServiceKey } from "./data";
 
-/** Services quoted through a calculator on the Contact page. */
+/** The services with their own page under /services and a quote on request. */
 export const QUOTE_SERVICES = ["architecture", "interiors"] as const;
 export type QuoteService = (typeof QUOTE_SERVICES)[number];
-
-/** Topics of the general enquiry form: the other services, plus anything else. */
-export const ENQUIRY_TOPICS = [
-  "dayWithArchitect",
-  "glowUp",
-  "beforeYouBuy",
-  "other",
-] as const;
-export type EnquiryTopic = (typeof ENQUIRY_TOPICS)[number];
 
 export function isQuoteService(value: unknown): value is QuoteService {
   return QUOTE_SERVICES.includes(value as QuoteService);
 }
 
-export function isEnquiryTopic(value: unknown): value is EnquiryTopic {
-  return ENQUIRY_TOPICS.includes(value as EnquiryTopic);
-}
-
-/**
- * Contact page link for a service: opens its quote calculator, or the enquiry
- * form with the service picked as the topic.
- */
+/** Contact page link that opens the form with a service already picked. */
 export function contactHref(service: ServiceKey) {
-  return {
-    pathname: "/contact",
-    query: { service },
-    hash: isQuoteService(service) ? "quote" : "enquiry",
-  };
+  return { pathname: "/contact", query: { service } };
 }
 
 /** Subject lines of the notification emails, kept in one language for the inbox. */
-export const EMAIL_SUBJECTS: Record<QuoteService | EnquiryTopic, string> = {
+export const EMAIL_SUBJECTS: Record<ServiceKey, string> = {
   architecture: "Quote request: Architecture",
   interiors: "Quote request: Interiors",
   glowUp: "Enquiry: Interior glow-up",
   beforeYouBuy: "Enquiry: Before you buy an apartment",
   dayWithArchitect: "Enquiry: A day with an architect",
-  other: "Enquiry",
 };

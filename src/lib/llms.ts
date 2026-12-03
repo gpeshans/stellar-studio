@@ -12,14 +12,7 @@ import {
   getProject,
   type ServiceKey,
 } from "./data";
-import {
-  ENQUIRY_TOPICS,
-  QUOTE_SERVICES,
-  contactHref,
-  isQuoteService,
-  type QuoteService,
-} from "./enquiry";
-import { QUOTE_FORMS, type QuoteField } from "./quote";
+import { QUOTE_SERVICES, contactHref, isQuoteService, type QuoteService } from "./enquiry";
 import { SITE_NAME, SITE_URL, markdownUrl, pageUrl } from "./metadata";
 import type { Project } from "./types";
 
@@ -120,34 +113,10 @@ function servicePath(key: ServiceKey) {
   return isQuoteService(key) ? `/services/${key}` : "/studio";
 }
 
-/** The Contact page link that opens a service's form, as the site's buttons do. */
+/** The Contact page link that opens the form with a service picked, as the site's links do. */
 function contactUrl(locale: string, service: ServiceKey) {
-  const { pathname, query, hash } = contactHref(service);
-  return `${pageUrl(locale, pathname)}?service=${query.service}#${hash}`;
-}
-
-/** One question of a quote form, with its choices. */
-function quoteQuestion(t: Translator, key: string, field: QuoteField) {
-  const label = `**${t(`${key}.label`)}**`;
-  const option = (name: string) => t(`${key}.options.${name}`);
-  switch (field.kind) {
-    case "choice":
-      if (field.described) {
-        const described = field.options.map(
-          (name) => `  - ${option(name)}: ${t(`${key}.descriptions.${name}`)}`
-        );
-        return `${label}:\n${described.join("\n")}`;
-      }
-      return `${label}: ${field.options.map(option).join("; ")}`;
-    case "multi": {
-      const hint = t.has(`${key}.hint`) ? ` (${t(`${key}.hint`)})` : "";
-      return `${label}${hint}: ${field.options.map(option).join("; ")}`;
-    }
-    case "text":
-      return t.has(`${key}.placeholder`) ? `${label} (${t(`${key}.placeholder`)})` : label;
-    case "area":
-      return `${label} (m²)`;
-  }
+  const { pathname, query } = contactHref(service);
+  return `${pageUrl(locale, pathname)}?service=${query.service}`;
 }
 
 async function homePage(locale: string) {
@@ -296,47 +265,18 @@ async function projectPage(locale: string, slug: string) {
 
 async function contactPage(locale: string) {
   const t = await translator(locale);
-  const quote = "contact.quote";
-  const formOrEmail = (hash: string) =>
-    t("llms.formOrEmail", {
-      url: `${pageUrl(locale, "/contact")}#${hash}`,
-      email: CONTACT.email,
-    });
-  const quoteForm = (service: (typeof QUOTE_SERVICES)[number]) => {
-    const questions = QUOTE_FORMS[service].steps.flatMap((step) =>
-      step.fields.map((field) =>
-        quoteQuestion(t, `${quote}.${service}.fields.${field.name}`, field)
-      )
-    );
-    return blocks(
-      `### ${t(`${quote}.tabs.${service}`)}`,
-      t(`${quote}.${service}.intro`),
-      list(questions)
-    );
-  };
-  const topics = ENQUIRY_TOPICS.map((topic) =>
-    topic === "other" ? t("contact.enquiry.other") : t(`data.services.${topic}.title`)
-  );
+  const services = SERVICES.map((key) => t(`data.services.${key}.title`));
 
   return blocks(
     header(t, locale, "/contact", pageTitle(t("metadata.contactTitle"))),
     `> ${t("contact.title")}`,
     t("contact.intro"),
-    `## ${t(`${quote}.label`)}`,
-    `${t(`${quote}.note`)} ${formOrEmail("quote")}`,
-    ...QUOTE_SERVICES.map(quoteForm),
-    `### ${t(`${quote}.details`)}`,
+    `${t("contact.quote.note")} ` +
+      t("llms.formOrEmail", { url: pageUrl(locale, "/contact"), email: CONTACT.email }),
     list([
-      [t("contact.form.name"), t("contact.form.email"), t("contact.form.phone")].join(", "),
-      `${t(`${quote}.attachment`)}: ${t(`${quote}.attachmentHint`)}`,
-      t("contact.form.message"),
-    ]),
-    `## ${t("contact.enquiry.label")}`,
-    `${t("contact.enquiry.intro")} ${formOrEmail("enquiry")}`,
-    list([
-      `**${t("contact.enquiry.topic")}**: ${topics.join("; ")}`,
+      `**${t("contact.quote.architecture.steps.planning")}**: ${services.join("; ")}`,
       [t("contact.form.name"), t("contact.form.email"), t("contact.form.phoneOptional")].join(", "),
-      t("contact.enquiry.message"),
+      t("contact.form.messageOptional"),
     ]),
     `## ${t("contact.studio.title")}`,
     contactDetails(t)
