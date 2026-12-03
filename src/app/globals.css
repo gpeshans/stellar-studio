@@ -37,8 +37,8 @@
   --spacing-side: clamp(16px, calc(11.236vw - 27.82px), 9.0625vw); /* page margin: 16 → 116, then 9% of the width */
   --spacing-hpad: clamp(16px, calc(1.7978vw + 8.99px), 41.6px); /* above the logo: 16 → 32 */
   --spacing-sec: clamp(64px, calc(5.3933vw + 42.97px), 145.6px); /* between sections: 64 → 112 */
-  --spacing-rowgap: clamp(26px, calc(4.2697vw + 9.35px), 83.2px); /* between rows on Work: 26 → 64 */
-  --spacing-wgap: clamp(14px, calc(2.9213vw + 2.61px), 52px); /* between columns on Work and in the footer: 14 → 40 */
+  --spacing-rowgap: clamp(32px, calc(5.3933vw + 10.97px), 104px); /* between rows on Work: 32 → 80 */
+  --spacing-wgap: clamp(20px, calc(7.6404vw - 9.8px), 114.4px); /* between columns on Work and in the footer: 20 → 88 */
   --spacing-galgap: clamp(10px, calc(2.0225vw + 2.11px), 36.4px); /* between a project's photos: 10 → 28 */
   --spacing-fgap: clamp(36px, calc(4.9438vw + 16.72px), 104px); /* inside the footer: 36 → 80 */
   --spacing-ftop: clamp(48px, calc(2.6966vw + 37.48px), 93.6px); /* above the footer: 48 → 72 */
