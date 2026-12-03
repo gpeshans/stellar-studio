@@ -38,7 +38,6 @@ const LANGUAGE_NAMES: Record<string, string> = { en: "English", mk: "Макед�
 /** Every page's path after the locale ("" is home), in llms-full.txt's order. */
 export const PAGE_PATHS = [
   "",
-  "/services",
   ...QUOTE_SERVICES.map((service) => `/services/${service}`),
   "/studio",
   "/projects",
@@ -116,9 +115,9 @@ function projectLine(t: Translator, locale: string, project: Project) {
   return `${link(t(`${key}.title`), url)}: ${facts.join(" · ")}`;
 }
 
-/** Where a service is described: its own page, or the Services page. */
+/** Where a service is described: its own page, or "What we do" on About. */
 function servicePath(key: ServiceKey) {
-  return isQuoteService(key) ? `/services/${key}` : "/services";
+  return isQuoteService(key) ? `/services/${key}` : "/studio";
 }
 
 /** The Contact page link that opens a service's form, as the site's buttons do. */
@@ -176,36 +175,6 @@ async function homePage(locale: string) {
   );
 }
 
-async function servicesPage(locale: string) {
-  const t = await translator(locale);
-  const service = (key: ServiceKey) => {
-    const s = `data.services.${key}`;
-    const points: string[] = t.has(`${s}.points`) ? t.raw(`${s}.points`) : [];
-    const options: { title: string; desc: string }[] = t.has(`${s}.options`)
-      ? t.raw(`${s}.options`)
-      : [];
-    const cta = isQuoteService(key) ? "services.requestQuote" : "services.sendEnquiry";
-    return blocks(
-      `## ${t(`${s}.title`)}`,
-      `*${t(`${s}.tagline`)}*`,
-      t(`${s}.audience`),
-      t(`${s}.desc`),
-      points.length > 0 && list(points),
-      options.length > 0 && list(options.map(({ title, desc }) => `**${title}**: ${desc}`)),
-      isQuoteService(key) && link(t("home.serviceLink"), markdownUrl(locale, servicePath(key))),
-      link(t(cta), contactUrl(locale, key))
-    );
-  };
-
-  return blocks(
-    header(t, locale, "/services", pageTitle(t("metadata.servicesTitle"))),
-    `> ${t("services.title")}`,
-    t("services.sub"),
-    ...SERVICES.map(service),
-    contactCta(t, locale)
-  );
-}
-
 /** Architecture or Interiors on its own page: included, process, FAQ, projects. */
 async function servicePage(locale: string, service: QuoteService) {
   const t = await translator(locale);
@@ -245,15 +214,28 @@ async function servicePage(locale: string, service: QuoteService) {
 
 async function studioPage(locale: string) {
   const t = await translator(locale);
+  // "What we do": each service in a line, with its page and the contact link.
+  const service = (key: ServiceKey) => {
+    const s = `data.services.${key}`;
+    const cta = isQuoteService(key) ? "services.requestQuote" : "services.sendEnquiry";
+    const links = [
+      isQuoteService(key) && link(t("home.serviceLink"), markdownUrl(locale, servicePath(key))),
+      link(t(cta), contactUrl(locale, key)),
+    ].filter(Boolean);
+    return `**${t(`${s}.title`)}** (${t(`${s}.tagline`)}): ${t(`${s}.summary`)} ${links.join(" · ")}`;
+  };
+
   return blocks(
     header(t, locale, "/studio", pageTitle(t("metadata.studioTitle"))),
     `## ${t("studio.founder.name")} — ${t("studio.founder.role")}`,
     t("studio.founder.paragraph1"),
     t("studio.founder.paragraph2"),
-    stats(t),
     `> ${t("studio.tagline")}`,
     t("studio.paragraph1"),
     t("studio.paragraph2"),
+    stats(t),
+    `## ${t("studio.whatWeDo")}`,
+    list(SERVICES.map(service)),
     `## ${t("studio.collaborators.title")}`,
     t("studio.collaborators.sub"),
     list(COLLABORATORS.map(({ name, url }) => link(name, url)))
@@ -366,8 +348,6 @@ async function pageBody(locale: string, path: string) {
   switch (path) {
     case "":
       return homePage(locale);
-    case "/services":
-      return servicesPage(locale);
     case "/studio":
       return studioPage(locale);
     case "/projects":
@@ -395,7 +375,6 @@ export async function llmsTxt() {
   // Path, name and one-line description of each page.
   const pages = [
     ["", "nav.home", "home.hero.sub"],
-    ["/services", "nav.services", "metadata.servicesDesc"],
     ["/services/architecture", "data.services.architecture.title", "servicePages.architecture.metaDescription"],
     ["/services/interiors", "data.services.interiors.title", "servicePages.interiors.metaDescription"],
     ["/studio", "nav.studio", "metadata.studioDesc"],

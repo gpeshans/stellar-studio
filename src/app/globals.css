@@ -101,10 +101,18 @@
   --pad: clamp(20px, 5vw, 72px);
 }
 
+/* The sticky header's height (logo, its row of links, padding), so a link to
+   a section lands just below it. The logo is 19.56 times as wide as tall. */
+:root {
+  --header-h: calc(
+    var(--spacing-hpad) * 1.55 + (100vw - 2 * var(--spacing-side)) / 19.56 + var(--text-label) * 1.27
+  );
+}
+
 /* Base resets */
 @layer base {
   * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; scroll-padding-top: calc(var(--header-h) + 16px); }
   body { -webkit-font-smoothing: antialiased; }
   a[href] { cursor: pointer; }
   button { cursor: pointer; }

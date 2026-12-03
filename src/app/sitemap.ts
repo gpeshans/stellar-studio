@@ -20,7 +20,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { path: "", priority: 1, changeFrequency: "monthly" as const },
     { path: "/projects", priority: 0.9, changeFrequency: "weekly" as const },
     { path: "/studio", priority: 0.7, changeFrequency: "monthly" as const },
-    { path: "/services", priority: 0.7, changeFrequency: "monthly" as const },
     ...QUOTE_SERVICES.map((service) => ({
       path: `/services/${service}`,
       priority: 0.8,
