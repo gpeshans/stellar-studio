@@ -1,96 +1,51 @@
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import { CONTACT } from "@/lib/contact";
+import LanguageSwitcher from "./LanguageSwitcher";
+import SocialLinks from "./SocialLinks";
 
-const NAV_KEYS = ["projects", "services", "studio", "contact"] as const;
-const HOVER = "hover:text-black transition-colors duration-300";
+const LINK = "transition-colors hover:text-cobalt";
 
+/**
+ * The foot of every page: "Get in touch", then three columns on the Work
+ * grid (email and phone; the city and social icons; a link to the contact
+ * page), then the © line with the language dropdown, centred.
+ */
 export default function Footer() {
-  const tn = useTranslations("nav");
-  const tf = useTranslations("footer");
+  const t = useTranslations("footer");
 
   return (
-    <footer className="border-t border-gray-5 pt-12 pb-8 px-[var(--pad)]">
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-[2fr_1fr_1fr_1.5fr] gap-10 mb-12">
-        {/* Brand */}
-        <div>
-          <div className="mb-3">
-            <p className="font-logo text-[28px] font-medium tracking-[0.04em] lowercase">
-              stellar
-            </p>
-            <p className="font-body text-[9px] font-normal tracking-[0.28em] uppercase text-gray-3 mt-0.5">
-              Architecture
-            </p>
-          </div>
-          <p className="font-body text-sm font-light text-gray-2 leading-[1.7] max-w-[280px]">
-            {tf("tagline")}
-          </p>
-        </div>
+    <footer className="px-side pt-ftop pb-[26px]">
+      <h2 className="text-ftitle font-semibold uppercase leading-[1.05] tracking-[0.01em] text-balance">
+        {t("getInTouch")}
+      </h2>
 
-        {/* Pages */}
-        <div>
-          <p className="font-body text-[10px] font-medium tracking-[0.15em] uppercase text-gray-3 mb-4">
-            {tf("pages")}
-          </p>
-          {NAV_KEYS.map((key) => (
-            <Link
-              key={key}
-              href={`/${key}`}
-              className="block font-body text-sm font-light text-gray-2 mb-2.5 hover:text-black transition-colors duration-300 cursor-pointer"
-            >
-              {tn(key)}
-            </Link>
-          ))}
+      <div className="mt-fgap grid grid-cols-1 items-center gap-y-[26px] text-body leading-[1.6] md:grid-cols-3 md:gap-x-wgap">
+        <p className="flex flex-col items-start gap-1">
+          <a href={`mailto:${CONTACT.email}`} className={LINK}>
+            {CONTACT.email}
+          </a>
+          <a href={`tel:${CONTACT.phoneE164}`} className={LINK}>
+            {CONTACT.phone}
+          </a>
+        </p>
+        <div className="flex flex-col items-start gap-1 md:items-center md:text-center">
+          <p>{t("location")}</p>
+          <SocialLinks className="mt-1.5" />
         </div>
-
-        {/* Social */}
-        <div>
-          <p className="font-body text-[10px] font-medium tracking-[0.15em] uppercase text-gray-3 mb-4">
-            {tf("social")}
-          </p>
-          {CONTACT.social.map(({ name, url }) => (
-            <a
-              key={name}
-              href={url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`block font-body text-sm font-light text-gray-2 mb-2.5 ${HOVER}`}
-            >
-              {name}
-            </a>
-          ))}
-        </div>
-
-        {/* Contact */}
-        <div>
-          <p className="font-body text-[10px] font-medium tracking-[0.15em] uppercase text-gray-3 mb-4">
-            {tf("contact")}
-          </p>
-          <address className="not-italic font-body text-sm font-light text-gray-2 leading-[1.7]">
-            {tf("address")}
-            <br />
-            {tf("city")}
-            <br />
-            {tf("hours")}
-          </address>
-          <p className="mt-4 font-body text-sm leading-[1.9]">
-            <a href={`tel:${CONTACT.phoneE164}`} className={`block text-gray-1 ${HOVER}`}>
-              {CONTACT.phone}
-            </a>
-            <a href={`mailto:${CONTACT.email}`} className={`block text-gray-1 ${HOVER}`}>
-              {CONTACT.email}
-            </a>
-          </p>
-        </div>
+        <Link
+          href="/contact"
+          className={`justify-self-start text-cta font-semibold uppercase leading-[1.3] tracking-[0.06em] underline decoration-2 underline-offset-[7px] md:justify-self-end ${LINK}`}
+        >
+          {t("workTogether")}
+        </Link>
       </div>
 
-      <div className="flex justify-between pt-5 border-t border-gray-5 flex-wrap gap-2">
-        <p className="font-body text-xs font-light text-gray-3">
-          {tf("copyright", { year: String(new Date().getFullYear()) })}
+      <div className="mt-fgap flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+        <p className="text-center text-[13px] text-muted md:text-[14px]">
+          {t("copyright", { year: String(new Date().getFullYear()) })}
         </p>
-        <p className="font-body text-xs font-light text-gray-3">
-          {tf("legal")}
-        </p>
+        <LanguageSwitcher />
       </div>
     </footer>
   );

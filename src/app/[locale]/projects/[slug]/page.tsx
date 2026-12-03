@@ -65,7 +65,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const title = t(`${slug}.title`);
 
   return (
-    <div className="pt-16">
+    <div>
       <ProjectView title={title} images={project.images}>
         <ProjectInfo project={project} />
       </ProjectView>

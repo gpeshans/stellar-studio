@@ -22,6 +22,15 @@
     "menu": "Мени",
     "close": "Затвори"
   },
+  "menu": {
+    "work": "проекти",
+    "about": "за нас",
+    "contact": "контакт"
+  },
+  "language": {
+    "label": "Јазик",
+    "soon": "наскоро"
+  },
   "footer": {
     "pages": "Страници",
     "social": "Социјални",
@@ -30,7 +39,10 @@
     "address": "бул. Партизански одреди 106/1-42",
     "city": "Карпош, 1000 Скопје, Македонија",
     "hours": "Пон–Пет, 08:00–16:00",
-    "copyright": "\u00a9 {year} Stellar Architecture",
+    "getInTouch": "Стапете во контакт",
+    "location": "Скопје, Северна Македонија",
+    "workTogether": "Да соработуваме",
+    "copyright": "\u00a9 {year} Stellar Architecture. Сите права се задржани.",
     "legal": "Приватност \u00b7 Услови"
   },
   "home": {

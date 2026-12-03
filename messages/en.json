@@ -22,6 +22,15 @@
     "menu": "Menu",
     "close": "Close"
   },
+  "menu": {
+    "work": "work",
+    "about": "about",
+    "contact": "contact"
+  },
+  "language": {
+    "label": "Language",
+    "soon": "soon"
+  },
   "footer": {
     "pages": "Pages",
     "social": "Social",
@@ -30,7 +39,10 @@
     "address": "Bulevar Partizanski Odredi 106/1-42",
     "city": "Karposh, 1000 Skopje, North Macedonia",
     "hours": "Mon–Fri, 08:00–16:00",
-    "copyright": "\u00a9 {year} Stellar Architecture",
+    "getInTouch": "Get in touch",
+    "location": "Skopje, North Macedonia",
+    "workTogether": "Let's work together",
+    "copyright": "\u00a9 {year} Stellar Architecture. All rights reserved.",
     "legal": "Privacy \u00b7 Terms"
   },
   "home": {

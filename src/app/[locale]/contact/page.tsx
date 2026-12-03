@@ -45,7 +45,7 @@ export default async function ContactPage({
   const tn = await getTranslations("nav");
 
   return (
-    <div className="pt-16">
+    <div>
       <SectionTitle as="h1" label={t("label")} title={t("title")} sub={t("intro")} />
 
       <nav

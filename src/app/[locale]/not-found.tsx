@@ -7,7 +7,7 @@ export default function NotFound() {
   const t = useTranslations("notFound");
 
   return (
-    <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6 pt-16">
+    <div className="min-h-[70vh] flex flex-col items-center justify-center text-center px-6">
       <p className="font-body text-[11px] font-medium tracking-[0.18em] uppercase text-gray-3 mb-4">
         {t("code")}
       </p>

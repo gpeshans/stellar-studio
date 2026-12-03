@@ -11,7 +11,6 @@ import { routing } from "@/i18n/routing";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 import SkipLink from "@/components/SkipLink";
-import ScrollIndicator from "@/components/ScrollIndicator";
 import JsonLd from "@/components/JsonLd";
 import {
   NOT_FOUND_TITLE,
@@ -93,7 +92,7 @@ export default async function LocaleLayout({
       className={montserrat.variable}
       data-scroll-behavior="smooth"
     >
-      <body className="min-h-screen bg-paper text-ink font-sans">
+      <body className="min-h-screen bg-paper font-sans text-body leading-[1.6] text-ink">
         {/* The site overview for LLMs and agents (llmstxt.org). React moves it into <head>. */}
         <link rel="describedby" href="/llms.txt" />
         <NextIntlClientProvider messages={messages}>
@@ -102,7 +101,6 @@ export default async function LocaleLayout({
           <main id="main-content">{children}</main>
           <Footer />
         </NextIntlClientProvider>
-        <ScrollIndicator />
         <JsonLd data={await siteJsonLd(locale)} />
       </body>
     </html>

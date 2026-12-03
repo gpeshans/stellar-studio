@@ -42,7 +42,7 @@ export default async function ProjectsPage({
   const tn = await getTranslations("nav");
 
   return (
-    <div className="pt-16">
+    <div>
       <SectionTitle as="h1" label={t("label")} title={t("title")} sub={t("sub")} />
       {/* The filter reads the address, which the static page can't know. */}
       <Suspense fallback={<ProjectList category={null} />}>

@@ -56,7 +56,7 @@ export default async function ServicesPage({
   });
 
   return (
-    <div className="pt-16">
+    <div>
       <SectionTitle as="h1" label={t("label")} title={t("title")} sub={t("sub")} />
 
       <div className="px-[clamp(20px,5vw,72px)] pb-20">

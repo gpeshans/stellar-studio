@@ -65,7 +65,7 @@ export default async function ServicePage({ params }: PageProps) {
   const options: { title: string; desc: string }[] = ts.has("options") ? ts.raw("options") : [];
 
   return (
-    <div className="pt-16">
+    <div>
       <SectionTitle
         as="h1"
         label={tn("services")}
