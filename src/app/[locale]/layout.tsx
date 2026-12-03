@@ -10,7 +10,7 @@ import {
 import { routing } from "@/i18n/routing";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
-import NotOnHome from "@/components/NotOnHome";
+import FooterSwitch from "@/components/FooterSwitch";
 import SkipLink from "@/components/SkipLink";
 import JsonLd from "@/components/JsonLd";
 import {
@@ -100,9 +100,7 @@ export default async function LocaleLayout({
           <SkipLink />
           <Header />
           <main id="main-content">{children}</main>
-          <NotOnHome>
-            <Footer />
-          </NotOnHome>
+          <FooterSwitch full={<Footer />} minimal={<Footer minimal />} />
         </NextIntlClientProvider>
         <JsonLd data={await siteJsonLd(locale)} />
       </body>

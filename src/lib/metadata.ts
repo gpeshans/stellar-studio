@@ -11,13 +11,13 @@ export const SITE_URL = "https://stellararchitecture.com";
 /** The studio's name everywhere: titles, structured data, llms.txt, the footer. */
 export const SITE_NAME = "Stellar Architecture";
 
-/** The title of the English root 404 page, for addresses outside /en and /mk. */
+/** The title of the English root 404 page, for addresses outside /mk, /en and /sq. */
 export const NOT_FOUND_TITLE = `Page not found | ${SITE_NAME}`;
 
 /** The link-preview image for pages without their own; `npm run images` builds it. */
 const SHARE_IMAGE = { url: "/og-default.jpg", width: 1200, height: 630 };
 
-const OG_LOCALES: Record<string, string> = { en: "en_US", mk: "mk_MK" };
+const OG_LOCALES: Record<string, string> = { en: "en_US", mk: "mk_MK", sq: "sq_AL" };
 
 // Ids that join the structured data on every page into one studio.
 const STUDIO_ID = `${SITE_URL}/#studio`;
@@ -106,7 +106,7 @@ export async function siteJsonLd(locale: string) {
         alternateName: ["Stellar Architecture Studio", "Stellar.Architecture"],
         description: t("llms.summary"),
         url: pageUrl(locale, ""),
-        logo: { "@type": "ImageObject", url: `${SITE_URL}/apple-icon`, width: 180, height: 180 },
+        logo: { "@type": "ImageObject", url: `${SITE_URL}/apple-icon.png`, width: 180, height: 180 },
         image: `${SITE_URL}${SHARE_IMAGE.url}`,
         foundingDate: STATS.find((stat) => stat.key === "established")?.value,
         founder: { "@id": FOUNDER_ID },
@@ -134,7 +134,7 @@ export async function siteJsonLd(locale: string) {
               "@type": "Service",
               name: t(`data.services.${key}.title`),
               description: t(`data.services.${key}.summary`),
-              // Architecture and Interiors have their own pages; the rest are on Services.
+              // Architecture and Interiors have their own pages; the rest are on About.
               url: isQuoteService(key)
                 ? pageUrl(locale, `/services/${key}`)
                 : `${pageUrl(locale, "/studio")}#${serviceAnchor(key)}`,

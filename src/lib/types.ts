@@ -1,4 +1,4 @@
-/** The two groups on the Projects page, one per quote calculator. */
+/** Architecture or interiors: the two services we quote for. */
 export type ProjectCategory = "architecture" | "interiors";
 
 /** What was designed, e.g. an apartment. Labels: messages projectTypes.<type>. */

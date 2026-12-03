@@ -4,14 +4,13 @@ import { useEffect, useRef, useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { Link, usePathname } from "@/i18n/navigation";
 
-const LABELS = { mk: "мк", en: "en" } as const;
+const LABELS = { mk: "мк", en: "en", sq: "sq" } as const;
 type Locale = keyof typeof LABELS;
-const ORDER: Locale[] = ["mk", "en"];
+const ORDER: Locale[] = ["mk", "en", "sq"];
 
 /**
  * The language dropdown next to the © line at the foot of every page: the
- * current language, opening upward to the others. Albanian is listed as
- * coming soon.
+ * current language, opening upward to all three.
  */
 export default function LanguageSwitcher({
   className = "text-[14px]",
@@ -86,12 +85,6 @@ export default function LanguageSwitcher({
               </Link>
             </li>
           ))}
-          <li>
-            <span className="flex items-baseline gap-[0.6em] whitespace-nowrap px-3.5 py-1.5 text-muted">
-              <span lang="sq">sq</span>{" "}
-              <em className="text-[0.86em] not-italic">{t("soon")}</em>
-            </span>
-          </li>
         </ul>
       )}
     </div>

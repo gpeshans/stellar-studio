@@ -7,13 +7,25 @@ import SocialLinks from "./SocialLinks";
 const LINK = "transition-colors hover:text-cobalt";
 
 /**
- * The foot of every page but home: "Get in touch", then three columns on the
- * Work grid from 1280px, stacked below that (email and phone; the city and
- * social icons; a link to the contact page), then the © line with the
+ * The foot of every page but home and contact: "Get in touch", then three
+ * columns on the Work grid from 1280px, stacked below that (email and phone; the city and
+ * social icons; a link to the contact form), then the © line with the
  * language dropdown, centred.
  */
-export default function Footer() {
+export default function Footer({ minimal = false }: { minimal?: boolean }) {
   const t = useTranslations("footer");
+
+  const legal = (
+    <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+      <p className="text-center text-[13px] text-muted md:text-[14px]">
+        {t("copyright", { year: String(new Date().getFullYear()) })}
+      </p>
+      <LanguageSwitcher />
+    </div>
+  );
+
+  // On the contact page, which already has every way to reach the studio.
+  if (minimal) return <footer className="px-side pb-[26px]">{legal}</footer>;
 
   return (
     <footer className="px-side pt-ftop pb-[26px]">
@@ -35,19 +47,14 @@ export default function Footer() {
           <SocialLinks className="mt-1.5" />
         </div>
         <Link
-          href="/contact"
+          href={{ pathname: "/contact", hash: "form" }}
           className={`justify-self-start text-cta font-semibold uppercase leading-[1.3] tracking-[0.06em] underline decoration-2 underline-offset-[7px] xl:justify-self-end ${LINK}`}
         >
           {t("workTogether")}
         </Link>
       </div>
 
-      <div className="mt-fgap flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
-        <p className="text-center text-[13px] text-muted md:text-[14px]">
-          {t("copyright", { year: String(new Date().getFullYear()) })}
-        </p>
-        <LanguageSwitcher />
-      </div>
+      <div className="mt-fgap">{legal}</div>
     </footer>
   );
 }

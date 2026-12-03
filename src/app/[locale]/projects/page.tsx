@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
 import WorkGrid from "@/components/WorkGrid";
 import JsonLd from "@/components/JsonLd";
-import { PROJECTS } from "@/lib/data";
+import { PROJECT_FILTERS, PROJECTS } from "@/lib/data";
 import {
   breadcrumbJsonLd,
   pageAlternates,
@@ -40,12 +40,12 @@ export default async function ProjectsPage({
   const t = await getTranslations("projects");
   const tn = await getTranslations("nav");
 
-  // Work: every project, three to a row. The header says which page this is,
-  // so the heading is for screen readers and search engines only.
+  // Work: every project, three to a row, with filters above. The header says
+  // which page this is, so the heading is for screen readers and search engines only.
   return (
     <div className="px-side pt-[calc(var(--spacing-hpad)*0.4)] pb-sec">
       <h1 className="sr-only">{t("title")}</h1>
-      <WorkGrid projects={PROJECTS} />
+      <WorkGrid projects={PROJECTS} filters={PROJECT_FILTERS} />
       <JsonLd
         data={breadcrumbJsonLd(locale, [
           { name: tn("home"), url: "/" },

@@ -1,0 +1,431 @@
+{
+  "common": {
+    "sendMessage": "Dërgo mesazhin",
+    "sending": "Duke u dërguar...",
+    "skipToMain": "Kalo te përmbajtja kryesore",
+    "heroSlides": "Fotografi nga projektet"
+  },
+  "nav": {
+    "home": "Ballina",
+    "projects": "Projektet",
+    "studio": "Rreth nesh",
+    "services": "Shërbimet",
+    "contact": "Kontakt",
+    "menu": "Menyja"
+  },
+  "menu": {
+    "work": "projektet",
+    "about": "rreth nesh",
+    "contact": "kontakt"
+  },
+  "language": {
+    "label": "Gjuha"
+  },
+  "footer": {
+    "pages": "Faqet",
+    "contact": "Kontakt",
+    "hours": "Hën–Pre, 08:00–16:00",
+    "getInTouch": "Na kontaktoni",
+    "location": "Shkup, Maqedonia e Veriut",
+    "workTogether": "Le të bashkëpunojmë",
+    "copyright": "© {year} Stellar Architecture. Të gjitha të drejtat e rezervuara."
+  },
+  "home": {
+    "pause": "pauzë",
+    "play": "vazhdo",
+    "hero": {
+      "title": "Arkitekturë dhe interier, të projektuara sipas mënyrës si jetoni.",
+      "sub": "Shtëpi, apartamente dhe hapësira afariste, të udhëhequra personalisht nga Brankica, nga skica e parë deri te detaji i fundit."
+    },
+    "serviceLink": "Mësoni më shumë"
+  },
+  "projects": {
+    "title": "Projektet",
+    "sub": "Një përzgjedhje e shtëpive, apartamenteve dhe hapësirave afariste që kemi projektuar.",
+    "filters": {
+      "label": "Filtro projektet",
+      "all": "të gjitha",
+      "architecture": "arkitekturë",
+      "interiors": "interier",
+      "residential": "rezidenciale",
+      "commercial": "komerciale",
+      "houses": "shtëpi"
+    },
+    "count": "{count, plural, one {# projekt} other {# projekte}}"
+  },
+  "project": {
+    "nextProject": "Projekti tjetër",
+    "location": "Vendndodhja",
+    "year": "Viti",
+    "area": "Sipërfaqja",
+    "category": "Kategoria",
+    "client": "Klienti",
+    "similarHeading": "Planifikoni diçka të ngjashme?",
+    "requestQuote": "Kërkoni ofertë",
+    "imageAlt": "{title}, fotografia {number}",
+    "openImage": "Hapni fotografinë {number} nga {count} në ekran të plotë"
+  },
+  "services": {
+    "requestQuote": "Kërkoni ofertë",
+    "sendEnquiry": "Dërgoni pyetje"
+  },
+  "studio": {
+    "whatWeDo": "çfarë bëjmë",
+    "title": "Studioja",
+    "founder": {
+      "role": "Arkitekte dhe themeluese",
+      "name": "Brankica",
+      "paragraph1": "Ajo e drejton vetë çdo projekt të Stellar, nga biseda e parë deri te detaji i fundit në kantier, dhe merr pjesë në çdo vendim gjatë rrugës. Kështu, gjithmonë keni dikë që e njeh projektin tuaj po aq mirë sa ju.",
+      "paragraph2": "Mbi të gjitha, ajo kujdeset që i gjithë ekipi të mbetet i përqendruar te njerëzit për të cilët projektojmë: si jetoni dhe punoni, çfarë ju nevojitet dhe çfarë shpresoni. Për ne, një projekt përfundon vetëm kur e ndjeni vërtet si tuajin.",
+      "photoAlt": "Brankica, arkitekte dhe themeluese e Stellar"
+    },
+    "tagline": "Arkitektura e madhe lind nga dëgjimi — i vendit, i dritës dhe, mbi të gjitha, i njerëzve.",
+    "paragraph1": "Stellar u themelua me një bindje të thjeshtë: çdo projekt, pavarësisht nga madhësia, meriton të njëjtën thellësi mendimi dhe kujdesi. Nga shtëpitë familjare te dyqanet dhe zyrat, çdo porosi e trajtojmë si mundësi për të krijuar hapësira që e bëjnë jetën e përditshme më të mirë.",
+    "paragraph2": "Studioja jonë ndërthur njohuritë e thella teknike me një ndjeshmëri të veçantë ndaj kontekstit, materialeve dhe mënyrës si jetojnë njerëzit. Punojmë ngushtë me klientët, inxhinierët dhe mjeshtrit për të realizuar projekte ambicioze dhe të qëndrueshme.",
+    "collaborators": {
+      "title": "Me kë punojmë",
+      "sub": "Inxhinierë, prodhues mobiljesh dhe studio partnere, të cilëve u besojmë në çdo fazë të projektit."
+    }
+  },
+  "contact": {
+    "title": "Le të flasim për projektin tuaj",
+    "intro": "Na tregoni çfarë planifikoni dhe do t'ju përgatisim një ofertë brenda 48 orëve. Për çdo gjë tjetër, na shkruani disa rreshta.",
+    "form": {
+      "name": "Emri juaj",
+      "email": "Adresa e emailit",
+      "phoneOptional": "Telefoni (opsional)",
+      "messageOptional": "Si mund t'ju ndihmojmë? (opsionale)",
+      "errService": "Zgjidhni çfarë planifikoni.",
+      "errName": "Shkruani emrin tuaj.",
+      "errEmail": "Shkruani një adresë emaili ku mund t'ju përgjigjemi.",
+      "sendAnother": "Dërgoni një kërkesë tjetër",
+      "errorMessage": "Mesazhi juaj nuk mund të dërgohej. Ju lutemi provoni përsëri ose na shkruani në {email}.",
+      "planning": "Çfarë planifikoni?",
+      "other": "Diçka tjetër",
+      "note": "Çdo ofertë e përgatisim personalisht dhe përgjigjemi brenda 48 orëve.",
+      "successTitle": "Faleminderit",
+      "successMessage": "E morëm mesazhin tuaj dhe do t'ju përgjigjemi brenda 48 orëve."
+    },
+    "studio": {
+      "title": "Të dhënat e kontaktit",
+      "hours": "Orari i punës",
+      "email": "Email",
+      "phone": "Telefoni",
+      "follow": "Na ndiqni"
+    }
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Faqja nuk u gjet",
+    "description": "Faqja që kërkoni nuk ekziston ose është zhvendosur.",
+    "button": "Kthehu në ballinë"
+  },
+  "categories": {
+    "architecture": "Arkitekturë",
+    "interiors": "Interier"
+  },
+  "projectTypes": {
+    "house": "Shtëpi",
+    "weekendHouse": "Shtëpi fundjave",
+    "petrolStation": "Pikë karburanti",
+    "boutique": "Butik",
+    "apartment": "Apartament",
+    "kidsRoom": "Dhomë fëmijësh"
+  },
+  "stats": {
+    "established": "Themeluar",
+    "projects": "Projekte",
+    "countries": "Shtete",
+    "collaborators": "Bashkëpunëtorë"
+  },
+  "metadata": {
+    "homeTitle": "Arkitekt dhe dizajner interieri në Shkup",
+    "description": "Studio arkitekture në Shkup, Maqedoni e Veriut: shtëpi dhe objekte deri te leja e ndërtimit, dhe interiere nga projekti deri te çelësi në dorë, të udhëhequra nga arkitektja Brankica.",
+    "projectsTitle": "Projektet: shtëpi dhe interiere",
+    "projectsDesc": "Projekte arkitekture dhe interieri nga Stellar Architecture nga Shkupi: shtëpi, apartamente, dhoma fëmijësh dhe hapësira afariste në Maqedoninë e Veriut.",
+    "studioTitle": "Rreth studios dhe arkitektes Brankica",
+    "studioDesc": "Stellar u themelua në Shkup në vitin 2021. Njihuni me Brankicën, arkitekten që e udhëheq personalisht çdo projekt, dhe me bashkëpunëtorët me të cilët punojmë.",
+    "contactTitle": "Kërkoni ofertë ose na kontaktoni",
+    "contactDesc": "Kërkoni ofertë për projekt shtëpie ose interieri, ose na pyesni për një konsultim, dhe merrni përgjigje brenda 48 orëve. Stellar Architecture, Shkup."
+  },
+  "llms": {
+    "summary": "Studio arkitekture dhe dizajni interieri në Shkup, Maqedoni e Veriut, e themeluar në vitin 2021 nga arkitektja Brankica, e cila e udhëheq vetë çdo projekt. Studioja projekton shtëpi, objekte banimi dhe afariste dhe interiere, si projekt ose me çelës në dorë, dhe ofron konsultime dhe rifreskime interieri.",
+    "area": "Me seli në Shkup, me projekte në {countries} shtete.",
+    "languages": "Punojmë në maqedonisht, anglisht dhe shqip.",
+    "markdown": "Çdo faqe është në maqedonisht (/mk/…, gjuha kryesore), anglisht (/en/…) dhe shqip (/sq/…), dhe ka një version markdown në të njëjtën adresë me .md në fund, p.sh. /sq/studio.md.",
+    "facts": "Mirë të dini",
+    "webPage": "Faqja në internet",
+    "overview": "Përmbledhje e faqes (në anglisht)",
+    "formOrEmail": "Përdorni formularin në {url}, ose shkruani në {email}.",
+    "type": "Lloji",
+    "images": "Fotografitë",
+    "fullTextDesc": "të gjitha faqet në anglisht në një skedar",
+    "location": "Vendndodhja"
+  },
+  "servicePages": {
+    "included": "Çfarë përfshihet",
+    "process": "Si funksionon",
+    "faq": "Pyetje të shpeshta",
+    "architecture": {
+      "metaTitle": "Projektim shtëpish dhe leje ndërtimi",
+      "metaDescription": "Projektim shtëpish dhe objektesh nga skica e parë deri te leja e ndërtimit, me inxhinierët, elaboratet dhe komunën të koordinuara për ju.",
+      "title": "Projektim shtëpish dhe objektesh, deri te leja e ndërtimit",
+      "projects": "Projektet tona të arkitekturës",
+      "steps": {
+        "quote": {
+          "title": "Biseda e parë dhe oferta",
+          "desc": "Na tregoni ku ndodhet trualli, sa i madh duhet të jetë objekti dhe kur dëshironi të filloni, përmes formularit të kontaktit ose me telefon. Çdo ofertë e përgatisim personalisht dhe përgjigjemi brenda 48 orëve."
+        },
+        "concept": {
+          "title": "Zgjidhja ideore",
+          "desc": "E studiojmë truallin dhe planin e tij urbanistik dhe e zhvillojmë zgjidhjen ideore bashkë me ju: rregullimin, vëllimet, dritën dhe materialet, derisa të jetë pikërisht ajo që dëshironi."
+        },
+        "documentation": {
+          "title": "Dokumentacioni i projektit",
+          "desc": "Me inxhinierët tanë përgatisim dokumentacionin e plotë për objektin: arkitekturë, konstruksion dhe instalime."
+        },
+        "studies": {
+          "title": "Elaborate dhe raporte",
+          "desc": "Sigurojmë elaboratet dhe raportet që kërkon leja, që asgjë të mos e vonojë kërkesën."
+        },
+        "permit": {
+          "title": "Leja e ndërtimit",
+          "desc": "Kujdesemi për komunikimin me komunën dhe institucionet deri te leja e ndërtimit, dhe ju informojmë në çdo hap."
+        },
+        "interiors": {
+          "title": "Edhe interieri, nëse dëshironi",
+          "desc": "Mund ta projektojmë edhe interierin, që objekti dhe hapësirat e tij të planifikohen së bashku që në fillim."
+        }
+      },
+      "faq": {
+        "start": {
+          "q": "Çfarë më duhet për të filluar?",
+          "a": "Vendndodhja e truallit dhe një ide e përafërt e asaj që dëshironi të ndërtoni. Nëse e keni tashmë ekstraktin nga plani urbanistik, na e dërgoni edhe atë me email. Nëse ende kërkoni truall, na e tregoni edhe këtë."
+        },
+        "duration": {
+          "q": "Sa kohë duhet për të marrë lejen e ndërtimit?",
+          "a": "Varet nga madhësia e objektit, trualli dhe komuna. Bashkë me ofertën ju japim një afat për çdo fazë dhe ju informojmë gjatë punës."
+        },
+        "coordination": {
+          "q": "A i koordinoni inxhinierët dhe komunën?",
+          "a": "Po. Brankica është personi juaj i vetëm i kontaktit, ndërsa ne i koordinojmë inxhinierët, elaboratet dhe komunikimin me komunën dhe institucionet, që ta ndiqni ecurinë pa pasur nevojë ta drejtoni vetë."
+        },
+        "interiors": {
+          "q": "A mund ta projektoni edhe interierin?",
+          "a": "Po. Projektimi i interierit mund të jetë pjesë e projektit që në fillim, që rregullimi, drita dhe mobiljet të planifikohen së bashku."
+        },
+        "outsideSkopje": {
+          "q": "A punoni edhe jashtë Shkupit?",
+          "a": "Po. Ndër projektet tona janë shtëpi në Berovë dhe Suvi Laki dhe një pikë karburanti në Tetovë, dhe kemi punuar në projekte në {countries} shtete."
+        },
+        "languages": {
+          "q": "Në cilat gjuhë punoni?",
+          "a": "Në maqedonisht, anglisht dhe shqip, që të bisedoni me ne në gjuhën që ju është më e afërt."
+        },
+        "quote": {
+          "q": "Si mund të marr ofertë?",
+          "a": "Në formularin në faqen e kontaktit zgjidhni Arkitekturë dhe lini emrin dhe email-in. Në mesazh na tregoni ku ndodhet trualli, sa i madh duhet të jetë objekti dhe kur dëshironi të filloni. Çdo ofertë e përgatisim personalisht dhe përgjigjemi brenda 48 orëve."
+        }
+      }
+    },
+    "interiors": {
+      "metaTitle": "Dizajn interieri dhe realizim me çelës në dorë",
+      "metaDescription": "Dizajn interieri për shtëpi, dyqane, zyra dhe hapësira hotelierie: projekt i plotë, ose hapësirë me çelës në dorë me realizuesit dhe montimin të koordinuar.",
+      "title": "Dizajn interieri, si projekt ose me çelës në dorë",
+      "projects": "Projektet tona të interierit",
+      "steps": {
+        "quote": {
+          "title": "Biseda e parë dhe oferta",
+          "desc": "Na tregoni për hapësirën, madhësinë dhe fazën e saj, dhe kur dëshironi të shpërnguleni ose të hapni. Çdo ofertë e përgatisim personalisht dhe përgjigjemi brenda 48 orëve."
+        },
+        "visit": {
+          "title": "Njohja me hapësirën",
+          "desc": "E shohim hapësirën bashkë me ju dhe flasim se si do të përdoret: kush jeton ose punon aty, çfarë ka nevojë për vend dhe çfarë ju pëlqen."
+        },
+        "concept": {
+          "title": "Rregullimi dhe koncepti",
+          "desc": "E planifikojmë rregullimin, dritën, materialet dhe mobiljet sipas mënyrës si do ta përdorni hapësirën, dhe e miratojmë konceptin me ju para detajeve."
+        },
+        "design": {
+          "title": "Projekti i interierit",
+          "desc": "Vizatime të plota, specifikime dhe vizualizime, gati për punimet."
+        },
+        "turnkey": {
+          "title": "Me çelës në dorë, nëse e zgjidhni",
+          "desc": "E drejtojmë edhe realizimin: realizuesit, furnizuesit, porositë dhe montimin, deri te hapësira e përfunduar."
+        }
+      },
+      "faq": {
+        "difference": {
+          "q": "Cili është ndryshimi midis projektit të interierit dhe çelësit në dorë?",
+          "a": "Me projektin e interierit merrni vizatime të plota, specifikime dhe vizualizime, dhe punimet i organizoni vetë. Me çelës në dorë e drejtojmë edhe realizimin, me realizuesit, furnizuesit, porositë dhe montimin, deri te hapësira e përfunduar."
+        },
+        "underConstruction": {
+          "q": "A mund të fillojmë ndërsa apartamenti ende ndërtohet?",
+          "a": "Po, dhe shpesh është momenti më i mirë: muret, instalimet dhe ndriçimi ende mund të planifikohen sipas mënyrës si do të jetoni."
+        },
+        "duration": {
+          "q": "Sa zgjat një projekt interieri?",
+          "a": "Varet nga madhësia e hapësirës dhe nëse zgjidhni projekt interieri apo çelës në dorë. Bashkë me ofertën ju japim një afat për çdo fazë."
+        },
+        "commercial": {
+          "q": "A projektoni dyqane, zyra dhe hapësira hotelierie?",
+          "a": "Po. Përveç shtëpive projektojmë dyqane, zyra dhe hapësira hotelierie, si butiku Brash Fashion në Shtip."
+        },
+        "refresh": {
+          "q": "Shtëpia ime ka nevojë vetëm për një rifreskim. A mund të ndihmoni?",
+          "a": "Po. Glow-up-i ynë për interier e gjallëron hapësirën me ngjyra, dritë, tekstile dhe art, pa renovim. E gjeni në faqen Rreth nesh."
+        },
+        "languages": {
+          "q": "Në cilat gjuhë punoni?",
+          "a": "Në maqedonisht, anglisht dhe shqip, që të bisedoni me ne në gjuhën që ju është më e afërt."
+        },
+        "quote": {
+          "q": "Si mund të marr ofertë?",
+          "a": "Në formularin në faqen e kontaktit zgjidhni Interier dhe lini emrin dhe email-in. Në mesazh na tregoni llojin e hapësirës, ku ndodhet, sa e madhe është, në cilën fazë është dhe kur dëshironi të shpërnguleni ose të hapni. Çdo ofertë e përgatisim personalisht dhe përgjigjemi brenda 48 orëve."
+        }
+      }
+    }
+  },
+  "data": {
+    "projects": {
+      "gia-house": {
+        "title": "Shtëpia GIA",
+        "metaTitle": "Shtëpia GIA: shtëpi moderne në Berovë",
+        "metaDescription": "Shtëpi moderne familjare në Berovë, Maqedoni e Veriut (2020, 500 m²), e projektuar rreth dritës natyrore dhe hapësirave të hapura, me lidhje të natyrshme me oborrin.",
+        "description": "Shtëpi moderne banimi në Berovë, Maqedoni e Veriut, e projektuar me fokus te drita natyrore dhe hapësirat e hapura. Objekti ka një estetikë të pastër minimaliste, dritare të mëdha dhe një kalim të natyrshëm midis jetës brenda dhe jashtë.",
+        "location": "Berovë, Maqedoni e Veriut",
+        "client": "Privat"
+      },
+      "brash-fashion": {
+        "title": "Brash Fashion",
+        "metaTitle": "Brash Fashion: interier butiku, Shtip",
+        "metaDescription": "Butik mode në Shtip (2022, 100 m²) me ishuj qendrorë ekspozimi, rafte përgjatë mureve, ndriçim të butë dhe dru të ngrohtë për një atmosferë të qetë si në galeri.",
+        "description": "Butik bashkëkohor mode i projektuar rreth qartësisë, simetrisë dhe minimalizmit të rafinuar. Hapësira ndjek një rrjet të pastër, me ishuj qendrorë ekspozimi dhe rafte përgjatë mureve që krijojnë qarkullim intuitiv dhe ekuilibër të fortë vizual. Tonet neutrale, ndriçimi i butë i integruar dhe detajet nga druri natyral e nxjerrin në pah mallin, duke ruajtur një atmosferë të qetë si në galeri. Rezultati është një dyqan modern ku produktet dalin në pah dhe blerja bëhet kënaqësi.",
+        "location": "Shtip, Maqedoni e Veriut",
+        "client": "Brash Fashion"
+      },
+      "alb-petrol": {
+        "title": "ALB Petrol",
+        "metaTitle": "ALB Petrol: pikë karburanti në Tetovë",
+        "metaDescription": "Fasadë e pikës së karburantit në Tetovë (2022) me gjeometri të pastër, strehë të guximshme në konsolë dhe ndriçim LED të integruar për dukshmëri të fortë ditë e natë.",
+        "description": "Fasadë moderne e pikës së karburantit, e përcaktuar nga gjeometria e pastër, një strehë e guximshme në konsolë dhe ndriçimi LED i integruar për dukshmëri të fortë ditë e natë. Një paletë e përmbajtur dhe vitrina transparente krijojnë një identitet arkitektonik të qartë, të qëndrueshëm dhe të dallueshëm.",
+        "location": "Tetovë, Maqedoni e Veriut",
+        "client": "ALB Petrol"
+      },
+      "sv-weekend-house": {
+        "title": "Shtëpia e fundjavës SV",
+        "metaTitle": "Shtëpia e fundjavës SV në Suvi Laki",
+        "metaDescription": "Shtëpi fundjave në Suvi Laki (2021, 100 m²) me dritare të mëdha që kornizojnë pamjet, një tarracë të gjerë që shtrihet në peizazh dhe një interier të ngrohtë minimalist.",
+        "description": "Shtëpi fundjave në fshatin e qetë Suvi Laki, Maqedoni e Veriut. Projekti thekson lidhjen e fortë me natyrën, me dritare të mëdha që kornizojnë pamje piktoreske dhe një tarracë të gjerë që shtrihet në peizazh. Interieri ka një estetikë të ngrohtë minimaliste me materiale natyrale dhe plan të hapur që nxit pushimin dhe shoqërimin.",
+        "location": "Suvi Laki, Maqedoni e Veriut",
+        "client": "Privat"
+      },
+      "gp-apartment": {
+        "title": "Apartamenti GP",
+        "metaTitle": "Apartamenti GP: dizajn interieri",
+        "metaDescription": "Apartament i përfunduar në kadife blu të errët, lis të ngrohtë dhe të zezë mat: paravan i zi me lamela, ishull kuzhine i veshur me lis dhe koka shtrati prej lisi në formë kurrizi peshku.",
+        "description": "Apartament i përfunduar, i fotografuar pas realizimit. Kadifeja blu e errët dhe lisi i ngrohtë dallohen në sfondin e zezë mat: një paravan i zi me lamela e kornizon dhomën e ndenjes, kuzhina ndërthur dollapë të zinj me një ishull të veshur me lis, dhe garderobat e bardha deri në tavan zhduken në mure. Dhomat e gjumit vazhdojnë me koka shtrati prej lisi në formë kurrizi peshku dhe një dhomë veshjeje pas perdeve."
+      },
+      "spk-apartment": {
+        "title": "Apartamenti SPK",
+        "metaTitle": "Apartamenti SPK: interier apartamenti familjar",
+        "metaDescription": "Apartament i qetë familjar në të bardhë, lis dhe jeshile sherebele: televizor i fshehur në mur lisi, kuzhinë jeshile, kamare shtrati në formë shtëpie dhe banjo me teraco.",
+        "description": "Apartament i qetë familjar në të bardhë, lis dhe jeshile të butë sherebele. Në dhomën e ndenjes një panel rrëshqitës e fsheh televizorin në një mur lisi, ndërsa raftet e bardha ngjiten deri në tavan. Kuzhina vazhdon në jeshile sherebele rreth një tavoline të rrumbullakët prej lisi. Në dhomën e fëmijëve shtrati qëndron në një kamare në formë shtëpie pranë një tavoline pune të integruar, dhe banjot janë përfunduar me teraco dhe xham me korniza të zeza."
+      },
+      "mds-apartment": {
+        "title": "Apartamenti MDS",
+        "metaTitle": "Apartamenti MDS: interier modern apartamenti",
+        "metaDescription": "Apartament i ngrohtë modern mbi parket lisi në formë kurrizi peshku: divan jeshil i kaltër, arrë nga kuzhina deri te stoli i hyrjes dhe dhomë gjumi me garderoba deri në tavan.",
+        "description": "Apartament i ngrohtë modern mbi një dysheme lisi në formë kurrizi peshku. Një divan jeshil i kaltër dhe tavolina të rrumbullakëta që futen në njëra-tjetrën japin tonin në dhomën e ndenjes, ndërsa këndi i ngrënies mblidhet rreth një tavoline të rrumbullakët nën një llambë të zezë të varur. Arra lidh vitrinën e ndriçuar të pijeve, kuzhinën dhe stolin e hyrjes, ndërsa dhoma e gjumit ndërthur një kokë shtrati të veshur gri me garderoba deri në tavan dhe një tavolinë të vogël pune."
+      },
+      "ae-kids-room": {
+        "title": "Dhoma e fëmijëve AE",
+        "metaTitle": "Dhoma e fëmijëve AE: dizajn dhome fëmijësh",
+        "metaDescription": "Dhomë fëmijësh në të bardhë, lis të çelët dhe të verdhë mustardë: kabinë shtrati e integruar, shkallë me hapësirë ruajtjeje, garderoba me doreza të verdha dhe tavolinë pune nën dritare.",
+        "description": "Dhomë fëmijësh në të bardhë, lis të çelët dhe të verdhë mustardë. Shtrati qëndron në një kabinë të integruar me kokë shtrati të veshur me valëzime dhe ndriçim të butë, ku arrihet me shkallë që shërbejnë edhe si hapësirë ruajtjeje. Garderobat me doreza të verdha të rrumbullakëta rreshtohen përgjatë murit, ndërsa tavolina e punës nën dritare ka raftin e vet të verdhë për libra."
+      },
+      "dkk-apartment": {
+        "title": "Apartamenti DKK",
+        "metaTitle": "Apartamenti DKK: interier apartamenti i ndritshëm",
+        "metaDescription": "Apartament i ndritshëm në gri, të bardhë dhe lis të çelët: rafte të hapura lisi, mobilie televizori e varur, njësi shtrati fëmijësh në rozë të zbehtë dhe pasqyrë deri në tavan në hyrje.",
+        "description": "Apartament i ndritshëm në gri të butë, të bardhë dhe lis të çelët. Dhoma e ndenjes hapet drejt tavolinës së ngrënies, me rafte të hapura lisi dhe një mobilie televizori të varur që i mbajnë muret të lehta. Në dhomën e fëmijëve shtrati, shkallët me hapësirë ruajtjeje dhe garderoba formojnë një njësi të vetme në rozë të zbehtë, ndërsa holli i hyrjes ndërthur një pasqyrë deri në tavan me një stol dhe garderoba të integruara."
+      },
+      "js-kids-room": {
+        "title": "Dhoma e fëmijëve JS",
+        "metaTitle": "Dhoma e fëmijëve JS: dhomë për dy fëmijë",
+        "metaDescription": "Dhomë e përbashkët për dy fëmijë: shtrat me dy kate i integruar me shkallë ruajtjeje, mural me male, kuzhinë loje në formë shtëpie dhe tavolinë pune pranë dritares.",
+        "description": "Dhomë e përbashkët për dy fëmijë. Një shtrat me dy kate i integruar, me shkallë ruajtjeje dhe sirtarë në ngjyrë mente, e lë dyshemenë të lirë për lojë, ndërsa një mural me male dhe kafshë pylli dhe një kuzhinë loje në formë shtëpie krijojnë atmosferën. Një tavolinë pune pranë dritares dhe garderobat deri në tavan e plotësojnë dhomën, dhe vizatimi në prerje tregon si përputhen të gjitha."
+      },
+      "kei-apartment": {
+        "title": "Apartamenti KEI",
+        "metaTitle": "Apartamenti KEI: dizajn interieri për dhomë gjumi",
+        "metaDescription": "Dhomë gjumi e qetë në të bardhë, lis dhe gri: garderoba rreth një kamareje shtrati të veshur me lis me drita leximi të integruara, dhe tavolinë tualeti me pasqyrë në formë harku.",
+        "description": "Dhomë gjumi e qetë në të bardhë, lis dhe gri të butë. Garderobat e rrethojnë shtratin, i cili qëndron në një kamare të veshur me lis me drita leximi të integruara, kështu që hapësira e ruajtjes nuk e mbingarkon kurrë dhomën. Një tavolinë tualeti e hollë e bardhë me pasqyrë në formë harku qëndron pranë dritares, dhe një dhomë veshjeje i mban të gjitha të tjerat larg syve."
+      }
+    },
+    "services": {
+      "architecture": {
+        "title": "Arkitekturë",
+        "tagline": "Shtëpi, objekte banimi dhe afariste",
+        "audience": "Për familje që planifikojnë shtëpinë e tyre dhe për investitorë që zhvillojnë objekt banimi ose afarist.",
+        "desc": "Keni një person kontakti nga skica e parë deri te leja e ndërtimit. Ne marrim përsipër koordinimin, që ta ndiqni ecurinë pa pasur nevojë ta drejtoni vetë.",
+        "points": [
+          "Zgjidhje ideore dhe dokumentacion i plotë i projektit",
+          "Inxhinierë dhe specialistë për çdo fazë",
+          "Të gjitha elaboratet dhe raportet e nevojshme",
+          "Komunikim me komunën dhe institucionet, deri te leja e ndërtimit"
+        ],
+        "summary": "Një person kontakti nga skica e parë deri te leja e ndërtimit, me dokumentacionin, inxhinierët dhe institucionet të koordinuara për ju."
+      },
+      "interiors": {
+        "title": "Interier",
+        "tagline": "Projekt ose me çelës në dorë",
+        "audience": "Për pronarë që rregullojnë një shtëpi të tërë, sidomos apartament në ndërtim ose para renovimit, dhe për dyqane, zyra dhe hapësira hotelierie.",
+        "desc": "E planifikojmë hapësirën sipas mënyrës si do të përdoret: rregullimin, dritën, materialet, mobiljet dhe detajet që realizohen. Pastaj ju vendosni sa do të na e besoni.",
+        "options": [
+          {
+            "title": "Projekt interieri",
+            "desc": "Vizatime të plota, specifikime dhe vizualizime, kur punimet do t'i organizoni vetë."
+          },
+          {
+            "title": "Me çelës në dorë",
+            "desc": "E drejtojmë edhe realizimin — realizuesit, furnizuesit, porositë dhe montimin — deri te hapësira e përfunduar."
+          }
+        ],
+        "summary": "Projekt i plotë interieri, ose hapësirë me çelës në dorë me realizuesit, furnizuesit dhe montimin të koordinuar për ju."
+      },
+      "glowUp": {
+        "title": "Glow-up për hapësirën tuaj",
+        "tagline": "Plan stilimi ose me çelës në dorë",
+        "audience": "Për shtëpi që ka nevojë për rifreskim ose ku sapo jeni shpërngulur, për hapësirë që e përgatitni për shitje ose qiradhënie, dhe për dyqane, zyra ose kafene që duan pamje të re.",
+        "desc": "Syri i një dizajneri ekspert, pa renovim. Punojmë me hapësirën që tashmë e keni dhe e gjallërojmë me ngjyra, dritë, tekstile, dekor dhe art, që të ndihet sërish e re.",
+        "options": [
+          {
+            "title": "Plan stilimi",
+            "desc": "Një vizitë në hapësirën tuaj, pastaj një plan i qartë: paleta e ngjyrave, ndriçimi dhe lista e blerjeve për tekstile, dekor dhe art, gati që ta zbatoni vetë."
+          },
+          {
+            "title": "Me çelës në dorë",
+            "desc": "Kujdesemi për gjithçka — përzgjedhjen dhe porositë, bojaxhinjtë dhe montuesit, dhe një ditë përfundimtare stilimi — që të ktheheni në një hapësirë të përfunduar."
+          }
+        ],
+        "summary": "Një dizajner ekspert e rifreskon hapësirën tuaj me ngjyra, dritë, tekstile dhe art — si plan që e ndiqni vetë, ose plotësisht me çelës në dorë."
+      },
+      "beforeYouBuy": {
+        "title": "Para se të blini apartament",
+        "tagline": "Konsultim · 3 orë",
+        "audience": "Për blerës që tashmë po shqyrtojnë një apartament të caktuar.",
+        "desc": "Së bashku e vlerësojmë rregullimin, dritën e ditës, hapësirën e ruajtjes dhe çfarë mund të ndryshohet ende, krahasuar me mënyrën si jetoni vërtet. Largoheni me një përmbledhje të shkurtër me shkrim që e bën vendimin më të qartë.",
+        "summary": "Tri orë për një apartament të caktuar — rregullimi, drita e ditës, hapësira e ruajtjes — dhe një përmbledhje me shkrim që t'ju ndihmojë të vendosni."
+      },
+      "dayWithArchitect": {
+        "title": "Një ditë me arkitekt",
+        "tagline": "Konsultim · 8 orë",
+        "audience": "Për klientë me një pyetje konkrete për interier ose shtëpi, që planifikojnë të vazhdojnë vetë.",
+        "desc": "Pyetjet tuaja i dakordësojmë paraprakisht dhe u kushtojmë një ditë të plotë: përgatitje, një takim pune së bashku dhe një paketë e qartë skicash dhe udhëzimesh për hapat tuaj të ardhshëm.",
+        "summary": "Një ditë e plotë kushtuar pyetjeve tuaja, me skica dhe udhëzime që të vazhdoni vetë."
+      }
+    }
+  }
+}

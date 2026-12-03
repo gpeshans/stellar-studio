@@ -1,16 +1,18 @@
+import ProjectGrid from "./ProjectGrid";
 import ProjectTile from "./ProjectTile";
+import type { ProjectFilter } from "@/lib/data";
 import type { Project } from "@/lib/types";
 
-/** Projects three to a row (two on phones), tall photos with their names beneath. */
-export default function WorkGrid({ projects }: { projects: Project[] }) {
-  return (
-    <ul className="grid grid-cols-2 gap-x-wgap gap-y-rowgap md:grid-cols-3">
-      {projects.map((project, i) => (
-        <li key={project.slug}>
-          {/* The first row is in view when the page opens. */}
-          <ProjectTile project={project} eager={i < 3} />
-        </li>
-      ))}
-    </ul>
-  );
+/**
+ * Projects three to a row (two on phones), tall photos with their names
+ * beneath, and on the Work page the filters above them.
+ */
+export default function WorkGrid({ projects, filters }: { projects: Project[]; filters?: ProjectFilter[] }) {
+  // The tiles are rendered here, on the server; the grid only picks which to show.
+  const tiles = projects.map((project, i) => ({
+    slug: project.slug,
+    // The first row is in view when the page opens.
+    tile: <ProjectTile project={project} eager={i < 3} />,
+  }));
+  return <ProjectGrid tiles={tiles} filters={filters} />;
 }

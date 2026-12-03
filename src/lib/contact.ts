@@ -1,7 +1,6 @@
 // Studio contact details that are the same in every language. The postal
-// address is written differently per language, so its display lines live in
-// messages/*.json (footer.address, footer.city); the parts here feed links
-// and structured data.
+// address isn't shown on the site; it feeds structured data only, so search
+// engines can match the studio to its Maps listing.
 export const CONTACT = {
   email: "info@stellararchitecture.com",
   phone: "+389 77 516 992",
@@ -27,19 +26,3 @@ export const CONTACT = {
     { name: "LinkedIn", url: "https://www.linkedin.com/in/brankicaad/", owner: "founder" },
   ],
 } as const;
-
-/**
- * Google Maps embed of the studio's place pin, with map labels in the page's
- * language. Uses the format Google Maps' "Share → Embed a map" generates (no
- * API key), built from the place's feature ID and coordinates.
- */
-export function mapEmbedUrl(locale: string) {
-  const { latitude, longitude } = CONTACT.geo;
-  return (
-    "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1200" +
-    `!2d${longitude}!3d${latitude}` +
-    "!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1" +
-    "!3m3!1m2!1s0x4defa398fbbdfc7%3A0x9f999eb78eae376a!2sStellar.Architecture" +
-    `!5e0!3m2!1s${locale}!2smk!5m2!1s${locale}!2smk`
-  );
-}

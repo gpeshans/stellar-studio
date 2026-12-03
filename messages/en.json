@@ -3,12 +3,12 @@
     "sendMessage": "Send message",
     "sending": "Sending...",
     "skipToMain": "Skip to main content",
-    "heroSlides": "Hero slides"
+    "heroSlides": "Project photos"
   },
   "nav": {
     "home": "Home",
     "projects": "Projects",
-    "studio": "Studio",
+    "studio": "About",
     "services": "Services",
     "contact": "Contact",
     "menu": "Menu"
@@ -19,14 +19,11 @@
     "contact": "contact"
   },
   "language": {
-    "label": "Language",
-    "soon": "soon"
+    "label": "Language"
   },
   "footer": {
     "pages": "Pages",
     "contact": "Contact",
-    "address": "Bulevar Partizanski Odredi 106/1-42",
-    "city": "Karposh, 1000 Skopje, North Macedonia",
     "hours": "Mon\u2013Fri, 08:00\u201316:00",
     "getInTouch": "Get in touch",
     "location": "Skopje, North Macedonia",
@@ -44,10 +41,20 @@
   },
   "projects": {
     "title": "Projects",
-    "sub": "A selection of the houses, apartments and commercial spaces we have designed."
+    "sub": "A selection of the houses, apartments and commercial spaces we have designed.",
+    "filters": {
+      "label": "Filter projects",
+      "all": "all",
+      "architecture": "architecture",
+      "interiors": "interiors",
+      "residential": "residential",
+      "commercial": "commercial",
+      "houses": "houses"
+    },
+    "count": "{count, plural, one {# project} other {# projects}}"
   },
   "project": {
-    "nextProject": "Next Project",
+    "nextProject": "Next project",
     "location": "Location",
     "year": "Year",
     "area": "Area",
@@ -73,8 +80,8 @@
       "photoAlt": "Brankica, architect and founder of Stellar"
     },
     "tagline": "Great architecture is born from listening \u2014 to the site, to the light, and above all, to the people.",
-    "paragraph1": "Stellar was founded with a simple conviction: every project, regardless of scale, deserves the same depth of thought and care. From private residences to public institutions, we approach each commission as an opportunity to create spaces that elevate everyday life.",
-    "paragraph2": "Our studio combines rigorous technical expertise with a deep sensitivity to context, materiality, and human experience. We work collaboratively with clients, engineers, and craftspeople to realize designs that are both ambitious and enduring.",
+    "paragraph1": "Stellar was founded with a simple conviction: every project, whatever its size, deserves the same depth of thought and care. From family homes to shops and offices, we approach each commission as a chance to create spaces that make everyday life better.",
+    "paragraph2": "Our studio combines thorough technical expertise with a deep sensitivity to context, materials and the way people live. We work closely with clients, engineers and craftspeople to realize designs that are both ambitious and lasting.",
     "collaborators": {
       "title": "Who we work with",
       "sub": "Engineers, furniture makers and partner studios we trust with every phase of a project."
@@ -82,7 +89,7 @@
   },
   "contact": {
     "title": "Let's talk about your project",
-    "intro": "Tell us what you're planning and we'll prepare a quote within 72 hours. For anything else, send us a few lines.",
+    "intro": "Tell us what you're planning and we'll prepare a quote within 48 hours. For anything else, send us a few lines.",
     "form": {
       "name": "Your name",
       "email": "Email address",
@@ -94,15 +101,13 @@
       "sendAnother": "Send another request",
       "errorMessage": "Your message couldn't be sent. Please try again, or email us at {email}.",
       "planning": "What are you planning?",
-      "note": "We prepare every quote personally and reply within 72 hours.",
+      "other": "Something else",
+      "note": "We prepare every quote personally and reply within 48 hours.",
       "successTitle": "Thank you",
-      "successMessage": "We've received your request. You'll have your quote within 72 hours."
+      "successMessage": "We've received your message and will reply within 48 hours."
     },
     "studio": {
-      "label": "Studio",
       "title": "Contact information",
-      "note": "Our new office opens soon. Until then, we're happy to talk by phone or email.",
-      "address": "Address",
       "hours": "Working hours",
       "email": "Email",
       "phone": "Phone",
@@ -111,9 +116,9 @@
   },
   "notFound": {
     "code": "404",
-    "title": "Page Not Found",
+    "title": "Page not found",
     "description": "The page you're looking for doesn't exist or has been moved.",
-    "button": "Back to Home"
+    "button": "Back to home"
   },
   "categories": {
     "architecture": "Architecture",
@@ -141,23 +146,21 @@
     "studioTitle": "About the studio and architect Brankica",
     "studioDesc": "Stellar was founded in Skopje in 2021. Meet Brankica, the architect who personally leads every project, and the collaborators we work with.",
     "contactTitle": "Request a quote or contact us",
-    "contactDesc": "Request a quote for a house or interior project and get a reply within 72 hours. Stellar Architecture, Bulevar Partizanski Odredi 106/1-42, Karposh, Skopje."
+    "contactDesc": "Request a quote for a house or interior project, or ask us about a consultation, and get a reply within 48 hours. Stellar Architecture, Skopje."
   },
   "llms": {
     "summary": "Architecture and interior design studio in Skopje, North Macedonia, founded in 2021 by architect Brankica, who leads every project herself. The studio designs houses, residential and commercial buildings and interiors, as a design project or turnkey, and offers consultations and interior glow-ups.",
-    "address": "Bulevar Partizanski Odredi 106/1-42, Karposh, 1000 Skopje, North Macedonia",
     "area": "Based in Skopje, with projects in {countries} countries.",
-    "languages": "We work in Macedonian and English.",
-    "markdown": "Every page is in Macedonian (/mk/\u2026, the default) and English (/en/\u2026), and has a markdown version at the same address with .md added, e.g. /en/studio.md.",
+    "languages": "We work in Macedonian, English and Albanian.",
+    "markdown": "Every page is in Macedonian (/mk/\u2026, the default), English (/en/\u2026) and Albanian (/sq/\u2026), and has a markdown version at the same address with .md added, e.g. /en/studio.md.",
     "facts": "Good to know",
     "webPage": "Web page",
     "overview": "Site overview",
     "formOrEmail": "Use the form at {url}, or email {email}.",
     "type": "Type",
     "images": "Images",
-    "map": "Map",
-    "fullText": "Full text",
-    "fullTextDesc": "every English page in one file"
+    "fullTextDesc": "every English page in one file",
+    "location": "Location"
   },
   "servicePages": {
     "included": "What's included",
@@ -171,7 +174,7 @@
       "steps": {
         "quote": {
           "title": "First conversation and quote",
-          "desc": "Tell us where the plot is, how big the building should be and when you'd like to start, through the quote form or by phone. We prepare every quote personally and reply within 72 hours."
+          "desc": "Tell us where the plot is, how big the building should be and when you'd like to start, through the contact form or by phone. We prepare every quote personally and reply within 48 hours."
         },
         "concept": {
           "title": "Concept",
@@ -195,29 +198,33 @@
         }
       },
       "faq": {
+        "start": {
+          "q": "What do I need to get started?",
+          "a": "The location of the plot and a rough idea of what you'd like to build. If you already have the excerpt from the urban plan, email it to us as well. If you're still looking for a plot, tell us that too."
+        },
         "duration": {
           "q": "How long does it take to get a building permit?",
           "a": "It depends on the size of the building, the plot and the municipality. With your quote we give you a timeline for each phase, and we keep you updated as we go."
         },
-        "start": {
-          "q": "What do I need to get started?",
-          "a": "The location of the plot and a rough idea of what you'd like to build. If you have the excerpt from the urban plan, send it along. If you're still looking for a plot, tell us that too."
-        },
         "coordination": {
           "q": "Do you coordinate the engineers and the municipality?",
-          "a": "Yes. You have one point of contact, Brankica, and we coordinate the engineers, the studies and the communication with the municipality and institutions, so you can follow the progress without managing it."
-        },
-        "outsideSkopje": {
-          "q": "Do you work outside Skopje?",
-          "a": "Yes. Our projects include houses in Berovo and Suvi Laki and a petrol station in Tetovo, and we have worked on projects in {countries} countries."
+          "a": "Yes. Brankica is your one point of contact, and we coordinate the engineers, the studies and the communication with the municipality and institutions, so you can follow the progress without having to manage it."
         },
         "interiors": {
           "q": "Can you design the interior as well?",
           "a": "Yes. Interior design can be part of the project from the start, so the layout, light and furniture are planned together."
         },
+        "outsideSkopje": {
+          "q": "Do you work outside Skopje?",
+          "a": "Yes. Our projects include houses in Berovo and Suvi Laki and a petrol station in Tetovo, and we have worked on projects in {countries} countries."
+        },
+        "languages": {
+          "q": "Which languages do you work in?",
+          "a": "Macedonian, English and Albanian, so you can talk to us in the language you're most comfortable with."
+        },
         "quote": {
           "q": "How do I get a quote?",
-          "a": "Fill in the short architecture form on the contact page: what you're planning, where, how big and when you'd like to start. We prepare every quote personally and reply within 72 hours."
+          "a": "Choose Architecture in the form on the contact page and leave your name and email. In the message, tell us where the plot is, how big the building should be and when you'd like to start. We prepare every quote personally and reply within 48 hours."
         }
       }
     },
@@ -229,7 +236,7 @@
       "steps": {
         "quote": {
           "title": "First conversation and quote",
-          "desc": "Tell us about the space, its size and stage, and when you'd like to move in or open. We prepare every quote personally and reply within 72 hours."
+          "desc": "Tell us about the space, its size and stage, and when you'd like to move in or open. We prepare every quote personally and reply within 48 hours."
         },
         "visit": {
           "title": "Getting to know the space",
@@ -257,21 +264,25 @@
           "q": "Can we start while the apartment is still being built?",
           "a": "Yes, and it's often the best moment: walls, installations and lighting can still be planned around how you'll live."
         },
-        "commercial": {
-          "q": "Do you design shops, offices and hospitality spaces?",
-          "a": "Yes. Alongside homes we design shops, offices and hospitality spaces, such as the Brash Fashion boutique in Shtip."
-        },
         "duration": {
           "q": "How long does an interior project take?",
           "a": "It depends on the size of the space and on whether you choose a design project or turnkey. With your quote we give you a timeline for each phase."
         },
+        "commercial": {
+          "q": "Do you design shops, offices and hospitality spaces?",
+          "a": "Yes. Alongside homes we design shops, offices and hospitality spaces, such as the Brash Fashion boutique in Shtip."
+        },
         "refresh": {
           "q": "My home only needs a refresh. Can you help?",
-          "a": "Yes. Our interior glow-up brings a space to life with colour, light, textiles and art, without a renovation. You'll find it on the Services page."
+          "a": "Yes. Our interior glow-up brings a space to life with colour, light, textiles and art, without a renovation. You'll find it on the About page."
+        },
+        "languages": {
+          "q": "Which languages do you work in?",
+          "a": "Macedonian, English and Albanian, so you can talk to us in the language you're most comfortable with."
         },
         "quote": {
           "q": "How do I get a quote?",
-          "a": "Fill in the short interiors form on the contact page: the type of space, where, how big, what stage it's at and when you'd like to move in or open. We reply within 72 hours."
+          "a": "Choose Interiors in the form on the contact page and leave your name and email. In the message, tell us the type of space, where it is, how big it is, what stage it's at and when you'd like to move in or open. We prepare every quote personally and reply within 48 hours."
         }
       }
     }
@@ -290,7 +301,7 @@
         "title": "Brash Fashion",
         "metaTitle": "Brash Fashion: boutique interior, Shtip",
         "metaDescription": "A fashion boutique in Shtip (2022, 100 m\u00b2) with central display islands, perimeter shelving, soft lighting and warm wood for a calm, gallery-like feel.",
-        "description": "A contemporary fashion boutique designed around clarity, symmetry, and refined minimalism. The space features a clean grid layout with central display islands and perimeter shelving, creating intuitive circulation and strong visual balance. Neutral tones, soft integrated lighting, and natural wood accents highlight the merchandise while maintaining a calm, gallery-like atmosphere. The result is a modern retail environment that enhances product visibility and elevates the shopping experience.",
+        "description": "A contemporary fashion boutique designed around clarity, symmetry and refined minimalism. The space follows a clean grid, with central display islands and perimeter shelving that create intuitive circulation and a strong visual balance. Neutral tones, soft integrated lighting and natural wood accents highlight the merchandise while keeping a calm, gallery-like atmosphere. The result is a modern shop that puts the products on show and makes shopping a pleasure.",
         "location": "Shtip, North Macedonia",
         "client": "Brash Fashion"
       },
@@ -298,7 +309,7 @@
         "title": "ALB Petrol",
         "metaTitle": "ALB Petrol: petrol station in Tetovo",
         "metaDescription": "A petrol station facade in Tetovo (2022) with clean geometry, a bold cantilevered canopy and integrated LED lighting for strong visibility by day and night.",
-        "description": "Modern petrol station facade defined by clean geometry, a bold cantilevered canopy, and integrated LED lighting for strong day-night visibility. A restrained palette and transparent storefront create a clear, durable, and recognizable architectural identity.",
+        "description": "A modern petrol station facade defined by clean geometry, a bold cantilevered canopy and integrated LED lighting for strong visibility by day and night. A restrained palette and a transparent shopfront give it a clear, durable and recognizable architectural identity.",
         "location": "Tetovo, North Macedonia",
         "client": "ALB Petrol"
       },
@@ -412,7 +423,7 @@
         "title": "A day with an architect",
         "tagline": "Consultation \u00b7 8 hours",
         "audience": "For clients with a specific interior or house question who plan to carry on themselves.",
-        "desc": "We agree on your questions in advance and dedicate a full day to them: preparation, a working session together, and a clear set of sketches and guidelines for your next steps.",
+        "desc": "We agree on your questions in advance and dedicate a full day to them: preparation, a working session together and a clear set of sketches and guidelines for your next steps.",
         "summary": "A full day dedicated to your questions, with sketches and guidelines so you can carry on yourself."
       }
     }

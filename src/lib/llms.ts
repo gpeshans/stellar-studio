@@ -26,7 +26,7 @@ const translator = (locale: string) => getTranslations({ locale });
 type Translator = Awaited<ReturnType<typeof translator>>;
 
 /** Each language's name in that language, for links to the other one. */
-const LANGUAGE_NAMES: Record<string, string> = { en: "English", mk: "Македонски" };
+const LANGUAGE_NAMES: Record<string, string> = { en: "English", mk: "Македонски", sq: "Shqip" };
 
 /** Every page's path after the locale ("" is home), in llms-full.txt's order. */
 export const PAGE_PATHS = [
@@ -61,25 +61,24 @@ function header(t: Translator, locale: string, path: string, title: string) {
 /** The studio's details under every page, like the site's footer. */
 function footer(t: Translator) {
   return blocks(
-    [SITE_NAME, t("llms.address"), CONTACT.email, CONTACT.phone, t("footer.hours")].join(" · "),
+    [SITE_NAME, t("footer.location"), CONTACT.email, CONTACT.phone, t("footer.hours")].join(" · "),
     link(t("llms.overview"), `${SITE_URL}/llms.txt`)
   );
 }
 
-/** How to reach the studio, as the Contact page lists it. */
+/**
+ * How to reach the studio, as the Contact page lists it, and where it is.
+ * The street address stays out, as on the site: it's in structured data only.
+ */
 function contactDetails(t: Translator) {
   const label = (key: string) => `**${t(`contact.studio.${key}`)}**`;
-  return blocks(
-    t("contact.studio.note"),
-    list([
-      `${label("address")}: ${t("llms.address")}`,
-      `${label("hours")}: ${t("footer.hours")}`,
-      `${label("email")}: ${CONTACT.email}`,
-      `${label("phone")}: ${CONTACT.phone}`,
-      `**${t("llms.map")}**: ${CONTACT.mapsUrl}`,
-      `${label("follow")}: ${CONTACT.social.map(({ name, url }) => link(name, url)).join(", ")}`,
-    ])
-  );
+  return list([
+    `${label("email")}: ${CONTACT.email}`,
+    `${label("phone")}: ${CONTACT.phone}`,
+    `${label("hours")}: ${t("footer.hours")}`,
+    `**${t("llms.location")}**: ${t("footer.location")}`,
+    `${label("follow")}: ${CONTACT.social.map(({ name, url }) => link(name, url)).join(", ")}`,
+  ]);
 }
 
 function stats(t: Translator) {
@@ -257,19 +256,20 @@ async function projectPage(locale: string, slug: string) {
 
 async function contactPage(locale: string) {
   const t = await translator(locale);
-  const services = SERVICES.map((key) => t(`data.services.${key}.title`));
+  const choices = [...SERVICES.map((key) => t(`data.services.${key}.title`)), t("contact.form.other")];
 
   return blocks(
     header(t, locale, "/contact", pageTitle(t("metadata.contactTitle"))),
     `> ${t("contact.title")}`,
     t("contact.intro"),
-    `${t("contact.form.note")} ` +
-      t("llms.formOrEmail", { url: pageUrl(locale, "/contact"), email: CONTACT.email }),
+    // The form, field by field, then what happens after sending it.
     list([
-      `**${t("contact.form.planning")}**: ${services.join("; ")}`,
+      `**${t("contact.form.planning")}** ${choices.join(" · ")}`,
       [t("contact.form.name"), t("contact.form.email"), t("contact.form.phoneOptional")].join(", "),
       t("contact.form.messageOptional"),
     ]),
+    `${t("contact.form.note")} ` +
+      t("llms.formOrEmail", { url: pageUrl(locale, "/contact"), email: CONTACT.email }),
     `## ${t("contact.studio.title")}`,
     contactDetails(t)
   );
@@ -313,9 +313,11 @@ export async function llmsTxt() {
     ["/projects", "nav.projects", "metadata.projectsDesc"],
     ["/contact", "nav.contact", "metadata.contactDesc"],
   ] as const;
+  // Each service, linked to where it's described: its own page, or About.
   const services = SERVICES.map((key) => {
     const s = `data.services.${key}`;
-    return `${t(`${s}.title`)} (${t(`${s}.tagline`)}): ${t(`${s}.summary`)}`;
+    const name = link(t(`${s}.title`), markdownUrl(locale, servicePath(key)));
+    return `${name} (${t(`${s}.tagline`)}): ${t(`${s}.summary`)}`;
   });
   const otherLanguages = await Promise.all(
     routing.locales
@@ -331,11 +333,14 @@ export async function llmsTxt() {
     `# ${SITE_NAME}`,
     `> ${t("llms.summary")}`,
     t("llms.markdown"),
-    `### ${t("footer.contact")}`,
+    // llmstxt.org keeps headings for the H1 and the H2 link lists, so the
+    // details before them are paragraphs and lists with bold labels.
+    `**${t("footer.contact")}**`,
     contactDetails(t),
-    `### ${t("nav.services")}`,
+    t("llms.formOrEmail", { url: pageUrl(locale, "/contact"), email: CONTACT.email }),
+    `**${t("nav.services")}**`,
     list(services),
-    `### ${t("llms.facts")}`,
+    `**${t("llms.facts")}**`,
     list([
       t("contact.form.note"),
       t("llms.languages"),
@@ -351,7 +356,8 @@ export async function llmsTxt() {
     `## ${t("nav.projects")}`,
     list(PROJECTS.map((project) => projectLine(t, locale, project))),
     ...otherLanguages,
-    `## ${t("llms.fullText")}`,
+    // "Optional" is llmstxt.org's name for links an agent can skip.
+    "## Optional",
     list([`${link("llms-full.txt", `${SITE_URL}/llms-full.txt`)}: ${t("llms.fullTextDesc")}`])
   )}\n`;
 }

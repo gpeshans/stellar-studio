@@ -13,11 +13,15 @@ export function contactHref(service: ServiceKey) {
   return { pathname: "/contact", query: { service } };
 }
 
+/** What the contact form offers: the services, then "Something else". */
+export type ContactChoice = ServiceKey | "other";
+
 /** Subject lines of the notification emails, kept in one language for the inbox. */
-export const EMAIL_SUBJECTS: Record<ServiceKey, string> = {
+export const EMAIL_SUBJECTS: Record<ContactChoice, string> = {
   architecture: "Quote request: Architecture",
   interiors: "Quote request: Interiors",
   glowUp: "Enquiry: Interior glow-up",
   beforeYouBuy: "Enquiry: Before you buy an apartment",
   dayWithArchitect: "Enquiry: A day with an architect",
+  other: "Enquiry",
 };
