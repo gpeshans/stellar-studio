@@ -46,10 +46,7 @@
       "label": "Filter projects",
       "all": "all",
       "architecture": "architecture",
-      "interiors": "interiors",
-      "residential": "residential",
-      "commercial": "commercial",
-      "houses": "houses"
+      "interiors": "interiors"
     },
     "count": "{count, plural, one {# project} other {# projects}}"
   },
@@ -63,7 +60,8 @@
     "similarHeading": "Planning something similar?",
     "requestQuote": "Request a quote",
     "imageAlt": "{title}, image {number}",
-    "openImage": "Open image {number} of {count} full screen"
+    "openImage": "Open image {number} of {count} full screen",
+    "breadcrumb": "Breadcrumb"
   },
   "services": {
     "requestQuote": "Request a quote",

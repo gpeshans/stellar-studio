@@ -46,10 +46,7 @@
       "label": "Filtro projektet",
       "all": "të gjitha",
       "architecture": "arkitekturë",
-      "interiors": "interier",
-      "residential": "rezidenciale",
-      "commercial": "komerciale",
-      "houses": "shtëpi"
+      "interiors": "interier"
     },
     "count": "{count, plural, one {# projekt} other {# projekte}}"
   },
@@ -63,7 +60,8 @@
     "similarHeading": "Planifikoni diçka të ngjashme?",
     "requestQuote": "Kërkoni ofertë",
     "imageAlt": "{title}, fotografia {number}",
-    "openImage": "Hapni fotografinë {number} nga {count} në ekran të plotë"
+    "openImage": "Hapni fotografinë {number} nga {count} në ekran të plotë",
+    "breadcrumb": "Shtegu i navigimit"
   },
   "services": {
     "requestQuote": "Kërkoni ofertë",

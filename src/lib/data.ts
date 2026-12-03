@@ -1,7 +1,7 @@
 import projectImages from "./project-images.json";
-import type { Collaborator, Project, ProjectCategory, ProjectImage, ProjectType } from "./types";
+import type { Collaborator, Project, ProjectCategory, ProjectImage } from "./types";
 
-/** The two kinds of work, in order: the Work page and its markdown list them so. */
+/** The two kinds of work, in order: the Work page filters and the markdown list them so. */
 export const PROJECT_CATEGORIES: ProjectCategory[] = ["architecture", "interiors"];
 
 type ProjectEntry = Omit<Project, "cover" | "images" | "tile"> & {
@@ -52,37 +52,17 @@ export function getProject(slug: string) {
   return PROJECTS.find((project) => project.slug === slug);
 }
 
-/** Who each kind of project is for. */
-const USE_OF_TYPE: Record<ProjectType, "residential" | "commercial"> = {
-  house: "residential",
-  weekendHouse: "residential",
-  apartment: "residential",
-  kidsRoom: "residential",
-  boutique: "commercial",
-  petrolStation: "commercial",
-};
-
-/** What each filter on the Work page keeps, in the order they're shown. */
-const FILTER_RULES = {
-  architecture: (project: Project) => project.category === "architecture",
-  interiors: (project: Project) => project.category === "interiors",
-  residential: (project: Project) => USE_OF_TYPE[project.type] === "residential",
-  commercial: (project: Project) => USE_OF_TYPE[project.type] === "commercial",
-  houses: (project: Project) => project.type === "house" || project.type === "weekendHouse",
-};
-
 /** A Work page filter and the projects it shows. Label: messages projects.filters.<key>. */
-export type ProjectFilter = { key: keyof typeof FILTER_RULES; slugs: string[] };
+export type ProjectFilter = { key: ProjectCategory; slugs: string[] };
 
 /**
- * The Work page's filters, taken from the projects we have: one that would
- * show nothing is left out, so new kinds of project bring their filter in.
+ * The Work page's filters, one per kind of work. One that would show nothing
+ * is left out.
  */
-export const PROJECT_FILTERS: ProjectFilter[] = (
-  Object.keys(FILTER_RULES) as ProjectFilter["key"][]
-)
-  .map((key) => ({ key, slugs: PROJECTS.filter(FILTER_RULES[key]).map(({ slug }) => slug) }))
-  .filter(({ slugs }) => slugs.length > 0);
+export const PROJECT_FILTERS: ProjectFilter[] = PROJECT_CATEGORIES.map((key) => ({
+  key,
+  slugs: PROJECTS.filter((project) => project.category === key).map(({ slug }) => slug),
+})).filter(({ slugs }) => slugs.length > 0);
 
 /**
  * The home page slideshow, in order: a photo of each project (its plain copy,

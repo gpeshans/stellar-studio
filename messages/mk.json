@@ -46,10 +46,7 @@
       "label": "Филтрирај ги проектите",
       "all": "сите",
       "architecture": "архитектура",
-      "interiors": "ентериер",
-      "residential": "станбени",
-      "commercial": "деловни",
-      "houses": "куќи"
+      "interiors": "ентериер"
     },
     "count": "{count, plural, one {# проект} other {# проекти}}"
   },
@@ -63,7 +60,8 @@
     "similarHeading": "Планирате нешто слично?",
     "requestQuote": "Побарајте понуда",
     "imageAlt": "{title}, слика {number}",
-    "openImage": "Отворете ја сликата {number} од {count} на цел екран"
+    "openImage": "Отворете ја сликата {number} од {count} на цел екран",
+    "breadcrumb": "Навигациска патека"
   },
   "services": {
     "requestQuote": "Побарајте понуда",

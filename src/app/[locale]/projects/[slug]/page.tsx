@@ -63,20 +63,48 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const tc = await getTranslations("categories");
   const tn = await getTranslations("nav");
   const tpr = await getTranslations("project");
+  const tm = await getTranslations("menu");
+  const tf = await getTranslations("projects.filters");
   const title = t(`${slug}.title`);
   const location = t.has(`${slug}.location`) ? t(`${slug}.location`) : undefined;
   const next = nextProject(slug);
 
-  // Facts we don't know yet are left out rather than shown as blanks.
-  const facts = [tc(project.category), tt(project.type), location, project.year, project.area]
-    .filter(Boolean)
-    .join(" · ");
+  // Facts we don't know yet are left out rather than shown as blanks. The
+  // category is in the breadcrumb above the title.
+  const facts = [tt(project.type), location, project.year, project.area].filter(Boolean);
 
   return (
     <div className="px-side pt-[calc(var(--spacing-hpad)*0.4)] pb-sec">
       <article className="mx-auto max-w-col">
+        {/* Back to Work, or to Work showing this project's kind of work. */}
+        <nav aria-label={tpr("breadcrumb")} className="mb-3 text-small text-muted">
+          <ol className="flex flex-wrap items-baseline gap-x-2">
+            <li>
+              <Link href="/projects" className="transition-colors hover:text-cobalt">
+                {tm("work")}
+              </Link>
+            </li>
+            <li className="flex items-baseline gap-x-2">
+              <span aria-hidden="true">/</span>
+              <Link
+                href={{ pathname: "/projects", query: { filter: project.category } }}
+                className="transition-colors hover:text-cobalt"
+              >
+                {tf(project.category)}
+              </Link>
+            </li>
+          </ol>
+        </nav>
         <h1 className="text-title leading-[1.15] text-balance">{title}</h1>
-        <p className="mt-2.5 text-small text-muted">{facts}</p>
+        <p className="mt-2.5 text-small text-muted">
+          {/* Each fact stays on one line, e.g. "500 m²", and a line never starts with a dot. */}
+          {facts.map((fact, i) => (
+            <span key={i}>
+              {i > 0 && "\u00a0· "}
+              <span className="whitespace-nowrap">{fact}</span>
+            </span>
+          ))}
+        </p>
         <p className="mt-[22px] max-w-[60ch]">{t(`${slug}.description`)}</p>
 
         <ProjectGallery title={title} images={project.images} />
@@ -101,6 +129,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
         data={breadcrumbJsonLd(locale, [
           { name: tn("home"), url: "/" },
           { name: tn("projects"), url: "/projects" },
+          { name: tc(project.category), url: `/projects?filter=${project.category}` },
           { name: title, url: `/projects/${slug}` },
         ])}
       />
