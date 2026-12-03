@@ -8,14 +8,14 @@
   "nav": {
     "home": "Home",
     "projects": "Projects",
-    "studio": "About",
+    "studio": "Studio",
     "services": "Services",
     "contact": "Contact",
     "menu": "Menu"
   },
   "menu": {
     "work": "work",
-    "about": "about",
+    "studio": "studio",
     "contact": "contact"
   },
   "language": {
@@ -273,7 +273,7 @@
         },
         "refresh": {
           "q": "My home only needs a refresh. Can you help?",
-          "a": "Yes. Our interior glow-up brings a space to life with colour, light, textiles and art, without a renovation. You'll find it on the About page."
+          "a": "Yes. Our interior glow-up brings a space to life with colour, light, textiles and art, without a renovation. You'll find it on the Studio page."
         },
         "languages": {
           "q": "Which languages do you work in?",

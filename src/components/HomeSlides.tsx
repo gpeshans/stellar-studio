@@ -13,7 +13,7 @@ import SocialLinks from "./SocialLinks";
 const INTERVAL = 5000;
 const MENU = [
   { key: "work", href: "/projects" },
-  { key: "about", href: "/studio" },
+  { key: "studio", href: "/studio" },
   { key: "contact", href: "/contact" },
 ] as const;
 

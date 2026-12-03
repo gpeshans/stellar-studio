@@ -8,14 +8,14 @@
   "nav": {
     "home": "Ballina",
     "projects": "Projektet",
-    "studio": "Rreth nesh",
+    "studio": "Studio",
     "services": "Shërbimet",
     "contact": "Kontakt",
     "menu": "Menyja"
   },
   "menu": {
     "work": "projektet",
-    "about": "rreth nesh",
+    "studio": "studio",
     "contact": "kontakt"
   },
   "language": {
@@ -273,7 +273,7 @@
         },
         "refresh": {
           "q": "Shtëpia ime ka nevojë vetëm për një rifreskim. A mund të ndihmoni?",
-          "a": "Po. Glow-up-i ynë për interier e gjallëron hapësirën me ngjyra, dritë, tekstile dhe art, pa renovim. E gjeni në faqen Rreth nesh."
+          "a": "Po. Glow-up-i ynë për interier e gjallëron hapësirën me ngjyra, dritë, tekstile dhe art, pa renovim. E gjeni në faqen Studio."
         },
         "languages": {
           "q": "Në cilat gjuhë punoni?",

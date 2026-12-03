@@ -6,7 +6,7 @@ import Logo from "./Logo";
 
 const PAGES = [
   { key: "work", href: "/projects" },
-  { key: "about", href: "/studio" },
+  { key: "studio", href: "/studio" },
   { key: "contact", href: "/contact" },
 ] as const;
 type Page = (typeof PAGES)[number];
@@ -19,8 +19,8 @@ function sectionOf(pathname: string): { page: Page; exact: boolean } | null {
   const page = (key: Page["key"]) => PAGES.find((p) => p.key === key)!;
   if (pathname === "/projects") return { page: page("work"), exact: true };
   if (pathname.startsWith("/projects/")) return { page: page("work"), exact: false };
-  if (pathname === "/studio") return { page: page("about"), exact: true };
-  if (pathname.startsWith("/services")) return { page: page("about"), exact: false };
+  if (pathname === "/studio") return { page: page("studio"), exact: true };
+  if (pathname.startsWith("/services")) return { page: page("studio"), exact: false };
   if (pathname === "/contact") return { page: page("contact"), exact: true };
   return null;
 }
