@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import { Cormorant_Garamond, Manrope, Inter } from "next/font/google";
+import { Montserrat } from "next/font/google";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
 import {
   getMessages,
@@ -22,24 +22,12 @@ import {
 } from "@/lib/metadata";
 import "../globals.css";
 
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin", "cyrillic"],
-  weight: ["300", "400", "500"],
-  variable: "--font-cormorant",
-  display: "swap",
-});
-
-const manrope = Manrope({
-  subsets: ["latin", "cyrillic"],
-  weight: ["200", "300", "400", "500", "600", "700", "800"],
-  variable: "--font-manrope",
-  display: "swap",
-});
-
-const inter = Inter({
-  subsets: ["latin", "cyrillic"],
-  weight: ["200", "300", "400", "500", "600"],
-  variable: "--font-inter",
+// The one typeface: Regular for text, Medium for buttons, SemiBold for the
+// footer's capitals (the logo is an outlined SVG). A variable font: one file
+// per script covers every weight.
+const montserrat = Montserrat({
+  subsets: ["latin", "latin-ext", "cyrillic"],
+  variable: "--font-montserrat",
   display: "swap",
 });
 
@@ -79,8 +67,8 @@ export async function generateMetadata({
       index: true,
       follow: true,
     },
-    // Icons come from the files in src/app: favicon.ico, icon.tsx and
-    // apple-icon.tsx. Next.js adds their <link> tags itself.
+    // Icons come from the files in src/app: favicon.ico, icon.svg and
+    // apple-icon.png. Next.js adds their <link> tags itself.
   };
 }
 
@@ -102,10 +90,10 @@ export default async function LocaleLayout({
   return (
     <html
       lang={locale}
-      className={`${cormorant.variable} ${manrope.variable} ${inter.variable}`}
+      className={montserrat.variable}
       data-scroll-behavior="smooth"
     >
-      <body className="min-h-screen bg-white text-black font-body">
+      <body className="min-h-screen bg-paper text-ink font-sans">
         {/* The site overview for LLMs and agents (llmstxt.org). React moves it into <head>. */}
         <link rel="describedby" href="/llms.txt" />
         <NextIntlClientProvider messages={messages}>

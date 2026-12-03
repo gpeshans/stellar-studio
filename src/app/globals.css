@@ -1,19 +1,66 @@
 @import "tailwindcss";
 
+/*
+ * The site's design: Montserrat on white. Black for text, orange only for the
+ * page you're on (3.1:1 on white, so only at 24px and up), cobalt for links in
+ * text and key numbers, grey for small secondary text.
+ *
+ * Sizes follow the design at two widths, a 390px phone and a 1280px desktop,
+ * and scale evenly in between (and on a little past 1280).
+ */
 @theme {
+  --font-sans: var(--font-montserrat), "Helvetica Neue", Arial, sans-serif;
+
+  --color-ink: #000000;
+  --color-paper: #ffffff;
+  --color-orange: #ef6826;
+  --color-cobalt: #1f4fd8;
+  --color-muted: #6b6b6b;
+  --color-error: #b3261e;
+
+  /* Type: phone size → desktop size */
+  --text-label: clamp(28px, calc(2.2472vw + 19.24px), 62.4px); /* the page you're on: 28 → 48 */
+  --text-nav: clamp(16px, calc(0.8989vw + 12.49px), 31.2px); /* menu: 16 → 24 */
+  --text-homenav: clamp(20px, calc(0.4494vw + 18.25px), 31.2px); /* home menu: 20 → 24 */
+  --text-tname: clamp(14px, calc(0.6742vw + 11.37px), 26px); /* project names on Work: 14 → 20 */
+  --text-name: clamp(20px, calc(0.6742vw + 17.37px), 33.8px); /* headings, names: 20 → 26 */
+  --text-nx: clamp(15px, calc(1.236vw + 10.18px), 33.8px); /* next project: 15 → 26 */
+  --text-title: clamp(24px, calc(1.3483vw + 18.74px), 46.8px); /* page titles, statements: 24 → 36 */
+  --text-lead: clamp(18px, calc(0.3371vw + 16.69px), 27.3px); /* intro lines: 18 → 21 */
+  --text-body: clamp(16px, calc(0.1124vw + 15.56px), 22.1px); /* text: 16 → 17 */
+  --text-small: clamp(14px, calc(0.1124vw + 13.56px), 19.5px); /* small: 14 → 15 */
+  --text-num: clamp(38px, calc(1.7978vw + 30.99px), 70.2px); /* numbers: 38 → 54 */
+  --text-ftitle: clamp(28px, calc(2.6966vw + 17.48px), 67.6px); /* footer title: 28 → 52 */
+  --text-cta: clamp(16px, calc(0.4494vw + 14.25px), 26px); /* footer link: 16 → 20 */
+
+  /* Spacing: phone → desktop */
+  --spacing-side: clamp(16px, calc(11.236vw - 27.82px), 9.0625vw); /* page margin: 16 → 116, then 9% of the width */
+  --spacing-hpad: clamp(16px, calc(1.7978vw + 8.99px), 41.6px); /* above the logo: 16 → 32 */
+  --spacing-sec: clamp(64px, calc(5.3933vw + 42.97px), 145.6px); /* between sections: 64 → 112 */
+  --spacing-rowgap: clamp(26px, calc(4.2697vw + 9.35px), 83.2px); /* between rows on Work: 26 → 64 */
+  --spacing-wgap: clamp(14px, calc(2.9213vw + 2.61px), 52px); /* between columns on Work and in the footer: 14 → 40 */
+  --spacing-galgap: clamp(10px, calc(2.0225vw + 2.11px), 36.4px); /* between a project's photos: 10 → 28 */
+  --spacing-fgap: clamp(36px, calc(4.9438vw + 16.72px), 104px); /* inside the footer: 36 → 80 */
+  --spacing-ftop: clamp(48px, calc(2.6966vw + 37.48px), 93.6px); /* above the footer: 48 → 72 */
+  --spacing-cgap: max(24px, 6.875vw); /* between the two text columns: 88 at 1280 */
+
+  /* The text column of About, Contact and project pages: two Work columns' worth. */
+  --container-col: max(57.5vw, 640px);
+
+  /* The old design's tokens, still used by pages not yet rebuilt. Removed in
+     the clean-up once nothing uses them. */
   --color-bg2: #f5f5f5;
   --color-bg3: #ebebeb;
   --color-dark: #111111;
   --color-gray-1: #333333;
   --color-gray-2: #666666;
-  /* The lightest grey that keeps small text readable on white (4.5:1). */
   --color-gray-3: #767676;
   --color-gray-4: #cccccc;
   --color-gray-5: #e5e5e5;
 
-  --font-logo: var(--font-cormorant), Georgia, serif;
-  --font-display: var(--font-manrope), sans-serif;
-  --font-body: var(--font-inter), sans-serif;
+  --font-logo: var(--font-montserrat), sans-serif;
+  --font-display: var(--font-montserrat), sans-serif;
+  --font-body: var(--font-montserrat), sans-serif;
 
   --ease-smooth: cubic-bezier(0.23, 1, 0.32, 1);
 
@@ -49,7 +96,7 @@
   100% { transform: translateX(-50%); }
 }
 
-/* Layout tokens */
+/* The old design's page margin (removed with the old pages). */
 :root {
   --pad: clamp(20px, 5vw, 72px);
 }

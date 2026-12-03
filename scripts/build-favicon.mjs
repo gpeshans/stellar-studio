@@ -1,56 +1,26 @@
-// Builds src/app/favicon.ico, the icon browsers, bookmarks and link previews
-// ask for at /favicon.ico. Without it, Netlify answers with its own logo.
-// It's drawn like the tab icon in src/app/icon.tsx, a white "s" in the
-// logo's serif on black, at 16, 32 and 48 pixels, each kept as a PNG inside
-// the .ico, which every current browser reads.
+// Builds the icons that are pictures rather than SVG, from src/app/icon.svg
+// (the logo's mark, white on black), which browsers use in tabs:
+// - src/app/favicon.ico: what browsers, bookmarks and link previews ask for at
+//   /favicon.ico (without it, Netlify answers with its own logo), at 16, 32
+//   and 48 pixels, each kept as a PNG inside the .ico, which every current
+//   browser reads
+// - src/app/apple-icon.png: the 180px icon iPhones and iPads use on the home
+//   screen
 //
-// Run it after changing the icon's design:  node scripts/build-favicon.mjs
+// Run it after changing the icon:  node scripts/build-favicon.mjs
 
 import { readFile, writeFile } from "node:fs/promises";
 import path from "node:path";
-import { createElement as h } from "react";
-// "next/og" with its extension: the next package has no ESM export map.
-import { ImageResponse } from "next/og.js";
+import sharp from "sharp";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
-const FONT = await readFile(path.join(ROOT, "public/fonts/CormorantGaramond-Medium.ttf"));
-const OUTPUT = path.join(ROOT, "src/app/favicon.ico");
+const SOURCE = path.join(ROOT, "src/app/icon.svg");
+const ICO = path.join(ROOT, "src/app/favicon.ico");
+const APPLE = path.join(ROOT, "src/app/apple-icon.png");
 const SIZES = [16, 32, 48];
 
-/** The icon at one size, as a PNG, in icon.tsx's proportions: a 26px "s" in 32px. */
-async function png(size) {
-  const icon = h(
-    "div",
-    {
-      style: {
-        width: "100%",
-        height: "100%",
-        display: "flex",
-        alignItems: "center",
-        justifyContent: "center",
-        backgroundColor: "#000",
-      },
-    },
-    h(
-      "span",
-      {
-        style: {
-          fontFamily: "Cormorant Garamond",
-          fontSize: (size * 26) / 32,
-          color: "#fff",
-          lineHeight: 1,
-        },
-      },
-      "s"
-    )
-  );
-  const response = new ImageResponse(icon, {
-    width: size,
-    height: size,
-    fonts: [{ name: "Cormorant Garamond", data: FONT, style: "normal", weight: 500 }],
-  });
-  return Buffer.from(await response.arrayBuffer());
-}
+const svg = await readFile(SOURCE);
+const png = (size) => sharp(svg, { density: 600 }).resize(size, size).png().toBuffer();
 
 // An .ico file is a 6-byte header, a 16-byte entry per image, then the images.
 const images = await Promise.all(SIZES.map(png));
@@ -74,5 +44,8 @@ const entries = images.map((image, i) => {
   return entry;
 });
 
-await writeFile(OUTPUT, Buffer.concat([header, ...entries, ...images]));
-console.log(`${path.relative(ROOT, OUTPUT)}: ${SIZES.join(", ")} px, ${offset} bytes`);
+await writeFile(ICO, Buffer.concat([header, ...entries, ...images]));
+console.log(`${path.relative(ROOT, ICO)}: ${SIZES.join(", ")} px, ${offset} bytes`);
+
+await writeFile(APPLE, await png(180));
+console.log(`${path.relative(ROOT, APPLE)}: 180 px`);
