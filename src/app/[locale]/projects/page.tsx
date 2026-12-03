@@ -1,9 +1,8 @@
-import { Suspense } from "react";
 import type { Metadata } from "next";
 import { getTranslations, setRequestLocale } from "next-intl/server";
-import SectionTitle from "@/components/SectionTitle";
-import ProjectBrowser, { ProjectList } from "@/components/ProjectBrowser";
+import WorkGrid from "@/components/WorkGrid";
 import JsonLd from "@/components/JsonLd";
+import { PROJECTS } from "@/lib/data";
 import {
   breadcrumbJsonLd,
   pageAlternates,
@@ -41,13 +40,12 @@ export default async function ProjectsPage({
   const t = await getTranslations("projects");
   const tn = await getTranslations("nav");
 
+  // Work: every project, three to a row. The header says which page this is,
+  // so the heading is for screen readers and search engines only.
   return (
-    <div>
-      <SectionTitle as="h1" label={t("label")} title={t("title")} sub={t("sub")} />
-      {/* The filter reads the address, which the static page can't know. */}
-      <Suspense fallback={<ProjectList category={null} />}>
-        <ProjectBrowser />
-      </Suspense>
+    <div className="px-side pt-[calc(var(--spacing-hpad)*0.4)] pb-sec">
+      <h1 className="sr-only">{t("title")}</h1>
+      <WorkGrid projects={PROJECTS} />
       <JsonLd
         data={breadcrumbJsonLd(locale, [
           { name: tn("home"), url: "/" },

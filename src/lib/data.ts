@@ -4,26 +4,28 @@ import type { Collaborator, Project, ProjectCategory, ProjectImage } from "./typ
 /** Filters on the Projects page, in order. */
 export const PROJECT_CATEGORIES: ProjectCategory[] = ["architecture", "interiors"];
 
-type ProjectEntry = Omit<Project, "cover" | "images"> & {
+type ProjectEntry = Omit<Project, "cover" | "images" | "tile"> & {
   /** File name of the cover in public/images/projects/<slug>/. */
   cover: string;
+  /** The photo on the Work page, cropped tall, and how far across to centre the crop. */
+  tile: { file: string; x: string };
 };
 
 // Projects in display order. Images come from originals/projects/<slug>/ via
 // `npm run images`; text is in messages/*.json under data.projects.<slug>.
 const ENTRIES: ProjectEntry[] = [
-  { slug: "gia-house", category: "architecture", type: "house", year: "2020", area: "500 m²", cover: "4.jpg" },
-  { slug: "brash-fashion", category: "interiors", type: "boutique", year: "2022", area: "100 m²", cover: "4.jpg" },
-  { slug: "alb-petrol", category: "architecture", type: "petrolStation", year: "2022", cover: "1.jpg" },
-  { slug: "sv-weekend-house", category: "architecture", type: "weekendHouse", year: "2021", area: "100 m²", cover: "3.jpg" },
+  { slug: "gia-house", category: "architecture", type: "house", year: "2020", area: "500 m²", cover: "4.jpg", tile: { file: "1.jpg", x: "50%" } },
+  { slug: "brash-fashion", category: "interiors", type: "boutique", year: "2022", area: "100 m²", cover: "4.jpg", tile: { file: "10.jpg", x: "50%" } },
+  { slug: "alb-petrol", category: "architecture", type: "petrolStation", year: "2022", cover: "1.jpg", tile: { file: "1.jpg", x: "45%" } },
+  { slug: "sv-weekend-house", category: "architecture", type: "weekendHouse", year: "2021", area: "100 m²", cover: "3.jpg", tile: { file: "2.jpg", x: "55%" } },
   // Interiors added 2026-11-27; their year, area and location are still to come.
-  { slug: "gp-apartment", category: "interiors", type: "apartment", cover: "10.jpg" },
-  { slug: "spk-apartment", category: "interiors", type: "apartment", cover: "1sp.jpg" },
-  { slug: "mds-apartment", category: "interiors", type: "apartment", cover: "1mds.jpg" },
-  { slug: "ae-kids-room", category: "interiors", type: "kidsRoom", cover: "2.jpg" },
-  { slug: "dkk-apartment", category: "interiors", type: "apartment", cover: "1dk.jpg" },
-  { slug: "js-kids-room", category: "interiors", type: "kidsRoom", cover: "1j.jpg" },
-  { slug: "kei-apartment", category: "interiors", type: "apartment", cover: "1kei.jpg" },
+  { slug: "gp-apartment", category: "interiors", type: "apartment", cover: "10.jpg", tile: { file: "0.jpg", x: "50%" } },
+  { slug: "spk-apartment", category: "interiors", type: "apartment", cover: "1sp.jpg", tile: { file: "7sp.jpg", x: "50%" } },
+  { slug: "mds-apartment", category: "interiors", type: "apartment", cover: "1mds.jpg", tile: { file: "1mds.jpg", x: "42%" } },
+  { slug: "ae-kids-room", category: "interiors", type: "kidsRoom", cover: "2.jpg", tile: { file: "1.jpg", x: "55%" } },
+  { slug: "dkk-apartment", category: "interiors", type: "apartment", cover: "1dk.jpg", tile: { file: "7dk.jpg", x: "50%" } },
+  { slug: "js-kids-room", category: "interiors", type: "kidsRoom", cover: "1j.jpg", tile: { file: "2j.jpg", x: "50%" } },
+  { slug: "kei-apartment", category: "interiors", type: "apartment", cover: "1kei.jpg", tile: { file: "4kei.jpg", x: "42%" } },
 ];
 
 const IMAGES: Record<string, ProjectImage[]> = projectImages;
@@ -35,10 +37,15 @@ export function projectImage(slug: string, file: string): ProjectImage {
   return image;
 }
 
-export const PROJECTS: Project[] = ENTRIES.map(({ cover: coverFile, ...entry }) => {
+export const PROJECTS: Project[] = ENTRIES.map(({ cover: coverFile, tile, ...entry }) => {
   const cover = projectImage(entry.slug, coverFile);
   const others = IMAGES[entry.slug].filter((image) => image !== cover);
-  return { ...entry, cover, images: [cover, ...others] };
+  return {
+    ...entry,
+    cover,
+    images: [cover, ...others],
+    tile: { image: projectImage(entry.slug, tile.file), position: `${tile.x} 50%` },
+  };
 });
 
 export function getProject(slug: string) {

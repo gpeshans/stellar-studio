@@ -3,37 +3,30 @@ import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
 import type { Project } from "@/lib/types";
 
-/** A project on the Projects page: its cover, then type, name and place below. */
-export default function ProjectTile({ project }: { project: Project }) {
+/**
+ * A project on the Work grid: its photo cropped tall (2:3), from the plain
+ * copy so no watermark gets cut, and its name beneath.
+ */
+export default function ProjectTile({ project, eager = false }: { project: Project; eager?: boolean }) {
   const tp = useTranslations("data.projects");
-  const tt = useTranslations("projectTypes");
-  const location = tp.has(`${project.slug}.location`) ? tp(`${project.slug}.location`) : null;
 
   return (
-    <Link href={`/projects/${project.slug}`} className="group block h-full bg-white">
-      <div className="relative aspect-[4/3] overflow-hidden bg-bg2">
-        {/* The name is right below, so the image needs no text of its own. */}
+    <Link href={`/projects/${project.slug}`} className="group block">
+      <span className="relative block aspect-[2/3] overflow-hidden bg-[#eeece9]">
+        {/* The name is right below, so the photo needs no text of its own. */}
         <Image
-          src={project.cover.plain}
+          src={project.tile.image.plain}
           alt=""
           fill
-          className="object-cover transition-transform duration-700 group-hover:scale-[1.03]"
-          style={{ transitionTimingFunction: "var(--ease-smooth)" }}
-          sizes="(min-width: 1024px) 31vw, (min-width: 640px) 46vw, 92vw"
+          sizes="(min-width: 768px) 27vw, 46vw"
+          loading={eager ? "eager" : undefined}
+          className="object-cover transition-opacity duration-300 group-hover:opacity-90"
+          style={{ objectPosition: project.tile.position }}
         />
-      </div>
-      <div className="px-5 pt-5 pb-6">
-        <p className="font-body text-[11px] font-medium tracking-[0.15em] uppercase text-gray-3 mb-2">
-          {tt(project.type)}
-          {project.year && ` · ${project.year}`}
-        </p>
-        <h2 className="font-display text-lg font-semibold tracking-tight underline-offset-4 decoration-1 group-hover:underline">
-          {tp(`${project.slug}.title`)}
-        </h2>
-        {location && (
-          <p className="font-body text-sm font-light text-gray-2 mt-1">{location}</p>
-        )}
-      </div>
+      </span>
+      <span className="mt-[calc(var(--text-tname)*0.6)] block text-tname leading-[1.3]">
+        {tp(`${project.slug}.title`)}
+      </span>
     </Link>
   );
 }

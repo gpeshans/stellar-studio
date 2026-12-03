@@ -31,8 +31,10 @@ export interface Project {
   type: ProjectType;
   year?: string;
   area?: string;
-  /** The image on cards and when shared. */
+  /** The image when shared, and first on the project's page. */
   cover: ProjectImage;
+  /** The photo on the Work page, cropped tall, and where to centre the crop. */
+  tile: { image: ProjectImage; position: string };
   /** Every image of the project, cover first. */
   images: ProjectImage[];
 }
