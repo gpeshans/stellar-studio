@@ -53,8 +53,21 @@ function projectsBySlug(slugs: string[]) {
   });
 }
 
-/** The home page: the hero's slides, then the projects in its grid. */
-export const HERO_PROJECTS = projectsBySlug(["gia-house", "gp-apartment", "sv-weekend-house"]);
+/**
+ * The home page slideshow, in order: a photo of each project (its plain copy,
+ * as the slideshow crops it) and where to centre the crop, on wide screens
+ * and on phones.
+ */
+export const HOME_SLIDES = [
+  { slug: "gp-apartment", file: "11.jpg", position: "50% 50%", phonePosition: "42% 50%" },
+  { slug: "gia-house", file: "3.jpg", position: "50% 50%", phonePosition: "50% 50%" },
+  { slug: "spk-apartment", file: "1sp.jpg", position: "50% 50%", phonePosition: "45% 50%" },
+  { slug: "sv-weekend-house", file: "1.jpg", position: "50% 50%", phonePosition: "50% 50%" },
+  { slug: "brash-fashion", file: "4.jpg", position: "50% 50%", phonePosition: "45% 50%" },
+  { slug: "mds-apartment", file: "1mds.jpg", position: "50% 62%", phonePosition: "45% 50%" },
+].map((slide) => ({ ...slide, image: projectImage(slide.slug, slide.file) }));
+
+/** Projects the home page's markdown twin lists. */
 export const FEATURED_PROJECTS = projectsBySlug([
   "gia-house",
   "gp-apartment",

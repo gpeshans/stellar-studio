@@ -46,6 +46,8 @@
     "legal": "Privacy \u00b7 Terms"
   },
   "home": {
+    "pause": "pause",
+    "play": "play",
     "hero": {
       "title": "Architecture and interiors, designed around the way you live.",
       "sub": "Houses, apartments and commercial spaces, led personally by Brankica from the first sketch to the last detail.",

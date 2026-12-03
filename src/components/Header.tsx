@@ -26,14 +26,17 @@ function sectionOf(pathname: string): { page: Page; exact: boolean } | null {
 }
 
 /**
- * The header on every page: the logo across the page, then the page you're
- * on in orange on the left and the other pages on the right. It stays at the
- * top and has no background, so the page scrolls under it.
+ * The header on every page but home: the logo across the page, then the page
+ * you're on in orange on the left and the other pages on the right. It stays
+ * at the top and has no background, so the page scrolls under it.
  */
 export default function Header() {
   const pathname = usePathname();
   const t = useTranslations("menu");
   const tn = useTranslations("nav");
+
+  // The home page has its own logo and menu, over the slideshow.
+  if (pathname === "/") return null;
 
   const section = sectionOf(pathname);
   const others = PAGES.filter((p) => p.key !== section?.page.key);
